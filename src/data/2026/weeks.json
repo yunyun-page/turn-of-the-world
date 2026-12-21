@@ -630,7 +630,16 @@
             "title": "Current events — February 3, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_February_3"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w06-01.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUDAgT/xAAiEAACAgIBAwUAAAAAAAAAAAABAgARAzEEIUGBBRJTYbH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAQID/8QAFhEBAQEAAAAAAAAAAAAAAAAAABEh/9oADAMBAAIRAxEAPwCyrEZQoJCkHfibPkNKFOvqRhyMrZ8bk0wBFFdzQc/Lotiur1NMRr3kljeT8iTT6hlZ/aDj1d1EYSAvIZVCjIEAvqveajjOAxyubA7dYiSK6XjY0+Q9rrZ8GIiBx//Z",
+          "alt": "La Tour Eiffel vue de la Tour Saint-Jacques, Paris.",
+          "caption": "La Tour Eiffel vue de la Tour Saint-Jacques, Paris.",
+          "credit": "Yann Caradec from Paris, France",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg"
+        }
       },
       {
         "id": "2026-w06-02",
@@ -1113,7 +1122,16 @@
             "title": "Current events — March 1, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_March_1"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w09-03.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBQL/xAAmEAACAgIBAwIHAAAAAAAAAAABAgADBBESQVFhITEFExQyQlJx/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAEDBP/EABoRAQADAQEBAAAAAAAAAAAAAAEAESECIjH/2gAMAwEAAhEDEQA/ANOxhyOnBHiQXZBoTlZsoeuvt8ylRa6XfTWPyKjkG/Yd/wCzRQgj1GweneRtHZT6Su2QbQrc1ftoxObcSha7CFCj1ZiDEZsTZIMhK79BOK272r9RJHzExagco/LPsfPkREOfRTBxsmRnfEbsxeNStXR7bP5xETTyAUSXWs//2Q==",
+          "alt": "SeaWiFS collected this view of Arabia and of dust blowing across the Persian Gulf.",
+          "caption": "SeaWiFS collected this view of Arabia and of dust blowing across the Persian Gulf.",
+          "credit": "SeaWiFS Project, NASA/Goddard Space Flight Center, and ORBIMAGE",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arabian_Peninsula_dust_SeaWiFS.jpg"
+        }
       },
       {
         "id": "2026-w09-04",
