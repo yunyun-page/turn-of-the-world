@@ -5227,7 +5227,16 @@
             "title": "Current events — September 28, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_September_28"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w40-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQFAwb/xAAjEAACAQMEAwADAAAAAAAAAAABAgADBBEFEiExE0FRJGFx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQD/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8A7Gpb3mnsoR8gBkLDk+jIxa5QMiOp/mJfom1rMJUVdwPDZ7GZrgU9pCgHPfvMbA8rV8rIKTEoQc4PRiXavb+LyKDxgOv0D3zEpKKmo/g1vGarGnnrGdpmsdXs7elgM7MR7HcREsS8vnvbpeeHO3H6+RESqf/Z",
+          "alt": "This RGB true color composite of Hurricane Polo was captured on September 22, 2026, at 17:30 UTC (11:30 AM Guerrero Local Time), utilizing the Advanced Baseline Imager (ABI) instru",
+          "caption": "This RGB true color composite of Hurricane Polo was captured on September 22, 2026, at 17:30 UTC (11:30 AM Guerrero Local Time), utilizing the Advanced Baseline Imager (ABI) instru",
+          "credit": "NOAA’s GOES-19 Satellite (Original Uploader: User:Z136a1 )",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polo_2026-09-22_1730Z_(RAW_Data_JPG).jpg"
+        }
       },
       {
         "id": "2026-w40-03",
@@ -5538,7 +5547,16 @@
             "title": "Current events — October 14, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_October_14"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w42-04.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAMGAQIEBf/EACYQAAICAQIDCQAAAAAAAAAAAAECAAMRBCESMUEFFBUiQlFxgYL/xAAXAQEBAQEAAAAAAAAAAAAAAAACAwAB/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAERIQL/2gAMAwEAAhEDEQA/APX0+urs9Fi/KzrW5CMgk/Ur/eWCEoyg+7cpr4qKQAzB26gDEbgFSyi9OHJDj8mJUG7V1fKm5/MdgcExDh3SHhstGVViOgVdpgaGwpkqayNyWOIiS6cKJUjULU25LMeZzERFTH//2Q==",
+          "alt": "View from the Simena fortress on the hill on the northern side of Kaleköy village, looking south.",
+          "caption": "View from the Simena fortress on the hill on the northern side of Kaleköy village, looking south.",
+          "credit": "Bjørn Christian Tørrissen",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kekova_island_and_Kalekoey_village.jpg"
+        }
       }
     ]
   },
