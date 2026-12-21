@@ -1,0 +1,237 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
+import { CATEGORY_META } from '../lib/category';
+import type { IssueItem, WeekEntry } from '../types/chronicle';
+import { CategoryBadge, MetaBadge } from './Badge';
+
+interface FocusIssueStageProps {
+  issue: IssueItem;
+  weekEntry: WeekEntry;
+  lightboxOpen: boolean;
+  onToggleLightbox: () => void;
+  onCloseLightbox: () => void;
+  reduceMotion: boolean;
+}
+
+export function FocusIssueStage({
+  issue,
+  weekEntry,
+  lightboxOpen,
+  onToggleLightbox,
+  onCloseLightbox,
+  reduceMotion,
+}: FocusIssueStageProps) {
+  const meta = CATEGORY_META[issue.category];
+  const image = issue.image;
+
+  return (
+    <section
+      aria-label="포커스 이슈"
+      className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10 lg:col-span-7 lg:flex-none"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={issue.id}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.995 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: 'easeOut' }}
+          className="flex h-full min-h-0 flex-col overflow-hidden lg:relative"
+        >
+          {/* 미디어 영역: 모바일 상단 약 52% / 데스크톱 풀블리드 */}
+          <div className="relative h-[52%] shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+            <button
+              type="button"
+              onClick={onToggleLightbox}
+              disabled={!image}
+              title={image ? '사진 크게 보기 (F)' : undefined}
+              className={`block h-full w-full ${image ? 'cursor-zoom-in' : 'cursor-default'}`}
+              aria-label={image ? '사진 전체 화면으로 보기' : undefined}
+            >
+              {image ? (
+                <>
+                  {image.blurDataUrl && (
+                    <img
+                      src={image.blurDataUrl}
+                      alt=""
+                      aria-hidden
+                      className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl"
+                      draggable={false}
+                    />
+                  )}
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    draggable={false}
+                  />
+                </>
+              ) : (
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${meta.gradient}`}
+                  aria-hidden
+                >
+                  <div className="absolute inset-0 flex flex-col items-start justify-between p-5 lg:p-8">
+                    <span className="font-mono text-xs font-semibold tracking-[0.3em] text-white/60">
+                      {weekEntry.code} · {meta.label.toUpperCase()}
+                    </span>
+                    <span className="font-display text-7xl font-bold leading-none text-white/15 lg:text-9xl">
+                      {weekEntry.code}
+                    </span>
+                    <span className="max-w-xs text-xs leading-relaxed text-white/50 lg:hidden">
+                      사진 검증 대기 중인 슬롯입니다. 라이선스가 확인된 이미지로 교체됩니다.
+                    </span>
+                  </div>
+                </div>
+              )}
+            </button>
+
+            {/* 데스크톱 하단 그라데이션 */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 bg-gradient-to-t from-black/85 via-black/40 to-transparent lg:block"
+              aria-hidden
+            />
+            {image && (
+              <span className="pointer-events-none absolute right-3 top-3 hidden rounded-full bg-black/45 p-2 text-white/85 lg:block">
+                <Maximize2 className="h-4 w-4" aria-hidden />
+              </span>
+            )}
+          </div>
+
+          {/* 텍스트 영역: 모바일 하단 카드 / 데스크톱 하단 오버레이 */}
+          <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-panel p-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:p-6">
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+              <CategoryBadge category={issue.category} />
+              <MetaBadge>{issue.region}</MetaBadge>
+              <MetaBadge>
+                <span className="font-mono">{issue.date}</span>
+              </MetaBadge>
+              <MetaBadge>
+                <span className="font-mono font-semibold">{weekEntry.code}</span>
+              </MetaBadge>
+              {weekEntry.weekTheme && (
+                <span className="hidden min-w-0 truncate text-xs text-white/60 lg:inline">
+                  {weekEntry.weekTheme}
+                </span>
+              )}
+            </div>
+
+            <h2 className="line-clamp-2 shrink-0 font-display text-xl font-bold leading-snug text-paper lg:text-4xl lg:leading-tight">
+              {issue.headline}
+            </h2>
+
+            <p className="line-clamp-3 shrink-0 text-sm leading-relaxed text-paper-dim lg:text-base lg:text-white/80">
+              {issue.summary}
+            </p>
+
+            {/* 사진 캡션·출처·라이선스 */}
+            {image && (
+              <p className="truncate text-xs text-white/60" title={image.caption}>
+                {image.caption} · {image.credit} · {image.license}
+              </p>
+            )}
+
+            {/* 원문 출처 링크 */}
+            <div className="mt-auto flex min-w-0 shrink-0 items-center gap-2 overflow-hidden pt-1">
+              {issue.sources.length > 0 ? (
+                <>
+                  <Link2 className="h-3.5 w-3.5 shrink-0 text-paper-dim" aria-hidden />
+                  <div className="flex min-w-0 gap-1.5 overflow-hidden">
+                    {issue.sources.map((s) => (
+                      <a
+                        key={s.url}
+                        href={s.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex max-w-[220px] shrink-0 items-center gap-1 truncate rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-paper transition hover:bg-white/20"
+                        title={`${s.publisher} — ${s.title}`}
+                      >
+                        <span className="truncate">{s.publisher}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden />
+                      </a>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <span className="truncate text-[11px] text-paper-dim/70">
+                  출처 검증 대기 중
+                </span>
+              )}
+              {image && (
+                <a
+                  href={image.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="ml-auto hidden shrink-0 items-center gap-1 text-[11px] font-medium text-white/70 transition hover:text-white lg:inline-flex"
+                >
+                  원본 사진 <ExternalLink className="h-3 w-3" aria-hidden />
+                </a>
+              )}
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+
+      {/* 라이트박스 */}
+      <AnimatePresence>
+        {lightboxOpen && image && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0.1 : 0.2 }}
+            className="fixed inset-0 z-50 flex flex-col bg-black/92 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label="사진 크게 보기"
+            onClick={onCloseLightbox}
+          >
+            <div className="flex h-14 shrink-0 items-center justify-between px-4">
+              <span className="truncate font-mono text-xs tracking-widest text-white/60">
+                {weekEntry.code} · {meta.label}
+              </span>
+              <button
+                type="button"
+                onClick={onCloseLightbox}
+                aria-label="닫기 (Esc)"
+                className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+              >
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            </div>
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
+              <motion.img
+                src={image.src}
+                alt={image.alt}
+                initial={reduceMotion ? undefined : { scale: 0.97 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="max-h-full max-w-full object-contain"
+                onClick={(e) => e.stopPropagation()}
+                draggable={false}
+              />
+            </div>
+            <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
+              <p className="truncate text-sm font-medium text-white" title={image.caption}>
+                {image.caption}
+              </p>
+              <p className="truncate text-xs text-white/55">
+                {image.credit} · {image.license}
+                {' · '}
+                <a
+                  href={image.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline underline-offset-2 hover:text-white"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  원본 사진 페이지
+                </a>
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

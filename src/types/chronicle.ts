@@ -1,0 +1,59 @@
+export type CategoryId =
+  | 'world' // 국제·외교
+  | 'tech' // 과학·기술·AI
+  | 'economy' // 경제·시장
+  | 'climate' // 기후·재난
+  | 'culture' // 문화·엔터
+  | 'sports'; // 스포츠
+
+export interface SourceLink {
+  publisher: string; // 예: "Reuters", "AP", "BBC", "The Guardian"
+  title: string;
+  url: string;
+}
+
+export interface IssueImage {
+  src: string; // "/images/2026/w01-01.webp"
+  blurDataUrl?: string; // 전환 시 깜빡임 방지용 저해상도 데이터
+  alt: string;
+  caption: string; // 사진 장면 1줄 설명
+  credit: string; // 촬영자 / 기관명
+  license: string; // 예: "CC BY-SA 4.0", "Public Domain"
+  sourceUrl: string; // 원본 파일 페이지 URL
+}
+
+export interface IssueItem {
+  id: string; // "2026-w01-01"
+  priority: 'lead' | 'sub'; // 주차 진입 시 기본 포커스 여부
+  category: CategoryId;
+  region: string; // 예: "Global", "East Asia", "Europe", "Americas"
+  date: string; // "2026-01-03"
+  headline: string; // 35자 내외 권장 (line-clamp-2)
+  summary: string; // 2~3문장 핵심 요약 (line-clamp-3)
+  image?: IssueImage; // 없으면 타이포 + 카테고리 그라데이션 폴백
+  sources: SourceLink[];
+}
+
+export interface WeekEntry {
+  week: number; // 1 ~ 53
+  code: string; // "W01" ~ "W53"
+  month: number; // 1 ~ 12 (과반수 요일이 속한 대표 월)
+  dateRange: string; // "2026.01.01 – 01.04"
+  weekTheme?: string; // 그 주를 묶는 한 줄 키워드 (선택)
+  issues: IssueItem[]; // 주당 1~5개 이슈
+}
+
+export interface MonthMeta {
+  month: number; // 1 ~ 12
+  season: 'winter' | 'spring' | 'summer' | 'autumn';
+  accentColor: string; // HEX 포인트 컬러
+  title: string; // 예: "January"
+  themeLine: string; // 한 줄 요약
+}
+
+/** 지원 연도 인덱스 (`src/data/years.json` 한 항목) */
+export interface YearIndex {
+  year: number;
+  /** 해당 연도의 ISO 주차 수 (52 또는 53) */
+  weeks: number;
+}

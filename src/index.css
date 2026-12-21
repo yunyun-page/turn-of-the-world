@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --color-ink: #0a0a0b;
+  --color-panel: #141416;
+  --color-panel-2: #1c1c1f;
+  --color-paper: #e8e3d8;
+  --color-paper-dim: #a8a29e;
+}
+
+/* 논스크롤 가드레일: 어떤 뷰포트에서도 페이지 스크롤바를 만들지 않는다 */
+html,
+body,
+#root {
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 타임라인 슬라이더 */
+input[type="range"].totw-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--accent, #e8e3d8) 0%,
+    var(--accent, #e8e3d8) var(--fill, 0%),
+    rgb(255 255 255 / 0.14) var(--fill, 0%),
+    rgb(255 255 255 / 0.14) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].totw-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 3px solid var(--accent, #e8e3d8);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+}
+input[type="range"].totw-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 3px solid var(--accent, #e8e3d8);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+}
+
+/* 오버레이 내부 스크롤 전용 얇은 스크롤바 */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+}
