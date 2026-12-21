@@ -39,36 +39,8 @@ export function TimelineDock({
     weeks.length > 1 ? ((previewWeek - 1) / (weeks.length - 1)) * 100 : 0;
 
   return (
-    <footer className="h-20 shrink-0 border-t border-white/10 bg-ink px-3 pb-2 pt-1.5 sm:px-4">
-      {/* 12개월 점프 */}
-      <nav aria-label="월 이동" className="grid grid-cols-12 gap-1">
-        {months.map((m) => {
-          const active = current?.month === m.month;
-          return (
-            <button
-              key={m.month}
-              type="button"
-              onClick={() => onMonthJump(m.month)}
-              aria-pressed={active}
-              title={`${m.title} — ${m.themeLine}`}
-              className={`flex items-center justify-center gap-1 rounded-md py-1 text-[11px] font-medium transition sm:text-xs ${
-                active ? 'font-bold text-ink' : 'text-paper-dim hover:bg-white/5 hover:text-paper'
-              }`}
-              style={active ? { backgroundColor: m.accentColor } : undefined}
-            >
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: active ? '#0a0a0b' : m.accentColor }}
-                aria-hidden
-              />
-              <span className="hidden sm:inline">{m.month}월</span>
-              <span className="sm:hidden">{m.month}</span>
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* 주차 스크러버 */}
+    <footer className="flex h-20 shrink-0 flex-col border-t border-white/10 bg-ink px-3 pb-1.5 pt-1 sm:px-4">
+      {/* 주차 스크러버 (상단) */}
       <div className="relative flex items-center gap-2 pt-5">
         {/* 호버/현재 주차 툴팁 프리뷰 */}
         {preview && (
@@ -129,6 +101,34 @@ export function TimelineDock({
           {current?.code}
         </span>
       </div>
+
+      {/* 12개월 점프 (하단) */}
+      <nav aria-label="월 이동" className="mt-1 grid grid-cols-12 gap-1">
+        {months.map((m) => {
+          const active = current?.month === m.month;
+          return (
+            <button
+              key={m.month}
+              type="button"
+              onClick={() => onMonthJump(m.month)}
+              aria-pressed={active}
+              title={`${m.title} — ${m.themeLine}`}
+              className={`flex items-center justify-center gap-1 rounded-md py-0.5 text-[11px] font-medium transition sm:text-xs ${
+                active ? 'font-bold text-ink' : 'text-paper-dim hover:bg-white/5 hover:text-paper'
+              }`}
+              style={active ? { backgroundColor: m.accentColor } : undefined}
+            >
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: active ? '#0a0a0b' : m.accentColor }}
+                aria-hidden
+              />
+              <span className="hidden sm:inline">{m.month}월</span>
+              <span className="sm:hidden">{m.month}</span>
+            </button>
+          );
+        })}
+      </nav>
     </footer>
   );
 }

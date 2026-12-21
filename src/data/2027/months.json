@@ -1,0 +1,86 @@
+[
+  {
+    "month": 1,
+    "season": "winter",
+    "accentColor": "#38bdf8",
+    "title": "January",
+    "themeLine": "새해의 시작, 결빙의 계절"
+  },
+  {
+    "month": 2,
+    "season": "winter",
+    "accentColor": "#818cf8",
+    "title": "February",
+    "themeLine": "가장 짧은 달, 가장 긴 준비"
+  },
+  {
+    "month": 3,
+    "season": "spring",
+    "accentColor": "#4ade80",
+    "title": "March",
+    "themeLine": "봄의 문턱, 흔들리는 질서"
+  },
+  {
+    "month": 4,
+    "season": "spring",
+    "accentColor": "#a3e635",
+    "title": "April",
+    "themeLine": "벚꽃과 총선의 계절"
+  },
+  {
+    "month": 5,
+    "season": "spring",
+    "accentColor": "#2dd4bf",
+    "title": "May",
+    "themeLine": "노동절과 초록의 확장"
+  },
+  {
+    "month": 6,
+    "season": "summer",
+    "accentColor": "#fbbf24",
+    "title": "June",
+    "themeLine": "장마 전야, 열기의 시작"
+  },
+  {
+    "month": 7,
+    "season": "summer",
+    "accentColor": "#fb923c",
+    "title": "July",
+    "themeLine": "한여름, 세계는 휴가 모드"
+  },
+  {
+    "month": 8,
+    "season": "summer",
+    "accentColor": "#f87171",
+    "title": "August",
+    "themeLine": "폭염과 휴전의 줄타기"
+  },
+  {
+    "month": 9,
+    "season": "autumn",
+    "accentColor": "#e879f9",
+    "title": "September",
+    "themeLine": "가을의 시작, 새 학기와 새 회기"
+  },
+  {
+    "month": 10,
+    "season": "autumn",
+    "accentColor": "#f59e0b",
+    "title": "October",
+    "themeLine": "단풍과 예산 심의의 달"
+  },
+  {
+    "month": 11,
+    "season": "autumn",
+    "accentColor": "#b45309",
+    "title": "November",
+    "themeLine": "겨울의 문, 연말 수싸움"
+  },
+  {
+    "month": 12,
+    "season": "winter",
+    "accentColor": "#60a5fa",
+    "title": "December",
+    "themeLine": "한 해의 마무리, 크리스마스 주간"
+  }
+]

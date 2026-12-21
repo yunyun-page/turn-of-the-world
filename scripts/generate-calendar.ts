@@ -139,4 +139,20 @@ for (let week = 1; week <= weekCount; week += 1) {
 
 writeFileSync(join(dataDir, 'months.json'), `${JSON.stringify(MONTHS, null, 2)}\n`);
 writeFileSync(weeksPath, `${JSON.stringify(weeks, null, 2)}\n`);
+
+// years.json 인덱스 갱신 (연도 전환 UI 노출용)
+const yearsPath = join(root, 'src', 'data', 'years.json');
+let yearsList: { year: number; weeks: number }[] = [];
+if (existsSync(yearsPath)) {
+  try {
+    yearsList = JSON.parse(readFileSync(yearsPath, 'utf8'));
+  } catch {
+    yearsList = [];
+  }
+}
+yearsList = yearsList.filter((y) => y.year !== year);
+yearsList.push({ year, weeks: weekCount });
+yearsList.sort((a, b) => a.year - b.year);
+writeFileSync(yearsPath, `${JSON.stringify(yearsList, null, 2)}\n`);
+
 console.log(`Generated ${year}: ${weekCount} ISO weeks -> ${weeksPath}`);

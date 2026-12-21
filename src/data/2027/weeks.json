@@ -1,0 +1,2030 @@
+[
+  {
+    "week": 1,
+    "code": "W01",
+    "month": 1,
+    "dateRange": "2027.01.04 – 01.10",
+    "weekTheme": "새해의 시작, 결빙의 계절",
+    "issues": [
+      {
+        "id": "2027-w01-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-01-05",
+        "headline": "1월 첫 주 · 국제 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w01-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-01-06",
+        "headline": "1월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w01-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-01-07",
+        "headline": "1월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 2,
+    "code": "W02",
+    "month": 1,
+    "dateRange": "2027.01.11 – 01.17",
+    "weekTheme": "새해의 시작, 결빙의 계절",
+    "issues": [
+      {
+        "id": "2027-w02-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-01-12",
+        "headline": "1월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w02-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-01-13",
+        "headline": "1월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w02-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-01-14",
+        "headline": "1월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 3,
+    "code": "W03",
+    "month": 1,
+    "dateRange": "2027.01.18 – 01.24",
+    "weekTheme": "새해의 시작, 결빙의 계절",
+    "issues": [
+      {
+        "id": "2027-w03-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-01-19",
+        "headline": "1월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w03-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-01-20",
+        "headline": "1월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w03-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-01-21",
+        "headline": "1월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 4,
+    "code": "W04",
+    "month": 1,
+    "dateRange": "2027.01.25 – 01.31",
+    "weekTheme": "새해의 시작, 결빙의 계절",
+    "issues": [
+      {
+        "id": "2027-w04-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-01-26",
+        "headline": "1월 넷째 주 · 경제 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w04-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-01-27",
+        "headline": "1월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w04-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-01-28",
+        "headline": "1월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "새해의 시작, 결빙의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 5,
+    "code": "W05",
+    "month": 2,
+    "dateRange": "2027.02.01 – 02.07",
+    "weekTheme": "가장 짧은 달, 가장 긴 준비",
+    "issues": [
+      {
+        "id": "2027-w05-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-02-02",
+        "headline": "2월 첫 주 · 문화 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w05-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-02-03",
+        "headline": "2월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w05-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-02-04",
+        "headline": "2월 첫 주 · 국제 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 6,
+    "code": "W06",
+    "month": 2,
+    "dateRange": "2027.02.08 – 02.14",
+    "weekTheme": "가장 짧은 달, 가장 긴 준비",
+    "issues": [
+      {
+        "id": "2027-w06-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-02-09",
+        "headline": "2월 둘째 주 · 스포츠 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w06-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-02-10",
+        "headline": "2월 둘째 주 · 국제 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w06-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-02-11",
+        "headline": "2월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 7,
+    "code": "W07",
+    "month": 2,
+    "dateRange": "2027.02.15 – 02.21",
+    "weekTheme": "가장 짧은 달, 가장 긴 준비",
+    "issues": [
+      {
+        "id": "2027-w07-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-02-16",
+        "headline": "2월 셋째 주 · 국제 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w07-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-02-17",
+        "headline": "2월 셋째 주 · 기후·재난 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w07-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-02-18",
+        "headline": "2월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 8,
+    "code": "W08",
+    "month": 2,
+    "dateRange": "2027.02.22 – 02.28",
+    "weekTheme": "가장 짧은 달, 가장 긴 준비",
+    "issues": [
+      {
+        "id": "2027-w08-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-02-23",
+        "headline": "2월 넷째 주 · 기후·재난 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w08-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-02-24",
+        "headline": "2월 넷째 주 · 과학·기술 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w08-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-02-25",
+        "headline": "2월 넷째 주 · 경제 이슈 슬롯",
+        "summary": "가장 짧은 달, 가장 긴 준비 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 9,
+    "code": "W09",
+    "month": 3,
+    "dateRange": "2027.03.01 – 03.07",
+    "weekTheme": "봄의 문턱, 흔들리는 질서",
+    "issues": [
+      {
+        "id": "2027-w09-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-03-02",
+        "headline": "3월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w09-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-03-03",
+        "headline": "3월 첫 주 · 경제 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w09-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-03-04",
+        "headline": "3월 첫 주 · 문화 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 10,
+    "code": "W10",
+    "month": 3,
+    "dateRange": "2027.03.08 – 03.14",
+    "weekTheme": "봄의 문턱, 흔들리는 질서",
+    "issues": [
+      {
+        "id": "2027-w10-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-03-09",
+        "headline": "3월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w10-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-03-10",
+        "headline": "3월 둘째 주 · 문화 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w10-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-03-11",
+        "headline": "3월 둘째 주 · 스포츠 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 11,
+    "code": "W11",
+    "month": 3,
+    "dateRange": "2027.03.15 – 03.21",
+    "weekTheme": "봄의 문턱, 흔들리는 질서",
+    "issues": [
+      {
+        "id": "2027-w11-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-03-16",
+        "headline": "3월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w11-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-03-17",
+        "headline": "3월 셋째 주 · 스포츠 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w11-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-03-18",
+        "headline": "3월 셋째 주 · 국제 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 12,
+    "code": "W12",
+    "month": 3,
+    "dateRange": "2027.03.22 – 03.28",
+    "weekTheme": "봄의 문턱, 흔들리는 질서",
+    "issues": [
+      {
+        "id": "2027-w12-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-03-23",
+        "headline": "3월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w12-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-03-24",
+        "headline": "3월 넷째 주 · 국제 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w12-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-03-25",
+        "headline": "3월 넷째 주 · 기후·재난 이슈 슬롯",
+        "summary": "봄의 문턱, 흔들리는 질서 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 13,
+    "code": "W13",
+    "month": 4,
+    "dateRange": "2027.03.29 – 04.04",
+    "weekTheme": "벚꽃과 총선의 계절",
+    "issues": [
+      {
+        "id": "2027-w13-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-03-30",
+        "headline": "4월 첫 주 · 국제 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w13-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-03-31",
+        "headline": "4월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w13-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-04-01",
+        "headline": "4월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 14,
+    "code": "W14",
+    "month": 4,
+    "dateRange": "2027.04.05 – 04.11",
+    "weekTheme": "벚꽃과 총선의 계절",
+    "issues": [
+      {
+        "id": "2027-w14-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-04-06",
+        "headline": "4월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w14-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-04-07",
+        "headline": "4월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w14-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-04-08",
+        "headline": "4월 첫 주 · 경제 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 15,
+    "code": "W15",
+    "month": 4,
+    "dateRange": "2027.04.12 – 04.18",
+    "weekTheme": "벚꽃과 총선의 계절",
+    "issues": [
+      {
+        "id": "2027-w15-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-04-13",
+        "headline": "4월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w15-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-04-14",
+        "headline": "4월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w15-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-04-15",
+        "headline": "4월 둘째 주 · 문화 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 16,
+    "code": "W16",
+    "month": 4,
+    "dateRange": "2027.04.19 – 04.25",
+    "weekTheme": "벚꽃과 총선의 계절",
+    "issues": [
+      {
+        "id": "2027-w16-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-04-20",
+        "headline": "4월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w16-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-04-21",
+        "headline": "4월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w16-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-04-22",
+        "headline": "4월 셋째 주 · 스포츠 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 17,
+    "code": "W17",
+    "month": 4,
+    "dateRange": "2027.04.26 – 05.02",
+    "weekTheme": "벚꽃과 총선의 계절",
+    "issues": [
+      {
+        "id": "2027-w17-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-04-27",
+        "headline": "4월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w17-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-04-28",
+        "headline": "4월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w17-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-04-29",
+        "headline": "4월 넷째 주 · 국제 이슈 슬롯",
+        "summary": "벚꽃과 총선의 계절 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 18,
+    "code": "W18",
+    "month": 5,
+    "dateRange": "2027.05.03 – 05.09",
+    "weekTheme": "노동절과 초록의 확장",
+    "issues": [
+      {
+        "id": "2027-w18-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-05-04",
+        "headline": "5월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w18-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-05-05",
+        "headline": "5월 첫 주 · 국제 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w18-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-05-06",
+        "headline": "5월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 19,
+    "code": "W19",
+    "month": 5,
+    "dateRange": "2027.05.10 – 05.16",
+    "weekTheme": "노동절과 초록의 확장",
+    "issues": [
+      {
+        "id": "2027-w19-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-05-11",
+        "headline": "5월 둘째 주 · 국제 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w19-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-05-12",
+        "headline": "5월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w19-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-05-13",
+        "headline": "5월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 20,
+    "code": "W20",
+    "month": 5,
+    "dateRange": "2027.05.17 – 05.23",
+    "weekTheme": "노동절과 초록의 확장",
+    "issues": [
+      {
+        "id": "2027-w20-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-05-18",
+        "headline": "5월 셋째 주 · 기후·재난 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w20-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-05-19",
+        "headline": "5월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w20-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-05-20",
+        "headline": "5월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 21,
+    "code": "W21",
+    "month": 5,
+    "dateRange": "2027.05.24 – 05.30",
+    "weekTheme": "노동절과 초록의 확장",
+    "issues": [
+      {
+        "id": "2027-w21-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-05-25",
+        "headline": "5월 넷째 주 · 과학·기술 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w21-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-05-26",
+        "headline": "5월 넷째 주 · 경제 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w21-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-05-27",
+        "headline": "5월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "노동절과 초록의 확장 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 22,
+    "code": "W22",
+    "month": 6,
+    "dateRange": "2027.05.31 – 06.06",
+    "weekTheme": "장마 전야, 열기의 시작",
+    "issues": [
+      {
+        "id": "2027-w22-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-06-01",
+        "headline": "6월 첫 주 · 경제 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w22-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-06-02",
+        "headline": "6월 첫 주 · 문화 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w22-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-06-03",
+        "headline": "6월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 23,
+    "code": "W23",
+    "month": 6,
+    "dateRange": "2027.06.07 – 06.13",
+    "weekTheme": "장마 전야, 열기의 시작",
+    "issues": [
+      {
+        "id": "2027-w23-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-06-08",
+        "headline": "6월 첫 주 · 문화 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w23-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-06-09",
+        "headline": "6월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w23-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-06-10",
+        "headline": "6월 첫 주 · 국제 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 24,
+    "code": "W24",
+    "month": 6,
+    "dateRange": "2027.06.14 – 06.20",
+    "weekTheme": "장마 전야, 열기의 시작",
+    "issues": [
+      {
+        "id": "2027-w24-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-06-15",
+        "headline": "6월 둘째 주 · 스포츠 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w24-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-06-16",
+        "headline": "6월 둘째 주 · 국제 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w24-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-06-17",
+        "headline": "6월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 25,
+    "code": "W25",
+    "month": 6,
+    "dateRange": "2027.06.21 – 06.27",
+    "weekTheme": "장마 전야, 열기의 시작",
+    "issues": [
+      {
+        "id": "2027-w25-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-06-22",
+        "headline": "6월 셋째 주 · 국제 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w25-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-06-23",
+        "headline": "6월 셋째 주 · 기후·재난 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w25-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-06-24",
+        "headline": "6월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "장마 전야, 열기의 시작 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 26,
+    "code": "W26",
+    "month": 7,
+    "dateRange": "2027.06.28 – 07.04",
+    "weekTheme": "한여름, 세계는 휴가 모드",
+    "issues": [
+      {
+        "id": "2027-w26-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-06-29",
+        "headline": "7월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w26-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-06-30",
+        "headline": "7월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w26-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-07-01",
+        "headline": "7월 첫 주 · 경제 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 27,
+    "code": "W27",
+    "month": 7,
+    "dateRange": "2027.07.05 – 07.11",
+    "weekTheme": "한여름, 세계는 휴가 모드",
+    "issues": [
+      {
+        "id": "2027-w27-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-07-06",
+        "headline": "7월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w27-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-07-07",
+        "headline": "7월 첫 주 · 경제 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w27-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-07-08",
+        "headline": "7월 첫 주 · 문화 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 28,
+    "code": "W28",
+    "month": 7,
+    "dateRange": "2027.07.12 – 07.18",
+    "weekTheme": "한여름, 세계는 휴가 모드",
+    "issues": [
+      {
+        "id": "2027-w28-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-07-13",
+        "headline": "7월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w28-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-07-14",
+        "headline": "7월 둘째 주 · 문화 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w28-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-07-15",
+        "headline": "7월 둘째 주 · 스포츠 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 29,
+    "code": "W29",
+    "month": 7,
+    "dateRange": "2027.07.19 – 07.25",
+    "weekTheme": "한여름, 세계는 휴가 모드",
+    "issues": [
+      {
+        "id": "2027-w29-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-07-20",
+        "headline": "7월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w29-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-07-21",
+        "headline": "7월 셋째 주 · 스포츠 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w29-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-07-22",
+        "headline": "7월 셋째 주 · 국제 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 30,
+    "code": "W30",
+    "month": 7,
+    "dateRange": "2027.07.26 – 08.01",
+    "weekTheme": "한여름, 세계는 휴가 모드",
+    "issues": [
+      {
+        "id": "2027-w30-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-07-27",
+        "headline": "7월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w30-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-07-28",
+        "headline": "7월 넷째 주 · 국제 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w30-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-07-29",
+        "headline": "7월 넷째 주 · 기후·재난 이슈 슬롯",
+        "summary": "한여름, 세계는 휴가 모드 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 31,
+    "code": "W31",
+    "month": 8,
+    "dateRange": "2027.08.02 – 08.08",
+    "weekTheme": "폭염과 휴전의 줄타기",
+    "issues": [
+      {
+        "id": "2027-w31-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-08-03",
+        "headline": "8월 첫 주 · 국제 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w31-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-08-04",
+        "headline": "8월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w31-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-08-05",
+        "headline": "8월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 32,
+    "code": "W32",
+    "month": 8,
+    "dateRange": "2027.08.09 – 08.15",
+    "weekTheme": "폭염과 휴전의 줄타기",
+    "issues": [
+      {
+        "id": "2027-w32-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-08-10",
+        "headline": "8월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w32-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-08-11",
+        "headline": "8월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w32-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-08-12",
+        "headline": "8월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 33,
+    "code": "W33",
+    "month": 8,
+    "dateRange": "2027.08.16 – 08.22",
+    "weekTheme": "폭염과 휴전의 줄타기",
+    "issues": [
+      {
+        "id": "2027-w33-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-08-17",
+        "headline": "8월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w33-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-08-18",
+        "headline": "8월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w33-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-08-19",
+        "headline": "8월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 34,
+    "code": "W34",
+    "month": 8,
+    "dateRange": "2027.08.23 – 08.29",
+    "weekTheme": "폭염과 휴전의 줄타기",
+    "issues": [
+      {
+        "id": "2027-w34-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-08-24",
+        "headline": "8월 넷째 주 · 경제 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w34-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-08-25",
+        "headline": "8월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w34-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-08-26",
+        "headline": "8월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "폭염과 휴전의 줄타기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 35,
+    "code": "W35",
+    "month": 9,
+    "dateRange": "2027.08.30 – 09.05",
+    "weekTheme": "가을의 시작, 새 학기와 새 회기",
+    "issues": [
+      {
+        "id": "2027-w35-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-08-31",
+        "headline": "9월 첫 주 · 문화 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w35-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-09-01",
+        "headline": "9월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w35-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-09-02",
+        "headline": "9월 첫 주 · 국제 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 36,
+    "code": "W36",
+    "month": 9,
+    "dateRange": "2027.09.06 – 09.12",
+    "weekTheme": "가을의 시작, 새 학기와 새 회기",
+    "issues": [
+      {
+        "id": "2027-w36-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-09-07",
+        "headline": "9월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w36-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-09-08",
+        "headline": "9월 첫 주 · 국제 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w36-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-09-09",
+        "headline": "9월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 37,
+    "code": "W37",
+    "month": 9,
+    "dateRange": "2027.09.13 – 09.19",
+    "weekTheme": "가을의 시작, 새 학기와 새 회기",
+    "issues": [
+      {
+        "id": "2027-w37-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-09-14",
+        "headline": "9월 둘째 주 · 국제 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w37-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-09-15",
+        "headline": "9월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w37-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-09-16",
+        "headline": "9월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 38,
+    "code": "W38",
+    "month": 9,
+    "dateRange": "2027.09.20 – 09.26",
+    "weekTheme": "가을의 시작, 새 학기와 새 회기",
+    "issues": [
+      {
+        "id": "2027-w38-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-09-21",
+        "headline": "9월 셋째 주 · 기후·재난 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w38-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-09-22",
+        "headline": "9월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w38-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-09-23",
+        "headline": "9월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 39,
+    "code": "W39",
+    "month": 9,
+    "dateRange": "2027.09.27 – 10.03",
+    "weekTheme": "가을의 시작, 새 학기와 새 회기",
+    "issues": [
+      {
+        "id": "2027-w39-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-09-28",
+        "headline": "9월 넷째 주 · 과학·기술 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w39-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-09-29",
+        "headline": "9월 넷째 주 · 경제 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w39-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-09-30",
+        "headline": "9월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "가을의 시작, 새 학기와 새 회기 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 40,
+    "code": "W40",
+    "month": 10,
+    "dateRange": "2027.10.04 – 10.10",
+    "weekTheme": "단풍과 예산 심의의 달",
+    "issues": [
+      {
+        "id": "2027-w40-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-10-05",
+        "headline": "10월 첫 주 · 경제 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w40-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-10-06",
+        "headline": "10월 첫 주 · 문화 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w40-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-10-07",
+        "headline": "10월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 41,
+    "code": "W41",
+    "month": 10,
+    "dateRange": "2027.10.11 – 10.17",
+    "weekTheme": "단풍과 예산 심의의 달",
+    "issues": [
+      {
+        "id": "2027-w41-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-10-12",
+        "headline": "10월 둘째 주 · 문화 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w41-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-10-13",
+        "headline": "10월 둘째 주 · 스포츠 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w41-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-10-14",
+        "headline": "10월 둘째 주 · 국제 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 42,
+    "code": "W42",
+    "month": 10,
+    "dateRange": "2027.10.18 – 10.24",
+    "weekTheme": "단풍과 예산 심의의 달",
+    "issues": [
+      {
+        "id": "2027-w42-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-10-19",
+        "headline": "10월 셋째 주 · 스포츠 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w42-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-10-20",
+        "headline": "10월 셋째 주 · 국제 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w42-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-10-21",
+        "headline": "10월 셋째 주 · 기후·재난 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 43,
+    "code": "W43",
+    "month": 10,
+    "dateRange": "2027.10.25 – 10.31",
+    "weekTheme": "단풍과 예산 심의의 달",
+    "issues": [
+      {
+        "id": "2027-w43-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-10-26",
+        "headline": "10월 넷째 주 · 국제 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w43-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-10-27",
+        "headline": "10월 넷째 주 · 기후·재난 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w43-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-10-28",
+        "headline": "10월 넷째 주 · 과학·기술 이슈 슬롯",
+        "summary": "단풍과 예산 심의의 달 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 44,
+    "code": "W44",
+    "month": 11,
+    "dateRange": "2027.11.01 – 11.07",
+    "weekTheme": "겨울의 문, 연말 수싸움",
+    "issues": [
+      {
+        "id": "2027-w44-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-11-02",
+        "headline": "11월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w44-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-11-03",
+        "headline": "11월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w44-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-11-04",
+        "headline": "11월 첫 주 · 경제 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 45,
+    "code": "W45",
+    "month": 11,
+    "dateRange": "2027.11.08 – 11.14",
+    "weekTheme": "겨울의 문, 연말 수싸움",
+    "issues": [
+      {
+        "id": "2027-w45-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-11-09",
+        "headline": "11월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w45-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-11-10",
+        "headline": "11월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w45-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-11-11",
+        "headline": "11월 둘째 주 · 문화 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 46,
+    "code": "W46",
+    "month": 11,
+    "dateRange": "2027.11.15 – 11.21",
+    "weekTheme": "겨울의 문, 연말 수싸움",
+    "issues": [
+      {
+        "id": "2027-w46-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-11-16",
+        "headline": "11월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w46-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-11-17",
+        "headline": "11월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w46-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-11-18",
+        "headline": "11월 셋째 주 · 스포츠 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 47,
+    "code": "W47",
+    "month": 11,
+    "dateRange": "2027.11.22 – 11.28",
+    "weekTheme": "겨울의 문, 연말 수싸움",
+    "issues": [
+      {
+        "id": "2027-w47-slot-1",
+        "priority": "lead",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-11-23",
+        "headline": "11월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w47-slot-2",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-11-24",
+        "headline": "11월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w47-slot-3",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-11-25",
+        "headline": "11월 넷째 주 · 국제 이슈 슬롯",
+        "summary": "겨울의 문, 연말 수싸움 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 48,
+    "code": "W48",
+    "month": 12,
+    "dateRange": "2027.11.29 – 12.05",
+    "weekTheme": "한 해의 마무리, 크리스마스 주간",
+    "issues": [
+      {
+        "id": "2027-w48-slot-1",
+        "priority": "lead",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-11-30",
+        "headline": "12월 첫 주 · 스포츠 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w48-slot-2",
+        "priority": "sub",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-12-01",
+        "headline": "12월 첫 주 · 국제 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w48-slot-3",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-12-02",
+        "headline": "12월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 49,
+    "code": "W49",
+    "month": 12,
+    "dateRange": "2027.12.06 – 12.12",
+    "weekTheme": "한 해의 마무리, 크리스마스 주간",
+    "issues": [
+      {
+        "id": "2027-w49-slot-1",
+        "priority": "lead",
+        "category": "world",
+        "region": "Global",
+        "date": "2027-12-07",
+        "headline": "12월 첫 주 · 국제 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w49-slot-2",
+        "priority": "sub",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-12-08",
+        "headline": "12월 첫 주 · 기후·재난 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w49-slot-3",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-12-09",
+        "headline": "12월 첫 주 · 과학·기술 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 50,
+    "code": "W50",
+    "month": 12,
+    "dateRange": "2027.12.13 – 12.19",
+    "weekTheme": "한 해의 마무리, 크리스마스 주간",
+    "issues": [
+      {
+        "id": "2027-w50-slot-1",
+        "priority": "lead",
+        "category": "climate",
+        "region": "East Asia",
+        "date": "2027-12-14",
+        "headline": "12월 둘째 주 · 기후·재난 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w50-slot-2",
+        "priority": "sub",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-12-15",
+        "headline": "12월 둘째 주 · 과학·기술 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w50-slot-3",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-12-16",
+        "headline": "12월 둘째 주 · 경제 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 51,
+    "code": "W51",
+    "month": 12,
+    "dateRange": "2027.12.20 – 12.26",
+    "weekTheme": "한 해의 마무리, 크리스마스 주간",
+    "issues": [
+      {
+        "id": "2027-w51-slot-1",
+        "priority": "lead",
+        "category": "tech",
+        "region": "Europe",
+        "date": "2027-12-21",
+        "headline": "12월 셋째 주 · 과학·기술 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w51-slot-2",
+        "priority": "sub",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-12-22",
+        "headline": "12월 셋째 주 · 경제 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w51-slot-3",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-12-23",
+        "headline": "12월 셋째 주 · 문화 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "week": 52,
+    "code": "W52",
+    "month": 12,
+    "dateRange": "2027.12.27 – 2028.01.02",
+    "weekTheme": "한 해의 마무리, 크리스마스 주간",
+    "issues": [
+      {
+        "id": "2027-w52-slot-1",
+        "priority": "lead",
+        "category": "economy",
+        "region": "Americas",
+        "date": "2027-12-28",
+        "headline": "12월 넷째 주 · 경제 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w52-slot-2",
+        "priority": "sub",
+        "category": "culture",
+        "region": "Global",
+        "date": "2027-12-29",
+        "headline": "12월 넷째 주 · 문화 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      },
+      {
+        "id": "2027-w52-slot-3",
+        "priority": "sub",
+        "category": "sports",
+        "region": "Asia-Pacific",
+        "date": "2027-12-30",
+        "headline": "12월 넷째 주 · 스포츠 이슈 슬롯",
+        "summary": "한 해의 마무리, 크리스마스 주간 — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.",
+        "sources": []
+      }
+    ]
+  }
+]

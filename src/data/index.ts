@@ -1,7 +1,5 @@
 import type { MonthMeta, WeekEntry, YearIndex } from '../types/chronicle';
 import yearsRaw from './years.json';
-import weeks2026 from './2026/weeks.json';
-import months2026 from './2026/months.json';
 
 export const YEARS = yearsRaw as YearIndex[];
 
@@ -10,13 +8,30 @@ export interface YearData {
   months: MonthMeta[];
 }
 
-/** 연도별 정적 데이터 레지스트리. 새 연도는 `src/data/{year}/` 추가 후 여기에 등록한다. */
-const REGISTRY: Record<number, YearData> = {
-  2026: {
-    weeks: weeks2026 as WeekEntry[],
-    months: months2026 as MonthMeta[],
-  },
-};
+/**
+ * `src/data/{year}/` 아래 weeks.json / months.json 을 자동으로 등록한다.
+ * 새 연도는 폴더와 JSON만 추가하면 연도 전환 UI에 자동 반영된다.
+ */
+const weeksModules = import.meta.glob<WeekEntry[]>('./*/weeks.json', {
+  eager: true,
+  import: 'default',
+});
+const monthsModules = import.meta.glob<MonthMeta[]>('./*/months.json', {
+  eager: true,
+  import: 'default',
+});
+
+function yearOf(path: string): number {
+  const match = path.match(/\.\/(\d{4})\//);
+  return match ? Number(match[1]) : NaN;
+}
+
+const REGISTRY: Record<number, YearData> = {};
+for (const [path, weeks] of Object.entries(weeksModules)) {
+  const year = yearOf(path);
+  const months = monthsModules[`./${year}/months.json`] ?? [];
+  if (Number.isFinite(year)) REGISTRY[year] = { weeks, months };
+}
 
 export function getYearData(year: number): YearData {
   return REGISTRY[year] ?? REGISTRY[YEARS[0].year];
