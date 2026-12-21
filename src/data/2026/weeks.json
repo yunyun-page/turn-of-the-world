@@ -2958,7 +2958,16 @@
             "title": "Current events — June 1, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_June_1"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w23-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAYCAQT/xAAjEAACAgIBBAIDAAAAAAAAAAABAgADERIEEyEiMVFhcZGx/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/AKc8qgDJuQD5LYna7UuXatwV+QZLW8tbVCLq3lsOxyDNLzeTQFVOm2+Trr/TJRT5Qp1NxpjOc9okpc/ItQpWprRj5KH8f1EUe1Kq09Kq/eINq+goJ/IiJlpjJPcxEQj/2Q==",
+          "alt": "Shops along main street Nanyuki, Kenya",
+          "caption": "Shops along main street Nanyuki, Kenya",
+          "credit": "Christiaan Kooyman",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nanyuki_main_street.jpg"
+        }
       },
       {
         "id": "2026-w23-03",
@@ -6413,7 +6422,16 @@
             "title": "Current events — November 30, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_November_30"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w49-01.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAIDAAAAAAAAAAAAAAAAAAEDAgQF/8QAJhAAAgIBAgQHAQAAAAAAAAAAAQIAAxEEIQUSFHETM0FCQ2GBUf/EABcBAQEBAQAAAAAAAAAAAAAAAAEDAAL/xAAZEQEBAQADAAAAAAAAAAAAAAABABETIVH/2gAMAwEAAhEDEQA/AFwvp2XxArMpPOoIzvv9wvDjVpyxCtYu4VTsSNwe4my/FUIAFWO7SocWfmwa8DPo0g8jGljUz3aY39Mr6ljsSuA/2YlvWq5zy2E/2Jxj5bS4Q1GfaP2XV33Hy1x2WIl2Mpdrvkf8JiIgPUN//9k=",
+          "alt": "This is a photo of a natural heritage site in Bangladesh identified by the ID:",
+          "caption": "This is a photo of a natural heritage site in Bangladesh identified by the ID:",
+          "credit": "Md suzan akon",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Take_this_picture_from_Bhanga_area_of_Mudubi_in_Rangabali_upazila_of_Patuakhali_district.jpg"
+        }
       },
       {
         "id": "2026-w49-02",
