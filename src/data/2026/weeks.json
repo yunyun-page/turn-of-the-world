@@ -215,7 +215,16 @@
             "title": "Current events — January 9, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_January_9"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w02-03.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAJBAAAgIBBAEEAwAAAAAAAAAAAQIAAxEEEiExQQUTIlEUcZH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAAL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/ALtZL9KanRxu+SEjoiUNYlJytTs48BT3NNVje4iHTsiDjcfAlm1WrJrU2gnBG6RYq/UNarfKg4KgM2CT/ImtSRltjLt5/Q8xIMrXowwfyesdyarK6gQq3jP1xETcwVT2pYpUjUc/cREpgr//2Q==",
+          "alt": "Sede del MERCOSUR, Montevideo, Uruguay, vista aérea.",
+          "caption": "Sede del MERCOSUR, Montevideo, Uruguay, vista aérea.",
+          "credit": "Fedaro",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sede_del_MERCOSUR.jpg"
+        }
       },
       {
         "id": "2026-w02-04",
@@ -2413,7 +2422,16 @@
             "title": "Current events — May 2, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_May_2"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w18-03.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAED/8QAGRABAQEAAwAAAAAAAAAAAAAAAAERAiKB/8QAFwEBAAMAAAAAAAAAAAAAAAAAAAECA//EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDKKhOXbLPWlUUUSGGAC4AD/9k=",
+          "alt": "An Airbus of Spirit Airlines flying over Las Vegas, Nevada after taking off from McCarran International Airlines.",
+          "caption": "An Airbus of Spirit Airlines flying over Las Vegas, Nevada after taking off from McCarran International Airlines.",
+          "credit": "Noah Wulf",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spirit_Airlines_Airbus_over_Las_Vegas.jpg"
+        }
       },
       {
         "id": "2026-w18-04",
@@ -2478,7 +2496,16 @@
             "title": "Current events — May 4, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_May_4"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w19-01.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAIFBgT/xAAhEAACAQMDBQAAAAAAAAAAAAAAAQIDERIEEzEhJFFhgf/EABYBAQEBAAAAAAAAAAAAAAAAAAECAP/EABYRAQEBAAAAAAAAAAAAAAAAAAABEf/aAAwDAQACEQMRAD8A0OQyM8tXO19xfZHRGrScn3sVG1278MamLlyBQVtU4zko6jcV+bvqDYVdmhn7ALSi6i8gAC//2Q==",
+          "alt": "The original finding aid described this photograph as: Subject Operation/Series: DESERT SHIELD Country: Unknown Scene Camera Operator: Unknown Release Status: Released to Public",
+          "caption": "The original finding aid described this photograph as: Subject Operation/Series: DESERT SHIELD Country: Unknown Scene Camera Operator: Unknown Release Status: Released to Public",
+          "credit": "Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_port_view_of_the_guided_missile_frigate_USS_TAYLOR_(FFG-50)_as_it_passes_a_tanker_after_going_through_the_Strait_of_Hormuz_during_Operation_Desert_Shield_-_DPLA_-_1fb70620034c5304df096b4526972ace.jpeg"
+        }
       },
       {
         "id": "2026-w19-02",
