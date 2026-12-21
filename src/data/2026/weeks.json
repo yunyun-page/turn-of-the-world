@@ -4967,7 +4967,16 @@
             "title": "Current events — September 17, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_September_17"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w38-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQADAAAAAAAAAAAAAAAAAAQDBQb/xAAkEAACAQMDBAMBAAAAAAAAAAABAgADESEEEjEFE0FRIkJhgf/EABcBAAMBAAAAAAAAAAAAAAAAAAEDBAD/xAAaEQADAQEBAQAAAAAAAAAAAAAAARECIQNB/9oADAMBAAIRAxEAPwCPqXwo02UnI8SvpFfuIoYklgb5zMWppb9MMbiDJ+m6k0yVKbFVubZP5J934UeTTSOkVHrEU66KxVbiov2/kTV1tc6qnaZgyvux5/Ijc2dFayrwkbVCnTIOScW9SUVXAzZfN+DEQwC4oierX5zc+78xETBP/9k=",
+          "alt": "Golden lion tamarin.",
+          "caption": "Golden lion tamarin.",
+          "credit": "Jeroen Kransen",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_lion_tamarin_portrait3.jpg"
+        }
       },
       {
         "id": "2026-w38-03",
@@ -5621,7 +5630,16 @@
             "title": "Current events — October 25, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_October_25"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w43-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAUCAwQG/8QAIRAAAgEFAAEFAAAAAAAAAAAAAQIAAwQREiEiBRMxQVH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgD/xAAXEQEBAQEAAAAAAAAAAAAAAAAAAUFx/9oADAMBAAIRAxEAPwCw9vTpHemurDvj9/sieqXtC+dXok4CkeXJeaoK1MkEqUfDAGSN/TGra1AnvBirH2+ZzE8cliyigUDBiD3XsTc9axcuKfj3rKuvf2IyJtUr65S0sWdFXdsHHxsfueZqVjVdmZcEkk4iI4zEOxyO9+YiJBf/2Q==",
+          "alt": "This 1976 photograph shows two nurses standing in front of Ebola case #3, who was treated, and later died at Ngaliema Hospital, in Kinshasa, Zaire. Ebola hemorrhagic fever (Ebola H",
+          "caption": "This 1976 photograph shows two nurses standing in front of Ebola case #3, who was treated, and later died at Ngaliema Hospital, in Kinshasa, Zaire. Ebola hemorrhagic fever (Ebola H",
+          "credit": "Photo Credit: Content Providers(s): CDC/Dr. Lyle Conrad",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:7042_lores-Ebola-Zaire-CDC_Photo.jpg"
+        }
       },
       {
         "id": "2026-w43-03",
