@@ -47,7 +47,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                 type="button"
                 onClick={() => onSelect(issue)}
                 aria-pressed={isFocused}
-                className={`flex min-h-0 flex-1 gap-3 overflow-hidden rounded-2xl bg-panel p-3 text-left ring-1 transition hover:bg-panel-2 ${
+                className={`pressable hover-lift flex min-h-0 flex-1 gap-3 overflow-hidden rounded-2xl bg-panel p-3 text-left ring-1 hover:bg-panel-2 ${
                   isFocused ? 'ring-paper/50' : 'ring-white/10 hover:ring-white/25'
                 }`}
               >
@@ -84,7 +84,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                     <span className="truncate">{issue.region}</span>
                     <span className="ml-auto shrink-0 font-mono">{issue.date.slice(5)}</span>
                   </span>
-                  <span className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-paper">
+                  <span className="line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-[-0.02em] text-paper">
                     {issue.headline}
                   </span>
                   <span className="line-clamp-2 text-xs leading-relaxed text-paper-dim">
@@ -110,7 +110,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
             onClick={() => setPage((p) => Math.max(0, p - 1))}
             disabled={page === 0}
             aria-label="이전 서브 이슈 페이지"
-            className="rounded-full bg-white/5 p-1.5 text-paper ring-1 ring-white/10 transition enabled:hover:bg-white/15 disabled:opacity-30"
+            className="pressable-sm rounded-full bg-white/5 p-1.5 text-paper ring-1 ring-white/10 enabled:hover:bg-white/15 disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden />
           </button>
@@ -122,7 +122,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
             onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
             disabled={page >= pageCount - 1}
             aria-label="다음 서브 이슈 페이지"
-            className="rounded-full bg-white/5 p-1.5 text-paper ring-1 ring-white/10 transition enabled:hover:bg-white/15 disabled:opacity-30"
+            className="pressable-sm rounded-full bg-white/5 p-1.5 text-paper ring-1 ring-white/10 enabled:hover:bg-white/15 disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" aria-hidden />
           </button>

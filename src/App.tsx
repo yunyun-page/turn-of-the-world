@@ -202,7 +202,7 @@ export default function App() {
                 aria-selected={active}
                 aria-label={`${i + 1}번째 이슈: ${issue.headline}`}
                 onClick={() => handleSelectIssue(issue)}
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ring-1 transition ${
+                className={`pressable pressable-sm flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ring-1 ${
                   active
                     ? 'bg-paper text-ink ring-paper'
                     : 'bg-white/5 text-paper-dim ring-white/10 hover:text-paper'

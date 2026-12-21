@@ -97,7 +97,7 @@ export function TopBar({
         onClick={onTogglePlay}
         aria-pressed={isPlaying}
         title="자동 재생 (Space)"
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition ${
+        className={`pressable pressable-sm inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${
           isPlaying
             ? 'bg-paper text-ink ring-paper'
             : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
@@ -117,7 +117,7 @@ export function TopBar({
         onClick={onToggleIndex}
         aria-pressed={indexOpen}
         title="전체 주차 인덱스 (G)"
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition ${
+        className={`pressable pressable-sm inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${
           indexOpen
             ? 'bg-paper text-ink ring-paper'
             : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'

@@ -14,6 +14,67 @@
   --color-panel-2: #1c1c1f;
   --color-paper: #e8e3d8;
   --color-paper-dim: #a8a29e;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* 숫자 흔들림 방지 */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 눌림 피드백: transform/opacity만, 짧고 강한 ease-out */
+.pressable,
+.pressable-sm {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+.pressable:active {
+  transform: scale(0.98);
+}
+.pressable-sm:active {
+  transform: scale(0.96);
+}
+
+/* 호버 리프트는 정밀 포인터에서만 (터치 탭 오작동 방지) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* 인덱스 카드 등장: 짧은 stagger (오버레이 열 때만) */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.card-in {
+  animation: card-in 240ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-in {
+    animation: none;
+  }
+  .pressable:active,
+  .pressable-sm:active {
+    transform: none;
+  }
 }
 
 /* 논스크롤 가드레일: 어떤 뷰포트에서도 페이지 스크롤바를 만들지 않는다 */
@@ -57,6 +118,10 @@ input[type="range"].totw-range::-webkit-slider-thumb {
   background: var(--color-paper);
   border: 3px solid var(--accent, #e8e3d8);
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+  transition: transform 140ms var(--ease-out);
+}
+input[type="range"].totw-range:active::-webkit-slider-thumb {
+  transform: scale(1.14);
 }
 input[type="range"].totw-range::-moz-range-thumb {
   width: 18px;
@@ -65,6 +130,10 @@ input[type="range"].totw-range::-moz-range-thumb {
   background: var(--color-paper);
   border: 3px solid var(--accent, #e8e3d8);
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+  transition: transform 140ms var(--ease-out);
+}
+input[type="range"].totw-range:active::-moz-range-thumb {
+  transform: scale(1.14);
 }
 
 /* 오버레이 내부 스크롤 전용 얇은 스크롤바 */

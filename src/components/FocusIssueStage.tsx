@@ -4,6 +4,8 @@ import { CATEGORY_META } from '../lib/category';
 import type { IssueItem, WeekEntry } from '../types/chronicle';
 import { CategoryBadge, MetaBadge } from './Badge';
 
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
 interface FocusIssueStageProps {
   issue: IssueItem;
   weekEntry: WeekEntry;
@@ -29,14 +31,14 @@ export function FocusIssueStage({
       aria-label="포커스 이슈"
       className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10 lg:col-span-7 lg:flex-none"
     >
-      <AnimatePresence mode="wait" initial={false}>
+      {/* 고빈도 네비게이션(휠·키보드): 움직임 없이 짧은 크로스페이드만 */}
+      <AnimatePresence initial={false}>
         <motion.div
           key={issue.id}
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.995 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-          transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: 'easeOut' }}
-          className="flex h-full min-h-0 flex-col overflow-hidden lg:relative"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.16, ease: EASE_OUT } }}
+          exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.1, ease: EASE_OUT } }}
+          className="absolute inset-0 flex min-h-0 flex-col overflow-hidden"
         >
           {/* 미디어 영역: 모바일 상단 약 52% / 데스크톱 풀블리드 */}
           <div className="relative h-[52%] shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
@@ -86,9 +88,13 @@ export function FocusIssueStage({
               )}
             </button>
 
-            {/* 데스크톱 하단 그라데이션 */}
+            {/* 데스크톱 하단 그라데이션 (경계가 보이지 않는 이징 다단 그라데이션) */}
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 bg-gradient-to-t from-black/85 via-black/40 to-transparent lg:block"
+              className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 lg:block"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.68) 28%, rgba(0,0,0,0.42) 52%, rgba(0,0,0,0.18) 74%, rgba(0,0,0,0) 100%)',
+              }}
               aria-hidden
             />
             {image && (
@@ -116,11 +122,11 @@ export function FocusIssueStage({
               )}
             </div>
 
-            <h2 className="line-clamp-2 shrink-0 font-display text-xl font-bold leading-snug text-paper lg:text-4xl lg:leading-tight">
+            <h2 className="line-clamp-2 shrink-0 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-paper lg:text-4xl lg:leading-tight">
               {issue.headline}
             </h2>
 
-            <p className="line-clamp-3 shrink-0 text-sm leading-relaxed text-paper-dim lg:text-base lg:text-white/80">
+            <p className="line-clamp-3 max-w-[65ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-base lg:text-white/80">
               {issue.summary}
             </p>
 
@@ -177,9 +183,8 @@ export function FocusIssueStage({
         {lightboxOpen && image && (
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0.1 : 0.2 }}
+            animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.18, ease: EASE_OUT } }}
+            exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.12, ease: EASE_OUT } }}
             className="fixed inset-0 z-50 flex flex-col bg-black/92 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
@@ -194,7 +199,7 @@ export function FocusIssueStage({
                 type="button"
                 onClick={onCloseLightbox}
                 aria-label="닫기 (Esc)"
-                className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+                className="pressable-sm rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -203,9 +208,9 @@ export function FocusIssueStage({
               <motion.img
                 src={image.src}
                 alt={image.alt}
-                initial={reduceMotion ? undefined : { scale: 0.97 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
+                initial={reduceMotion ? undefined : { scale: 0.96, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.2, ease: EASE_OUT }}
                 className="max-h-full max-w-full object-contain"
                 onClick={(e) => e.stopPropagation()}
                 draggable={false}

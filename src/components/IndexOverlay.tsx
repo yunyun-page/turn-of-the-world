@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import type { MonthMeta, WeekEntry } from '../types/chronicle';
 
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
 interface IndexOverlayProps {
   open: boolean;
   weeks: WeekEntry[];
@@ -27,9 +29,8 @@ export function IndexOverlay({
       {open && (
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0.1 : 0.22 }}
+          animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.18, ease: EASE_OUT } }}
+          exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.12, ease: EASE_OUT } }}
           className="fixed inset-0 z-40 flex flex-col bg-ink/97 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
@@ -46,7 +47,7 @@ export function IndexOverlay({
               type="button"
               onClick={onClose}
               aria-label="닫기 (Esc)"
-              className="shrink-0 rounded-full bg-white/10 p-2 text-paper transition hover:bg-white/20"
+              className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-paper hover:bg-white/20"
             >
               <X className="h-5 w-5" aria-hidden />
             </button>
@@ -68,10 +69,13 @@ export function IndexOverlay({
                     type="button"
                     onClick={() => onSelectWeek(w.week)}
                     aria-current={active ? 'true' : undefined}
-                    className={`flex flex-col gap-1 rounded-xl bg-panel p-3 text-left ring-1 transition hover:bg-panel-2 ${
+                    className={`card-in pressable-sm hover-lift flex flex-col gap-1 rounded-xl bg-panel p-3 text-left ring-1 hover:bg-panel-2 ${
                       active ? 'ring-2' : 'ring-white/10 hover:ring-white/30'
                     }`}
-                    style={active ? { ['--tw-ring-color' as string]: monthMeta?.accentColor } : undefined}
+                    style={{
+                      animationDelay: reduceMotion ? undefined : `${Math.min(w.week - 1, 10) * 28}ms`,
+                      ...(active ? { ['--tw-ring-color' as string]: monthMeta?.accentColor } : {}),
+                    }}
                   >
                     <span className="flex items-center justify-between">
                       <span className="font-mono text-sm font-bold text-paper">{w.code}</span>
