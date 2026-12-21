@@ -1,5 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a0a0b"/>
-  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#e8e3d8" stroke-width="3"/>
-  <text x="32" y="41" font-family="ui-monospace, monospace" font-size="19" font-weight="700" fill="#e8e3d8" text-anchor="middle">TOTW</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="TOTW — Turn of the World">
+  <style>
+    .track { stroke: #18181B; stroke-opacity: 0.14; }
+    .globe { stroke: #18181B; }
+    .globe-sub { stroke: #3F3F46; }
+    .dot { fill: #18181B; }
+
+    @media (prefers-color-scheme: dark) {
+      .track { stroke: #F4F4F5; stroke-opacity: 0.16; }
+      .globe { stroke: #F4F4F5; }
+      .globe-sub { stroke: #D4D4D8; }
+      .dot { fill: #F4F4F5; }
+    }
+  </style>
+
+  <!-- Subtle Orbit Track -->
+  <circle class="track" cx="32" cy="32" r="25.5" stroke-width="3.6" />
+
+  <!-- Bold, Clearly Visible 3D Globe (18° axial tilt) -->
+  <g transform="rotate(-18 32 32)">
+    <circle class="globe" cx="32" cy="32" r="18" stroke-width="2.9" />
+    <ellipse class="globe" cx="32" cy="32" rx="8.5" ry="18" stroke-width="2.4" />
+    <path class="globe" d="M 14.3 32 H 49.7" stroke-width="2.4" stroke-linecap="round" />
+    <path class="globe-sub" d="M 17 22.8 Q 32 26.8 47 22.8" stroke-width="2" stroke-linecap="round" />
+    <path class="globe-sub" d="M 17 41.2 Q 32 37.2 47 41.2" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Active Turning-Week Sweep Arc (balanced along the right flank, off 12 o'clock) -->
+  <path d="M 45.5 10.4 A 25.5 25.5 0 0 1 47.7 52.1" stroke="#EE5A36" stroke-width="4.8" stroke-linecap="round" />
+
+  <!-- Leading-Edge Week Marker Dot -->
+  <circle class="dot" cx="47.7" cy="52.1" r="3" />
 </svg>

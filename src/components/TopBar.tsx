@@ -35,9 +35,12 @@ export function TopBar({
     <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/10 bg-ink px-3 sm:gap-3 sm:px-4">
       {/* 브랜드 */}
       <div className="flex min-w-0 items-center gap-2.5">
-        <span className="inline-flex shrink-0 items-center rounded-md border border-paper/60 px-1.5 py-0.5 font-mono text-xs font-bold tracking-widest text-paper">
-          TOTW
-        </span>
+        <img
+          src="/favicon.svg"
+          alt="TOTW — Turn of the World"
+          className="h-8 w-8 shrink-0"
+          draggable={false}
+        />
         <span className="hidden truncate font-display text-base font-semibold tracking-tight text-paper lg:inline">
           Turn of the World
         </span>
