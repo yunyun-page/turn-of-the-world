@@ -102,29 +102,34 @@ export function TimelineDock({
         </span>
       </div>
 
-      {/* 12개월 점프 (하단) */}
-      <nav aria-label="월 이동" className="mt-1 grid grid-cols-12 gap-1">
+      {/* 12개월 점프 (하단): 텍스트 없이 주차 비율 위치의 점으로만 표시 */}
+      <nav aria-label="월 이동" className="relative mx-10 mt-0.5 h-6">
         {months.map((m) => {
           const active = current?.month === m.month;
+          const monthWeeks = weeks.filter((w) => w.month === m.month);
+          const centerWeek = monthWeeks.length
+            ? (monthWeeks[0].week + monthWeeks[monthWeeks.length - 1].week) / 2
+            : ((m.month - 0.5) / 12) * weeks.length;
+          const leftPct =
+            weeks.length > 1 ? ((centerWeek - 1) / (weeks.length - 1)) * 100 : 50;
           return (
             <button
               key={m.month}
               type="button"
               onClick={() => onMonthJump(m.month)}
               aria-pressed={active}
+              aria-label={`${m.month}월로 이동`}
               title={`${m.title} — ${m.themeLine}`}
-              className={`flex items-center justify-center gap-1 rounded-md py-0.5 text-[11px] font-medium transition sm:text-xs ${
-                active ? 'font-bold text-ink' : 'text-paper-dim hover:bg-white/5 hover:text-paper'
-              }`}
-              style={active ? { backgroundColor: m.accentColor } : undefined}
+              className="absolute top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition hover:bg-white/10"
+              style={{ left: `${leftPct}%` }}
             >
               <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: active ? '#0a0a0b' : m.accentColor }}
+                className={`rounded-full transition-all ${
+                  active ? 'h-2.5 w-2.5 ring-2 ring-paper/70' : 'h-2 w-2 opacity-70'
+                }`}
+                style={{ backgroundColor: m.accentColor }}
                 aria-hidden
               />
-              <span className="hidden sm:inline">{m.month}월</span>
-              <span className="sm:hidden">{m.month}</span>
             </button>
           );
         })}
