@@ -4199,7 +4199,16 @@
             "title": "Current events — August 7, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_August_7"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w32-04.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAIDAAAAAAAAAAAAAAAAAAEEAgMF/8QAHRABAQABBAMAAAAAAAAAAAAAAAEDAhESEzJBYf/EABgBAAIDAAAAAAAAAAAAAAAAAAECAAMF/8QAFxEBAQEBAAAAAAAAAAAAAAAAAAECEf/aAAwDAQACEQMRAD8A5vWmYlmY2ySTHdPCb2+XuF6zrtS6hb4fBDTTNO4AqNwBM//Z",
+          "alt": "Still from footage of a UFO taken off the coast of San Diego aboard USS Russell in July 2019",
+          "caption": "Still from footage of a UFO taken off the coast of San Diego aboard USS Russell in July 2019",
+          "credit": "US Navy",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Russell_UFO_-_July_2019.png"
+        }
       }
     ]
   },
