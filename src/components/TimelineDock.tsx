@@ -60,10 +60,10 @@ export function TimelineDock({
                 setHoverWeek(null);
                 onWeekChange(firstWeek);
               }}
-              className={`pressable-sm flex h-7 min-w-0 items-center justify-center gap-1 rounded-md px-0.5 font-mono text-[10px] transition sm:text-[11px] ${
+              className={`pressable-sm flex h-7 min-w-0 items-center justify-center gap-1 rounded-control px-0.5 font-mono text-[10px] transition sm:text-[11px] ${
                 isActive
-                  ? 'bg-white/[0.07] font-semibold text-paper ring-1'
-                  : 'text-paper-dim hover:bg-white/[0.05] hover:text-paper'
+                  ? 'bg-raised-panel font-semibold ring-1 ring-outline'
+                  : 'text-paper-dim hover:bg-panel hover:text-paper'
               }`}
               style={
                 isActive
@@ -87,7 +87,7 @@ export function TimelineDock({
       </nav>
 
       {/* 주차 스크러버 */}
-      <div className="relative flex items-center gap-2 pt-5">
+      <div className="relative flex items-center gap-2 pt-6">
         {/* 호버/현재 주차 툴팁 프리뷰 */}
         {preview && (
           <div
@@ -96,8 +96,8 @@ export function TimelineDock({
               left: `min(max(${previewPct}%, 124px), calc(100% - 124px))`,
             }}
           >
-            <div className="flex max-w-[240px] flex-col items-center">
-              <span className="max-w-[240px] truncate rounded-lg bg-panel-2 px-2.5 py-1 text-center shadow-lg ring-1 ring-white/15">
+            <div className="hidden max-w-[240px] sm:flex sm:flex-col sm:items-center">
+              <span className="max-w-[240px] truncate rounded-control bg-raised-panel px-2.5 py-1 text-center shadow-lg ring-1 ring-outline">
                 <span className="font-mono text-[11px] font-bold text-paper">
                   {preview.code}
                 </span>{' '}
@@ -141,7 +141,7 @@ export function TimelineDock({
           W{String(weeks.length).padStart(2, '0')}
         </span>
         <span
-          className="hidden w-16 shrink-0 text-right font-mono text-sm font-bold sm:block"
+          className="w-10 shrink-0 text-right font-mono text-xs font-bold sm:w-16 sm:text-sm"
           style={{ color: accent }}
         >
           {current?.code}

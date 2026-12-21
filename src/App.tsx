@@ -216,8 +216,8 @@ export default function App() {
               </button>
             );
           })}
-          <span className="ml-auto hidden min-w-0 truncate self-center font-mono text-[11px] text-paper-dim min-[420px]:block">
-            {weekEntry.code} · {weekEntry.dateRange}
+          <span className="ml-auto min-w-0 truncate self-center font-mono text-[10px] text-paper-dim sm:text-[11px]">
+            {weekEntry.code} · {weekEntry.dateRange.replace(/^\d{4}\./, '')}
           </span>
         </div>
 

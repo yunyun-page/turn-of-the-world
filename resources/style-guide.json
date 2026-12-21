@@ -1,12 +1,15 @@
 {
-  "source": "Stitch project 18395156658347065660 — TOTW Nocturne Ledger",
+  "source": "Stitch project 18395156658347065660 — TOTW Fresh Refactor",
   "colors": {
     "ink": "#0a0a0b",
     "panel": "#141416",
     "panel-2": "#1c1c1f",
+    "raised-panel": "#1c1c1f",
     "paper": "#e8e3d8",
     "paper-dim": "#a8a29e",
-    "vermilion": "#ee5a36"
+    "vermilion": "#ee5a36",
+    "outline": "#5d5d62",
+    "outline-variant": "#27272a"
   },
   "fontFamily": {
     "display": ["Noto Serif KR", "Georgia", "Times New Roman", "serif"],
@@ -37,9 +40,11 @@
     "gutter": "12px"
   },
   "borderRadius": {
-    "sm": "4px",
+    "control": "8px",
+    "thumb": "12px",
     "default": "8px",
     "md": "12px",
+    "card": "16px",
     "lg": "16px",
     "full": "9999px"
   },
@@ -48,8 +53,9 @@
       "fontFamily": "Noto Serif KR",
       "fontWeight": "700",
       "mobileSize": "20px",
-      "desktopSize": "34px",
-      "lineHeight": "1.2",
+      "mobileLineHeight": "26px",
+      "desktopSize": "36px",
+      "lineHeight": "42px",
       "letterSpacing": "-0.02em",
       "maxLines": 2
     },
@@ -63,7 +69,8 @@
       "fontFamily": "Pretendard",
       "fontWeight": "400",
       "mobileSize": "14px",
-      "desktopSize": "15px"
+      "desktopSize": "16px",
+      "desktopLineHeight": "24px"
     },
     "metadata": {
       "fontFamily": "ui-monospace",
@@ -76,6 +83,7 @@
     "headerHeight": "56px",
     "timelineDockHeight": "80px",
     "desktopSplit": "7:5",
-    "mobilePhotoShare": "52%"
-  }
+    "mobilePhotoShare": "42%"
+  },
+  "leadScrim": "linear-gradient(to top, rgba(10,10,11,0.96), rgba(10,10,11,0) 100%)"
 }

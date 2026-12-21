@@ -42,7 +42,7 @@ export function FocusIssueStage({
           className="absolute inset-0 flex min-h-0 flex-col overflow-hidden"
         >
           {/* 미디어 영역: 모바일 상단 약 52% / 데스크톱 풀블리드 */}
-          <div className="relative h-[52%] shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+          <div className="relative h-[42%] shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
             <button
               type="button"
               onClick={onToggleLightbox}
@@ -91,15 +91,11 @@ export function FocusIssueStage({
 
             {/* 데스크톱 하단 그라데이션 (경계가 보이지 않는 이징 다단 그라데이션) */}
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 lg:block"
-              style={{
-                background:
-                  'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.68) 28%, rgba(0,0,0,0.42) 52%, rgba(0,0,0,0.18) 74%, rgba(0,0,0,0) 100%)',
-              }}
+              className="lead-scrim pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 lg:block"
               aria-hidden
             />
             {image && (
-              <span className="pointer-events-none absolute right-3 top-3 hidden rounded-full bg-black/45 p-2 text-white/85 lg:block">
+              <span className="pointer-events-none absolute right-4 top-4 hidden rounded-full bg-ink/75 p-2 text-paper ring-1 ring-outline/60 lg:block">
                 <Maximize2 className="h-4 w-4" aria-hidden />
               </span>
             )}
@@ -141,16 +137,16 @@ export function FocusIssueStage({
               )}
             </div>
 
-            <h2 className="line-clamp-2 shrink-0 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-paper lg:text-[34px] lg:leading-[1.2]">
+            <h2 className="line-clamp-2 shrink-0 font-display text-[20px] font-bold leading-[26px] tracking-[-0.02em] text-paper lg:text-4xl lg:leading-[42px]">
               {issue.headline}
             </h2>
 
-            <p className="line-clamp-3 max-w-[65ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-[15px] lg:leading-[1.6] lg:text-white/85">
+            <p className="line-clamp-3 max-w-[65ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-base lg:leading-6 lg:text-white/85">
               {issue.summary}
             </p>
 
             {/* Keep reporting sources and image provenance visible in the fixed-height reading area. */}
-            <div className="mt-auto flex min-w-0 shrink-0 flex-col gap-2 border-t border-white/10 pt-2 lg:gap-2 lg:border-white/15 lg:pt-3">
+            <div className="mt-auto flex min-w-0 shrink-0 flex-col gap-2 border-t border-outline-variant pt-2 lg:gap-2 lg:pt-3">
               {image && (
                 <div className="order-1 flex min-w-0 items-center gap-2 lg:order-2">
                   <p className="min-w-0 flex-1 truncate text-[10px] text-white/60 lg:text-[11px]" title={image.caption}>
@@ -181,7 +177,7 @@ export function FocusIssueStage({
                           href={source.url}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-paper ring-1 ring-white/10 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[220px] lg:text-[11px]"
+                          className="inline-flex max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-raised-panel/90 px-2.5 py-0.5 text-[10px] font-medium text-paper ring-1 ring-outline-variant transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[220px] lg:text-[12px]"
                           title={`${source.publisher} — ${source.title}`}
                         >
                           <span className="truncate">{source.publisher}</span>

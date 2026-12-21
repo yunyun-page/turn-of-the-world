@@ -30,9 +30,9 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
   return (
     <section
       aria-label="서브 이슈"
-      className="hidden min-h-0 flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10 lg:col-span-5 lg:flex"
+      className="hidden min-h-0 flex-col overflow-hidden rounded-card bg-panel ring-1 ring-outline-variant lg:col-span-5 lg:flex"
     >
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-white/10 px-4">
+      <div className="flex h-10 shrink-0 items-center justify-between border-b border-outline-variant px-4">
         <span className="text-xs font-semibold text-paper">이번 주 다른 이슈</span>
         <span className="font-mono text-[10px] text-paper-dim">
           {String(issues.length).padStart(2, '0')} STORIES
@@ -54,14 +54,11 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                 type="button"
                 onClick={() => onSelect(issue)}
                 aria-pressed={isFocused}
-                className={`pressable group flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden px-4 py-3 text-left transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper/50 ${
-                  index < visible.length - 1 ? 'border-b border-white/10' : ''
-                } ${index % 2 === 0 ? 'flex-row-reverse' : ''} ${
-                  isFocused ? 'bg-white/[0.04]' : ''
-                }`}
+                className={`pressable group flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden px-4 py-3 text-left transition-colors hover:bg-raised-panel focus-visible:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper/50 ${
+                  index < visible.length - 1 ? 'border-b border-outline-variant' : ''
+                } ${isFocused ? 'bg-raised-panel' : ''}`}
               >
-                {/* Alternate the image edge to keep the list editorial rather than repetitive. */}
-                <span className="relative block w-[34%] min-w-20 max-w-32 shrink-0 self-stretch overflow-hidden rounded-xl bg-panel-2 ring-1 ring-white/10">
+                <span className="relative block w-24 shrink-0 self-stretch overflow-hidden rounded-thumb bg-panel-2 ring-1 ring-outline-variant">
                   {issue.image ? (
                     <img
                       src={issue.image.src}
@@ -114,13 +111,13 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
 
       {/* 미니 페이지네이션 (스크롤 없이 페이지 전환) */}
       {issues.length > PAGE_SIZE && (
-        <div className="flex shrink-0 items-center justify-center gap-3 border-t border-white/10 py-1.5">
+        <div className="flex shrink-0 items-center justify-center gap-3 border-t border-outline-variant py-1.5">
           <button
             type="button"
             onClick={() => setPage((p) => Math.max(0, p - 1))}
             disabled={page === 0}
             aria-label="이전 서브 이슈 페이지"
-            className="pressable-sm rounded-full bg-white/5 p-1.5 text-paper ring-1 ring-white/10 enabled:hover:bg-white/15 disabled:opacity-30"
+            className="pressable-sm rounded-full bg-panel p-1.5 text-paper ring-1 ring-outline-variant enabled:hover:bg-raised-panel disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden />
           </button>
@@ -132,7 +129,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
             onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
             disabled={page >= pageCount - 1}
             aria-label="다음 서브 이슈 페이지"
-            className="pressable-sm rounded-full bg-white/5 p-1.5 text-paper ring-1 ring-white/10 enabled:hover:bg-white/15 disabled:opacity-30"
+            className="pressable-sm rounded-full bg-panel p-1.5 text-paper ring-1 ring-outline-variant enabled:hover:bg-raised-panel disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" aria-hidden />
           </button>

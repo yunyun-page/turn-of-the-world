@@ -5,3 +5,7 @@ dist/
 !.env.example
 .stitch/export/
 .stitch/designs/
+.stitch/fresh-source-*
+.stitch/after-refactor-*
+.stitch/refactor-brief.md
+/refactor-brief.md

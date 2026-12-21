@@ -12,8 +12,14 @@
   --color-ink: #0a0a0b;
   --color-panel: #141416;
   --color-panel-2: #1c1c1f;
+  --color-raised-panel: #1c1c1f;
   --color-paper: #e8e3d8;
   --color-paper-dim: #a8a29e;
+  --color-outline: #5d5d62;
+  --color-outline-variant: #27272a;
+  --radius-card: 16px;
+  --radius-thumb: 12px;
+  --radius-control: 8px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -26,6 +32,18 @@
 /* 숫자 흔들림 방지 */
 .font-mono {
   font-variant-numeric: tabular-nums;
+}
+
+/* 리드 사진 하단 스크림: 상단 사진은 살리면서 텍스트 대비를 보장한다 */
+.lead-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(10 10 11 / 0.96) 0%,
+    rgb(10 10 11 / 0.84) 32%,
+    rgb(10 10 11 / 0.48) 58%,
+    rgb(10 10 11 / 0.14) 80%,
+    rgb(10 10 11 / 0) 100%
+  );
 }
 
 /* 눌림 피드백: transform/opacity만, 짧고 강한 ease-out */
