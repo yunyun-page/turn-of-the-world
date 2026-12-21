@@ -3789,7 +3789,16 @@
             "title": "Current events — July 15, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_July_15"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w29-04.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAQBAgMG/8QAIRAAAQQCAgIDAAAAAAAAAAAAAQACAxESMQQhEyIyUXH/xAAYAQACAwAAAAAAAAAAAAAAAAADBAABAv/EABkRAQEBAQEBAAAAAAAAAAAAAAECABEDIf/aAAwDAQACEQMRAD8A85x4W0HPAJOgVTiLqhVLaN3GLmCVkmNi8SNLMojzd4s8L9ct0llVz8yScNHyIRRcwURsBFTcGJ6eCftFubTCvyF6On40zfjJ0Rorvl7XfX6iKWA6/KlPu4cmZtFsZsnZCIiJJwy900/d/9k=",
+          "alt": "This image, taken with ESO’s Very Large Telescope (VLT) shows Beta Pictoris d, a new planet found orbiting the star Beta Pictoris. The star is at the centre of the frame, and was s",
+          "caption": "This image, taken with ESO’s Very Large Telescope (VLT) shows Beta Pictoris d, a new planet found orbiting the star Beta Pictoris. The star is at the centre of the frame, and was s",
+          "credit": "ESO/B. Sutlieff, M. Bonse et al.",
+          "license": "CC BY 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:VLT_image_of_the_Beta_Pictoris_d_exoplanet_(eso2609a).jpg"
+        }
       }
     ]
   },
@@ -4652,7 +4661,16 @@
             "title": "Current events — August 31, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_August_31"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w36-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUDAgT/xAAlEAACAQMDAwUBAAAAAAAAAAABAgMABBESIUETMVEFI0JSsfH/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8Az9ZvEWUwW0pKjIcqdiT+1K6bHgY1aQeM1yq9TOGA8AnGarvbC3hRJSjgjWgD7oSO44I2oJ4muIVZMsupdJBPFK0ZHuEeVUyFABOe39pQel4wkOLmDDKAVZfrWQlE937i5RU0qD8R5pSgo2djJbSSSOAsLJkht857bUpSg//Z",
+          "alt": "Satellite imagery of the aftermath of the 2026 Nepal floods",
+          "caption": "Satellite imagery of the aftermath of the 2026 Nepal floods",
+          "credit": "Landsat 9 via USGS, processed by User:Chorchapu",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landsat_Nepal_flood_2026-08-26.png"
+        }
       },
       {
         "id": "2026-w36-03",
