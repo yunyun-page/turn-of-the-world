@@ -1,0 +1,62 @@
+{
+  "projectId": "18395156658347065660",
+  "title": "TOTW — Turn of the World Redesign",
+  "deviceType": "DESKTOP_AND_MOBILE",
+  "lastSyncTime": "2026-12-21T15:14:53.621Z",
+  "screens": {
+    "baseline-w37-desktop": {
+      "id": "node_3010427867723029141",
+      "label": "/2026/w37 (baseline desktop)",
+      "sourceUri": "baseline/2026-w37-desktop/index.html",
+      "width": 1440,
+      "height": 1024,
+      "x": 0,
+      "y": 0
+    },
+    "baseline-w37-mobile": {
+      "id": "node_14637831424679750572",
+      "label": "/2026/w37 (baseline mobile)",
+      "sourceUri": "baseline/2026-w37-mobile/index.html",
+      "width": 390,
+      "height": 884,
+      "x": 1540,
+      "y": 0
+    },
+    "baseline-w01-desktop": {
+      "id": "node_5724008381787975515",
+      "label": "/2026/w01 (baseline fallback-image desktop)",
+      "sourceUri": "baseline/2026-w01-desktop/index.html",
+      "width": 1440,
+      "height": 1024,
+      "x": 2030,
+      "y": 0
+    },
+    "baseline-w50-desktop": {
+      "id": "node_3875094435433671354",
+      "label": "/2026/w50 (baseline desktop)",
+      "sourceUri": "baseline/2026-w50-desktop/index.html",
+      "width": 1440,
+      "height": 1024,
+      "x": 0,
+      "y": 1224
+    },
+    "redesign-w37-desktop": {
+      "id": "node_14919721675522524503",
+      "label": "/2026/w37 (Redesign Desktop)",
+      "sourceUri": "screens/totw-2026-w37-desktop/TOTWDesktop.html",
+      "width": 1440,
+      "height": 900,
+      "x": 1540,
+      "y": 1224
+    },
+    "redesign-w37-mobile": {
+      "id": "node_8282445155534211284",
+      "label": "/2026/w37 (Redesign Mobile)",
+      "sourceUri": "screens/totw-2026-w37-mobile/TOTWMobile.html",
+      "width": 390,
+      "height": 884,
+      "x": 3080,
+      "y": 1224
+    }
+  }
+}

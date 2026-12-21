@@ -59,6 +59,8 @@ export default function App() {
 
   const yearData = useMemo(() => getYearData(year), [year]);
   const weekEntry = yearData.weeks[week - 1] ?? yearData.weeks[0];
+  const weekAccent =
+    yearData.months[weekEntry.month - 1]?.accentColor ?? '#e8e3d8';
 
   const visibleIssues = useMemo(() => {
     const all = weekEntry?.issues ?? [];
@@ -173,6 +175,8 @@ export default function App() {
       <TopBar
         years={YEARS}
         year={year}
+        weekEntry={weekEntry}
+        weekAccent={weekAccent}
         onYearChange={handleYearChange}
         category={category}
         onCategoryChange={(c) => {
@@ -221,6 +225,7 @@ export default function App() {
           <FocusIssueStage
             issue={focusedIssue}
             weekEntry={weekEntry}
+            weekAccent={weekAccent}
             lightboxOpen={lightboxOpen}
             onToggleLightbox={toggleLightbox}
             onCloseLightbox={() => setLightboxOpen(false)}
@@ -239,6 +244,7 @@ export default function App() {
         months={yearData.months}
         weeks={yearData.weeks}
         week={week}
+        monthStarts={monthStarts}
         onWeekChange={goToWeek}
       />
 

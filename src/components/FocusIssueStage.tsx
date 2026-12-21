@@ -2,13 +2,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import type { IssueItem, WeekEntry } from '../types/chronicle';
-import { CategoryBadge, MetaBadge } from './Badge';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 interface FocusIssueStageProps {
   issue: IssueItem;
   weekEntry: WeekEntry;
+  weekAccent: string;
   lightboxOpen: boolean;
   onToggleLightbox: () => void;
   onCloseLightbox: () => void;
@@ -18,6 +18,7 @@ interface FocusIssueStageProps {
 export function FocusIssueStage({
   issue,
   weekEntry,
+  weekAccent,
   lightboxOpen,
   onToggleLightbox,
   onCloseLightbox,
@@ -106,73 +107,105 @@ export function FocusIssueStage({
 
           {/* 텍스트 영역: 모바일 하단 카드 / 데스크톱 하단 오버레이 */}
           <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-panel p-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:p-6">
-            <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-              <CategoryBadge category={issue.category} />
-              <MetaBadge>{issue.region}</MetaBadge>
-              <MetaBadge>
-                <span className="font-mono">{issue.date}</span>
-              </MetaBadge>
-              <MetaBadge>
-                <span className="font-mono font-semibold">{weekEntry.code}</span>
-              </MetaBadge>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-paper">
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: meta.color }}
+                  aria-hidden
+                />
+                {meta.label}
+              </span>
+              <span className="text-white/30" aria-hidden>·</span>
+              <span className="min-w-0 truncate text-paper-dim lg:text-white/85">
+                {issue.region}
+              </span>
+              <span className="text-white/30" aria-hidden>·</span>
+              <span className="shrink-0 font-mono text-paper-dim lg:text-white/80">
+                {issue.date}
+              </span>
+              <span className="hidden text-white/30 lg:inline" aria-hidden>·</span>
+              <span
+                className="hidden shrink-0 font-mono font-semibold lg:inline"
+                style={{ color: weekAccent }}
+              >
+                {weekEntry.code}
+              </span>
               {weekEntry.weekTheme && (
-                <span className="hidden min-w-0 truncate text-xs text-white/60 lg:inline">
-                  {weekEntry.weekTheme}
-                </span>
+                <>
+                  <span className="hidden text-white/30 lg:inline" aria-hidden>·</span>
+                  <span className="hidden min-w-0 truncate text-xs text-white/60 lg:inline">
+                    {weekEntry.weekTheme}
+                  </span>
+                </>
               )}
             </div>
 
-            <h2 className="line-clamp-2 shrink-0 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-paper lg:text-4xl lg:leading-tight">
+            <h2 className="line-clamp-2 shrink-0 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-paper lg:text-[34px] lg:leading-[1.2]">
               {issue.headline}
             </h2>
 
-            <p className="line-clamp-3 max-w-[65ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-base lg:text-white/80">
+            <p className="line-clamp-3 max-w-[65ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-[15px] lg:leading-[1.6] lg:text-white/85">
               {issue.summary}
             </p>
 
-            {/* 사진 캡션·출처·라이선스 */}
-            {image && (
-              <p className="truncate text-xs text-white/60" title={image.caption}>
-                {image.caption} · {image.credit} · {image.license}
-              </p>
-            )}
-
-            {/* 원문 출처 링크 */}
-            <div className="mt-auto flex min-w-0 shrink-0 items-center gap-2 overflow-hidden pt-1">
-              {issue.sources.length > 0 ? (
-                <>
-                  <Link2 className="h-3.5 w-3.5 shrink-0 text-paper-dim" aria-hidden />
-                  <div className="flex min-w-0 gap-1.5 overflow-hidden">
-                    {issue.sources.map((s) => (
-                      <a
-                        key={s.url}
-                        href={s.url}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="inline-flex max-w-[220px] shrink-0 items-center gap-1 truncate rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-paper transition hover:bg-white/20"
-                        title={`${s.publisher} — ${s.title}`}
-                      >
-                        <span className="truncate">{s.publisher}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden />
-                      </a>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <span className="truncate text-[11px] text-paper-dim/70">
-                  출처 검증 대기 중
-                </span>
-              )}
+            {/* Keep reporting sources and image provenance visible in the fixed-height reading area. */}
+            <div className="mt-auto flex min-w-0 shrink-0 flex-col gap-2 border-t border-white/10 pt-2 lg:gap-2 lg:border-white/15 lg:pt-3">
               {image && (
-                <a
-                  href={image.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="ml-auto hidden shrink-0 items-center gap-1 text-[11px] font-medium text-white/70 transition hover:text-white lg:inline-flex"
-                >
-                  원본 사진 <ExternalLink className="h-3 w-3" aria-hidden />
-                </a>
+                <div className="order-1 flex min-w-0 items-center gap-2 lg:order-2">
+                  <p className="min-w-0 flex-1 truncate text-[10px] text-white/60 lg:text-[11px]" title={image.caption}>
+                    {image.caption} · {image.credit} · {image.license}
+                  </p>
+                  <a
+                    href={image.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-medium text-paper-dim underline underline-offset-2 transition hover:text-white lg:hidden"
+                  >
+                    원본 <ExternalLink className="h-2.5 w-2.5" aria-hidden />
+                  </a>
+                </div>
               )}
+
+              <div className="order-2 flex min-w-0 items-start gap-2 lg:order-1 lg:items-center">
+                {issue.sources.length > 0 ? (
+                  <>
+                    <span className="hidden shrink-0 items-center gap-1 text-[11px] font-medium text-paper-dim lg:inline-flex">
+                      <Link2 className="h-3 w-3" aria-hidden />
+                      출처
+                    </span>
+                    <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+                      {issue.sources.map((source) => (
+                        <a
+                          key={source.url}
+                          href={source.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-paper ring-1 ring-white/10 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[220px] lg:text-[11px]"
+                          title={`${source.publisher} — ${source.title}`}
+                        >
+                          <span className="truncate">{source.publisher}</span>
+                          <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-75" aria-hidden />
+                        </a>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <span className="min-w-0 truncate text-[11px] text-paper-dim/70">
+                    출처 검증 대기 중
+                  </span>
+                )}
+                {image && (
+                  <a
+                    href={image.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="ml-auto hidden shrink-0 items-center gap-1 text-[11px] font-medium text-white/70 transition hover:text-white lg:inline-flex"
+                  >
+                    원본 사진 <ExternalLink className="h-3 w-3" aria-hidden />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </motion.div>

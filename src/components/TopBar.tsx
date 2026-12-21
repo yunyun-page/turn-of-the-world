@@ -1,13 +1,14 @@
 import { ChevronDown, LayoutGrid, Pause, Play } from 'lucide-react';
 import { CATEGORY_META, CATEGORY_ORDER } from '../lib/category';
-import type { CategoryId } from '../types/chronicle';
-import type { YearIndex } from '../types/chronicle';
+import type { CategoryId, WeekEntry, YearIndex } from '../types/chronicle';
 
 export type CategoryFilter = CategoryId | 'all';
 
 interface TopBarProps {
   years: YearIndex[];
   year: number;
+  weekEntry: WeekEntry;
+  weekAccent: string;
   onYearChange: (year: number) => void;
   category: CategoryFilter;
   onCategoryChange: (category: CategoryFilter) => void;
@@ -23,6 +24,8 @@ const selectClass =
 export function TopBar({
   years,
   year,
+  weekEntry,
+  weekAccent,
   onYearChange,
   category,
   onCategoryChange,
@@ -38,10 +41,10 @@ export function TopBar({
         <img
           src="/favicon.svg"
           alt="TOTW — Turn of the World"
-          className="h-8 w-8 shrink-0"
+          className="h-7 w-7 shrink-0"
           draggable={false}
         />
-        <span className="hidden truncate font-display text-base font-semibold tracking-tight text-paper lg:inline">
+        <span className="hidden truncate font-display text-[15px] font-semibold tracking-tight text-paper min-[360px]:inline lg:text-base">
           Turn of the World
         </span>
       </div>
@@ -64,6 +67,29 @@ export function TopBar({
           className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-paper-dim"
           aria-hidden
         />
+      </div>
+
+      {/* Current edition stamp: useful context on wide desktop without adding page chrome. */}
+      <div className="hidden min-w-0 items-center gap-2 border-l border-white/10 pl-3 xl:flex">
+        <span
+          className="h-1.5 w-1.5 shrink-0 rounded-full"
+          style={{ backgroundColor: weekAccent }}
+          aria-hidden
+        />
+        <span
+          className="shrink-0 font-mono text-[11px] font-semibold"
+          style={{ color: weekAccent }}
+        >
+          {weekEntry.code}
+        </span>
+        <span className="shrink-0 font-mono text-[11px] text-paper-dim">
+          {weekEntry.dateRange}
+        </span>
+        {weekEntry.weekTheme && (
+          <span className="max-w-48 truncate text-xs text-paper-dim">
+            {weekEntry.weekTheme}
+          </span>
+        )}
       </div>
 
       <div className="flex-1" />
@@ -97,7 +123,7 @@ export function TopBar({
         onClick={onTogglePlay}
         aria-pressed={isPlaying}
         title="자동 재생 (Space)"
-        className={`pressable pressable-sm inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${
+        className={`pressable pressable-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5 ${
           isPlaying
             ? 'bg-paper text-ink ring-paper'
             : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
@@ -117,7 +143,7 @@ export function TopBar({
         onClick={onToggleIndex}
         aria-pressed={indexOpen}
         title="전체 주차 인덱스 (G)"
-        className={`pressable pressable-sm inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${
+        className={`pressable pressable-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5 ${
           indexOpen
             ? 'bg-paper text-ink ring-paper'
             : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'

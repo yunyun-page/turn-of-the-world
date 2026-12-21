@@ -1,0 +1,81 @@
+{
+  "source": "Stitch project 18395156658347065660 — TOTW Nocturne Ledger",
+  "colors": {
+    "ink": "#0a0a0b",
+    "panel": "#141416",
+    "panel-2": "#1c1c1f",
+    "paper": "#e8e3d8",
+    "paper-dim": "#a8a29e",
+    "vermilion": "#ee5a36"
+  },
+  "fontFamily": {
+    "display": ["Noto Serif KR", "Georgia", "Times New Roman", "serif"],
+    "sans": [
+      "Pretendard Variable",
+      "Pretendard",
+      "-apple-system",
+      "BlinkMacSystemFont",
+      "Apple SD Gothic Neo",
+      "sans-serif"
+    ],
+    "mono": [
+      "ui-monospace",
+      "SF Mono",
+      "SFMono-Regular",
+      "Menlo",
+      "Consolas",
+      "monospace"
+    ]
+  },
+  "spacing": {
+    "unit": "4px",
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "gutter": "12px"
+  },
+  "borderRadius": {
+    "sm": "4px",
+    "default": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "full": "9999px"
+  },
+  "typography": {
+    "focusHeadline": {
+      "fontFamily": "Noto Serif KR",
+      "fontWeight": "700",
+      "mobileSize": "20px",
+      "desktopSize": "34px",
+      "lineHeight": "1.2",
+      "letterSpacing": "-0.02em",
+      "maxLines": 2
+    },
+    "supportingHeadline": {
+      "fontFamily": "Noto Serif KR",
+      "fontWeight": "600",
+      "fontSize": "15px",
+      "maxLines": 2
+    },
+    "body": {
+      "fontFamily": "Pretendard",
+      "fontWeight": "400",
+      "mobileSize": "14px",
+      "desktopSize": "15px"
+    },
+    "metadata": {
+      "fontFamily": "ui-monospace",
+      "fontSize": "11px",
+      "tabularNumerals": true
+    }
+  },
+  "layout": {
+    "viewport": "100dvh",
+    "headerHeight": "56px",
+    "timelineDockHeight": "80px",
+    "desktopSplit": "7:5",
+    "mobilePhotoShare": "52%"
+  }
+}

@@ -5,6 +5,7 @@ interface TimelineDockProps {
   months: MonthMeta[];
   weeks: WeekEntry[];
   week: number;
+  monthStarts: number[];
   onWeekChange: (week: number) => void;
 }
 
@@ -12,6 +13,7 @@ export function TimelineDock({
   months,
   weeks,
   week,
+  monthStarts,
   onWeekChange,
 }: TimelineDockProps) {
   const [hoverWeek, setHoverWeek] = useState<number | null>(null);
@@ -21,6 +23,7 @@ export function TimelineDock({
   const previewWeek = hoverWeek ?? week;
   const preview = weeks[previewWeek - 1];
   const previewLead = preview?.issues.find((i) => i.priority === 'lead') ?? preview?.issues[0];
+  const activeMonth = current?.month ?? 1;
 
   const updateHover = useCallback(
     (e: React.MouseEvent<HTMLInputElement>) => {
@@ -38,8 +41,53 @@ export function TimelineDock({
 
   return (
     <footer className="flex h-20 shrink-0 flex-col justify-center border-t border-white/10 bg-ink px-3 pb-1.5 pt-1 sm:px-4">
+      {/* Month chapters make the second navigation axis visible, not just keyboard-only. */}
+      <nav
+        aria-label="월별 이동"
+        className="mb-1 grid shrink-0 grid-cols-12 gap-1"
+      >
+        {months.map((month) => {
+          const isActive = month.month === activeMonth;
+          const firstWeek = monthStarts[month.month - 1] ?? 1;
+          return (
+            <button
+              key={month.month}
+              type="button"
+              aria-label={`${month.month}월 첫 주로 이동`}
+              aria-current={isActive ? 'date' : undefined}
+              title={`${month.month}월 · ${month.themeLine}`}
+              onClick={() => {
+                setHoverWeek(null);
+                onWeekChange(firstWeek);
+              }}
+              className={`pressable-sm flex h-7 min-w-0 items-center justify-center gap-1 rounded-md px-0.5 font-mono text-[10px] transition sm:text-[11px] ${
+                isActive
+                  ? 'bg-white/[0.07] font-semibold text-paper ring-1'
+                  : 'text-paper-dim hover:bg-white/[0.05] hover:text-paper'
+              }`}
+              style={
+                isActive
+                  ? {
+                      color: month.accentColor,
+                      ['--tw-ring-color' as string]: `${month.accentColor}66`,
+                    }
+                  : undefined
+              }
+            >
+              <span
+                className="hidden h-1 w-1 shrink-0 rounded-full opacity-60 sm:block"
+                style={{ backgroundColor: month.accentColor }}
+                aria-hidden
+              />
+              <span className="hidden sm:inline">{month.month}월</span>
+              <span className="sm:hidden">{month.month}</span>
+            </button>
+          );
+        })}
+      </nav>
+
       {/* 주차 스크러버 */}
-      <div className="relative flex items-center gap-2 pt-6">
+      <div className="relative flex items-center gap-2 pt-5">
         {/* 호버/현재 주차 툴팁 프리뷰 */}
         {preview && (
           <div

@@ -30,15 +30,22 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
   return (
     <section
       aria-label="서브 이슈"
-      className="hidden min-h-0 flex-col gap-2 overflow-hidden lg:col-span-5 lg:flex"
+      className="hidden min-h-0 flex-col overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10 lg:col-span-5 lg:flex"
     >
+      <div className="flex h-10 shrink-0 items-center justify-between border-b border-white/10 px-4">
+        <span className="text-xs font-semibold text-paper">이번 주 다른 이슈</span>
+        <span className="font-mono text-[10px] text-paper-dim">
+          {String(issues.length).padStart(2, '0')} STORIES
+        </span>
+      </div>
+
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden">
         {visible.length === 0 ? (
-          <div className="flex flex-1 items-center justify-center rounded-2xl bg-panel p-6 text-center text-sm text-paper-dim ring-1 ring-white/10">
+          <div className="flex flex-1 items-center justify-center p-6 text-center text-sm text-paper-dim">
             이번 주 서브 이슈가 없습니다.
           </div>
         ) : (
-          visible.map((issue) => {
+          visible.map((issue, index) => {
             const meta = CATEGORY_META[issue.category];
             const isFocused = issue.id === focusedId;
             return (
@@ -47,17 +54,19 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                 type="button"
                 onClick={() => onSelect(issue)}
                 aria-pressed={isFocused}
-                className={`pressable hover-lift flex min-h-0 flex-1 gap-3 overflow-hidden rounded-2xl bg-panel p-3 text-left ring-1 hover:bg-panel-2 ${
-                  isFocused ? 'ring-paper/50' : 'ring-white/10 hover:ring-white/25'
+                className={`pressable group flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden px-4 py-3 text-left transition-colors hover:bg-white/[0.035] focus-visible:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper/50 ${
+                  index < visible.length - 1 ? 'border-b border-white/10' : ''
+                } ${index % 2 === 0 ? 'flex-row-reverse' : ''} ${
+                  isFocused ? 'bg-white/[0.04]' : ''
                 }`}
               >
-                {/* 썸네일 */}
-                <span className="relative block w-28 shrink-0 overflow-hidden rounded-xl">
+                {/* Alternate the image edge to keep the list editorial rather than repetitive. */}
+                <span className="relative block w-[34%] min-w-20 max-w-32 shrink-0 self-stretch overflow-hidden rounded-xl bg-panel-2 ring-1 ring-white/10">
                   {issue.image ? (
                     <img
                       src={issue.image.src}
                       alt={issue.image.alt}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                       draggable={false}
                     />
                   ) : (
@@ -73,24 +82,25 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                 </span>
 
                 {/* 텍스트 */}
-                <span className="flex min-w-0 flex-1 flex-col gap-1 overflow-hidden">
-                  <span className="flex items-center gap-2 text-[11px] text-paper-dim">
+                <span className="flex min-w-0 flex-1 flex-col overflow-hidden">
+                  <span className="flex items-center gap-1.5 text-[10px] text-paper-dim sm:text-[11px]">
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full"
                       style={{ backgroundColor: meta.color }}
                       aria-hidden
                     />
                     <span className="font-semibold text-paper">{meta.label}</span>
-                    <span className="truncate">{issue.region}</span>
+                    <span aria-hidden className="text-white/25">·</span>
+                    <span className="min-w-0 truncate">{issue.region}</span>
                     <span className="ml-auto shrink-0 font-mono">{issue.date.slice(5)}</span>
                   </span>
-                  <span className="line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-[-0.02em] text-paper">
+                  <span className="mt-1.5 line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-[-0.02em] text-paper transition group-hover:text-white">
                     {issue.headline}
                   </span>
-                  <span className="line-clamp-2 text-xs leading-relaxed text-paper-dim">
+                  <span className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-paper-dim sm:text-xs">
                     {issue.summary}
                   </span>
-                  <span className="mt-auto truncate text-[11px] text-paper-dim/80">
+                  <span className="mt-auto truncate pt-1.5 font-mono text-[10px] text-paper-dim/75">
                     {issue.image
                       ? `${issue.image.credit} · ${issue.image.license}`
                       : '사진 검증 대기 중'}
@@ -104,7 +114,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
 
       {/* 미니 페이지네이션 (스크롤 없이 페이지 전환) */}
       {issues.length > PAGE_SIZE && (
-        <div className="flex shrink-0 items-center justify-center gap-3">
+        <div className="flex shrink-0 items-center justify-center gap-3 border-t border-white/10 py-1.5">
           <button
             type="button"
             onClick={() => setPage((p) => Math.max(0, p - 1))}
