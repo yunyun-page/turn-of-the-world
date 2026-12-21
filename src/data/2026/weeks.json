@@ -4178,7 +4178,16 @@
             "title": "Current events — August 6, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_August_6"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w32-03.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUEA//EACUQAAIBAwMEAgMAAAAAAAAAAAECAwAEEQUSMRMUIVEGQXGhwf/EABcBAAMBAAAAAAAAAAAAAAAAAAACAwH/xAAcEQEAAgIDAQAAAAAAAAAAAAABAAIRMQMSIUH/2gAMAwEAAhEDEQA/AKc0giieQ8KpaoktrDJCzTO/cP4Z2BxnnH4qlq79PTZj94A/dYe5VhG0UxJbyBjnNSfJeoO4+PTFZZLKVcFW3AeiKVNtblhqDXSjB35ApTdw3GOG1wazdrVxJOe2hyxJ3FQOPVcFWZdJihQHqs5AABJ2/wApSj7iS0ZlGytYobZYZIlLkZfIz5pSlNgmFrGmf//Z",
+          "alt": "05/07/2024. London, United Kingdom. Secretary of State for Culture, Media and Sport, Lisa Sandy poses for a photograph following her appointment to Cabinet by Prime Minister Sir Ke",
+          "caption": "05/07/2024. London, United Kingdom. Secretary of State for Culture, Media and Sport, Lisa Sandy poses for a photograph following her appointment to Cabinet by Prime Minister Sir Ke",
+          "credit": "Lauren Hurley / No 10 Downing Street",
+          "license": "OGL 3",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lisa_Nandy_Official_Cabinet_Portrait,_July_2024_(cropped)_2.jpg"
+        }
       },
       {
         "id": "2026-w32-04",
@@ -5296,7 +5305,16 @@
             "title": "Current events — September 30, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_September_30"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w40-04.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAIDAAAAAAAAAAAAAAAAAAIEAQMF/8QAIxAAAgMAAgEDBQAAAAAAAAAAAQIAAxEEEkEFIVFTcYGRwf/EABcBAAMBAAAAAAAAAAAAAAAAAAIDBAH/xAAaEQEBAAIDAAAAAAAAAAAAAAAAAQIREiEx/9oADAMBAAIRAxEAPwC1SoekFhujfcSL8bADWfwZPjWLZxV6lewXMVgZX9WtsoorKEqS2HPtAjWOp3CMiaeHzGurrWwgv3wk+RhiUYXonP1Qr5VpA1OO2+Wq/okr7LLKGTste/TL5+jESTlT9OerXKCWDFR5+IiI6XYbH//Z",
+          "alt": "Public office building of Japan: Tokyo High Court 庁舎： 東京高等裁判所",
+          "caption": "Public office building of Japan: Tokyo High Court 庁舎： 東京高等裁判所",
+          "credit": "っ",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokyokotosaibansho.jpg"
+        }
       }
     ]
   },
