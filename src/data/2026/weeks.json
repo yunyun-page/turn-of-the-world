@@ -4026,7 +4026,16 @@
             "title": "Current events — July 30, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_July_30"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w31-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAQBAgMF/8QAJRAAAgIBAgQHAAAAAAAAAAAAAQIAEQMSIQQVMVEiI0FSYaHB/8QAFgEBAQEAAAAAAAAAAAAAAAAAAwAC/8QAGhEBAQACAwAAAAAAAAAAAAAAAAETIQIDYf/aAAwDAQACEQMRAD8AqzaitLQvqa3kauSfHj27pv8AUJxYTyzmXIwHU0NpyTikukKntZm52WXTN4SzaxcSutqQR8RJuY5Q1LoG3sJ/YiZ/BYXiLpBub6loUoUD1iIRWGyCqWze5JiIkn//2Q==",
+          "alt": "World Health Organization @ Pregny-Chambésy",
+          "caption": "World Health Organization @ Pregny-Chambésy",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:World_Health_Organization_@_Pregny-Chamb%C3%A9sy_(50636746028).jpg"
+        }
       },
       {
         "id": "2026-w31-03",
@@ -6437,7 +6446,16 @@
             "title": "Current events — December 2, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_2"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w49-03.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQADAAAAAAAAAAAAAAAAAAMBAgX/xAAhEAACAgICAQUAAAAAAAAAAAABAgADESESIkETMVFxkf/EABcBAAMBAAAAAAAAAAAAAAAAAAECAwT/xAAbEQACAgMBAAAAAAAAAAAAAAAAAQIREjFRIf/aAAwDAQACEQMRAD8A6L3k6Ei1jnOJBj6lh7FUA8efuQta7JFJ4qP0x8+GbHpdnJ+YkAzCjuW5Z3yERlMk40b3ZXIEgt3E9l1ESTK21oxbaGOjoe0REGgP12f/2Q==",
+          "alt": "Lake Turkana Central Island aka Croc Island",
+          "caption": "Lake Turkana Central Island aka Croc Island",
+          "credit": "Shaan Hurley",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Turkana_Central_Island.jpg"
+        }
       },
       {
         "id": "2026-w49-04",
