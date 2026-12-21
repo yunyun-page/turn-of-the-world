@@ -1744,7 +1744,16 @@
             "title": "Current events — April 2, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_April_2"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w14-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQCAwX/xAAiEAACAQQBBAMAAAAAAAAAAAABAgADBBEhEhMiMVFBYXH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgD/xAAXEQEBAQEAAAAAAAAAAAAAAAAAARFB/9oADAMBAAIRAxEAPwDzqjtyB3kSmhf1iRzZ2448HOf2TVA3axOT8zVuArAk7bQjbeJx3v7xLplNOkSuwFJ2DEkwOoNedxIs05HRHY5yvL39TSsQvLpID7xkxEdMTsSDko2vBiImFf/Z",
+          "alt": "A severely damage home in District of Batang Dua Island, Ternate after the earthquake on April 2, 2026",
+          "caption": "A severely damage home in District of Batang Dua Island, Ternate after the earthquake on April 2, 2026",
+          "credit": "Ministry of Communication and Digital Affairs",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:House_damage_by_earthquake_in_Batang_Dua_Island.png"
+        }
       },
       {
         "id": "2026-w14-03",
@@ -2465,7 +2474,16 @@
             "title": "Current events — May 8, 2026",
             "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_May_8"
           }
-        ]
+        ],
+        "image": {
+          "src": "/images/2026/2026-w19-04.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAIDBAb/xAAbEAADAAMBAQAAAAAAAAAAAAAAAQMCESFhcf/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AKVfSlQ4lQ0We8WmzSO+dNgwlnrmwB5p1okm3lr0rGtGm1k+egGVXjWiS62/oAKP/9k=",
+          "alt": "Footage of an unidentified object from USS Omaha taken July 15 2019.",
+          "caption": "Footage of an unidentified object from USS Omaha taken July 15 2019.",
+          "credit": "US Navy",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:USS_Omaha_UFO_video_-_July_2019.png"
+        }
       }
     ]
   },
