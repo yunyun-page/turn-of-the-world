@@ -6,7 +6,6 @@ interface TimelineDockProps {
   weeks: WeekEntry[];
   week: number;
   onWeekChange: (week: number) => void;
-  onMonthJump: (month: number) => void;
 }
 
 export function TimelineDock({
@@ -14,7 +13,6 @@ export function TimelineDock({
   weeks,
   week,
   onWeekChange,
-  onMonthJump,
 }: TimelineDockProps) {
   const [hoverWeek, setHoverWeek] = useState<number | null>(null);
   const current = weeks[week - 1];
@@ -39,9 +37,9 @@ export function TimelineDock({
     weeks.length > 1 ? ((previewWeek - 1) / (weeks.length - 1)) * 100 : 0;
 
   return (
-    <footer className="flex h-20 shrink-0 flex-col border-t border-white/10 bg-ink px-3 pb-1.5 pt-1 sm:px-4">
-      {/* 주차 스크러버 (상단) */}
-      <div className="relative flex items-center gap-2 pt-5">
+    <footer className="flex h-20 shrink-0 flex-col justify-center border-t border-white/10 bg-ink px-3 pb-1.5 pt-1 sm:px-4">
+      {/* 주차 스크러버 */}
+      <div className="relative flex items-center gap-2 pt-6">
         {/* 호버/현재 주차 툴팁 프리뷰 */}
         {preview && (
           <div
@@ -101,39 +99,6 @@ export function TimelineDock({
           {current?.code}
         </span>
       </div>
-
-      {/* 12개월 점프 (하단): 텍스트 없이 주차 비율 위치의 점으로만 표시 */}
-      <nav aria-label="월 이동" className="relative mx-10 mt-0.5 h-6">
-        {months.map((m) => {
-          const active = current?.month === m.month;
-          const monthWeeks = weeks.filter((w) => w.month === m.month);
-          const centerWeek = monthWeeks.length
-            ? (monthWeeks[0].week + monthWeeks[monthWeeks.length - 1].week) / 2
-            : ((m.month - 0.5) / 12) * weeks.length;
-          const leftPct =
-            weeks.length > 1 ? ((centerWeek - 1) / (weeks.length - 1)) * 100 : 50;
-          return (
-            <button
-              key={m.month}
-              type="button"
-              onClick={() => onMonthJump(m.month)}
-              aria-pressed={active}
-              aria-label={`${m.month}월로 이동`}
-              title={`${m.title} — ${m.themeLine}`}
-              className="absolute top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition hover:bg-white/10"
-              style={{ left: `${leftPct}%` }}
-            >
-              <span
-                className={`rounded-full transition-all ${
-                  active ? 'h-2.5 w-2.5 ring-2 ring-paper/70' : 'h-2 w-2 opacity-70'
-                }`}
-                style={{ backgroundColor: m.accentColor }}
-                aria-hidden
-              />
-            </button>
-          );
-        })}
-      </nav>
     </footer>
   );
 }

@@ -131,11 +131,6 @@ export default function App() {
     setLightboxOpen(false);
   }, []);
 
-  const handleMonthJump = useCallback(
-    (month: number) => goToWeek(monthStarts[month - 1] ?? 1),
-    [goToWeek, monthStarts],
-  );
-
   // ---- URL 동기화 (/{year}/w{week}) ----
   useEffect(() => {
     try {
@@ -245,7 +240,6 @@ export default function App() {
         weeks={yearData.weeks}
         week={week}
         onWeekChange={goToWeek}
-        onMonthJump={handleMonthJump}
       />
 
       <IndexOverlay
