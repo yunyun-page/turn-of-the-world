@@ -55,7 +55,10 @@ interface ParsedEvent {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchJson(url: string, attempt = 1): Promise<any> {
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  const res = await fetch(url, {
+    headers: { 'User-Agent': UA },
+    signal: AbortSignal.timeout(15_000),
+  });
   if (res.status === 429 || res.status >= 500) {
     if (attempt >= 5) throw new Error(`HTTP ${res.status} for ${url.slice(0, 120)}`);
     const wait = Math.min(30_000, 1500 * 2 ** (attempt - 1));
@@ -93,7 +96,15 @@ function extractSources(raw: string, date: string, yearNum: number): SourceLink[
   const re = /\[https?:\/\/([^\s\]]+)\s+([^\]]*)\]/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw)) !== null && sources.length < 2) {
-    const url = `https://${m[1]}`;
+    const rawUrl = `https://${m[1]}`;
+    let url = '';
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'https:') continue;
+      url = parsed.toString();
+    } catch {
+      continue;
+    }
     let label = m[2].replace(/''+/g, '').replace(/[()]/g, '').trim();
     if (!label) {
       try {

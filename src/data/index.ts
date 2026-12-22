@@ -9,30 +9,31 @@ export interface YearData {
 }
 
 /**
- * `src/data/{year}/` 아래 weeks.json / months.json 을 자동으로 등록한다.
- * 새 연도는 폴더와 JSON만 추가하면 연도 전환 UI에 자동 반영된다.
+ * `src/data/{year}/` 아래 weeks.json / months.json 을 연도별 청크로 지연 로드한다.
+ * 새 연도는 폴더와 JSON을 추가하고 `years.json`에 등록하면 자동으로 반영된다.
  */
-const weeksModules = import.meta.glob<WeekEntry[]>('./*/weeks.json', {
-  eager: true,
+const weeksLoaders = import.meta.glob<WeekEntry[]>('./*/weeks.json', {
   import: 'default',
 });
-const monthsModules = import.meta.glob<MonthMeta[]>('./*/months.json', {
-  eager: true,
+const monthsLoaders = import.meta.glob<MonthMeta[]>('./*/months.json', {
   import: 'default',
 });
 
-function yearOf(path: string): number {
-  const match = path.match(/\.\/(\d{4})\//);
-  return match ? Number(match[1]) : NaN;
-}
+const CACHE = new Map<number, YearData>();
 
-const REGISTRY: Record<number, YearData> = {};
-for (const [path, weeks] of Object.entries(weeksModules)) {
-  const year = yearOf(path);
-  const months = monthsModules[`./${year}/months.json`] ?? [];
-  if (Number.isFinite(year)) REGISTRY[year] = { weeks, months };
-}
+export async function loadYearData(year: number): Promise<YearData> {
+  const safeYear = YEARS.some((y) => y.year === year) ? year : YEARS[0].year;
+  const cached = CACHE.get(safeYear);
+  if (cached) return cached;
 
-export function getYearData(year: number): YearData {
-  return REGISTRY[year] ?? REGISTRY[YEARS[0].year];
+  const loadWeeks = weeksLoaders[`./${safeYear}/weeks.json`];
+  const loadMonths = monthsLoaders[`./${safeYear}/months.json`];
+  if (!loadWeeks || !loadMonths) {
+    throw new Error(`Missing data loaders for year ${safeYear}`);
+  }
+
+  const [weeks, months] = await Promise.all([loadWeeks(), loadMonths()]);
+  const data: YearData = { weeks, months };
+  CACHE.set(safeYear, data);
+  return data;
 }

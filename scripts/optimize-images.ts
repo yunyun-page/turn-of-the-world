@@ -44,8 +44,8 @@ async function main() {
     const out = join(dirname(file), `${parse(file).name}.webp`);
     if (existsSync(out) && statSync(out).mtimeMs >= statSync(file).mtimeMs) continue;
     await sharp(file)
-      .resize({ width: 1600, withoutEnlargement: true })
-      .webp({ quality: 80 })
+      .resize({ width: 1280, withoutEnlargement: true })
+      .webp({ quality: 74 })
       .toFile(out);
     converted += 1;
     console.log(`webp: ${file} -> ${out}`);

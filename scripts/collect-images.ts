@@ -35,8 +35,29 @@ if (!Number.isInteger(year) || year < 2000 || year > 2100) {
 const UA = 'TOTW-Collector/1.0 (turn-of-the-world; educational chronicle)';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+const ALLOWED_IMAGE_HOSTS = new Set([
+  'upload.wikimedia.org',
+  'commons.wikimedia.org',
+  'en.wikipedia.org',
+  'images-assets.nasa.gov',
+  'images.nasa.gov',
+]);
+const MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024;
+
+function isAllowedHttpsUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw);
+    return u.protocol === 'https:' && ALLOWED_IMAGE_HOSTS.has(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
 async function fetchRetry(url: string, attempt = 1): Promise<Response> {
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  const res = await fetch(url, {
+    headers: { 'User-Agent': UA },
+    signal: AbortSignal.timeout(15_000),
+  });
   if ((res.status === 429 || res.status >= 500) && attempt < 4) {
     const wait = Math.min(30_000, 2000 * 2 ** (attempt - 1));
     console.warn(`\nHTTP ${res.status} — retry ${attempt} after ${wait}ms (${url.slice(0, 80)})`);
@@ -87,7 +108,7 @@ function extractKeywordPhrases(headline: string, summary: string): string[] {
 }
 
 const RELEVANCE_STOP = new Set(
-  'the a an and or of in on at to for with by from as is are was were be been has have had will would can could may might after before during over under amid following says say said killed injured people person two one three first second new'.split(' '),
+  'the a an and or of in on at to for with by from as is are was were be been has have had will would can could may might after before during over under amid following says say said killed injured people person two one three first second new american french british chinese european iranian russian israeli australian'.split(' '),
 );
 
 function tokensOf(s: string): Set<string> {
@@ -293,13 +314,24 @@ async function main() {
       }
 
       try {
+        if (!isAllowedHttpsUrl(candidate.thumbUrl)) {
+          throw new Error(`disallowed thumbUrl: ${candidate.thumbUrl.slice(0, 80)}`);
+        }
+        if (candidate.sourceUrl && !isAllowedHttpsUrl(candidate.sourceUrl)) {
+          throw new Error(`disallowed sourceUrl: ${candidate.sourceUrl.slice(0, 80)}`);
+        }
         const res = await fetchRetry(candidate.thumbUrl);
         if (!res.ok) throw new Error(`download HTTP ${res.status}`);
+        const contentType = res.headers.get('content-type') ?? '';
+        if (contentType && !contentType.startsWith('image/')) {
+          throw new Error(`unexpected content-type: ${contentType}`);
+        }
         const buf = Buffer.from(await res.arrayBuffer());
         if (buf.length < 10_000) throw new Error(`too small (${buf.length}B)`);
+        if (buf.length > MAX_DOWNLOAD_BYTES) throw new Error(`too large (${buf.length}B)`);
         const webp = await sharp(buf)
-          .resize({ width: 1600, withoutEnlargement: true })
-          .webp({ quality: 76 })
+          .resize({ width: 1280, withoutEnlargement: true })
+          .webp({ quality: 74 })
           .toBuffer();
         const blurBuf = await sharp(buf)
           .resize({ width: 24, height: 24, fit: 'cover' })

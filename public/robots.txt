@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turn-of-the-world.pages.dev/sitemap.xml

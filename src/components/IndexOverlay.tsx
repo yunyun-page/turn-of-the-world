@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
@@ -24,6 +25,19 @@ export function IndexOverlay({
   onClose,
   reduceMotion,
 }: IndexOverlayProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      prevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      closeBtnRef.current?.focus();
+    } else if (prevFocusRef.current) {
+      prevFocusRef.current.focus();
+      prevFocusRef.current = null;
+    }
+  }, [open]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -44,12 +58,13 @@ export function IndexOverlay({
               </span>
             </div>
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
               aria-label="닫기 (Esc)"
-              className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-paper hover:bg-white/20"
+              className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-paper hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
             >
-              <X className="h-5 w-5" aria-hidden />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -69,7 +84,7 @@ export function IndexOverlay({
                     type="button"
                     onClick={() => onSelectWeek(w.week)}
                     aria-current={active ? 'true' : undefined}
-                    className={`card-in pressable-sm hover-lift flex flex-col gap-1 rounded-xl bg-panel p-3 text-left ring-1 hover:bg-panel-2 ${
+                    className={`card-in pressable-sm hover-lift flex flex-col gap-1 rounded-xl bg-panel p-3 text-left ring-1 hover:bg-panel-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
                       active ? 'ring-2' : 'ring-white/10 hover:ring-white/30'
                     }`}
                     style={{
@@ -84,7 +99,7 @@ export function IndexOverlay({
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: CATEGORY_META[lead.category].color }}
                           title={CATEGORY_META[lead.category].label}
-                          aria-hidden
+                          aria-hidden="true"
                         />
                       )}
                     </span>
@@ -106,6 +121,10 @@ export function IndexOverlay({
                 );
               })}
             </div>
+          </div>
+
+          <div className="shrink-0 border-t border-white/10 px-4 py-2 text-center text-[11px] text-paper-dim">
+            사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)
           </div>
         </motion.div>
       )}

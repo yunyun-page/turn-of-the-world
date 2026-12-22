@@ -93,8 +93,8 @@ function placeholderIssues(weekEntry: WeekEntry, monday: Date): IssueItem[] {
       category,
       region: REGION_CYCLE[(weekEntry.week - 1 + i) % REGION_CYCLE.length],
       date: isoDate(date),
-      headline: `${weekEntry.month}월 ${label} 주 · ${CATEGORY_LABEL[category]} 이슈 슬롯`,
-      summary: `${monthMeta.themeLine} — 이 슬롯은 아직 검증 전입니다. Phase 4 수집 파이프라인(Wikipedia Current events · Wikimedia Commons)으로 실제 사건·사진·출처를 연결하면 교체됩니다.`,
+      headline: `${weekEntry.month}월 ${label} 주 · ${CATEGORY_LABEL[category]} 주요 소식 준비 중`,
+      summary: `${monthMeta.themeLine} — 해당 주차의 주요 사건과 출처를 정리 중입니다. 검증된 기사 및 자유 라이선스 사진이 준비되면 업데이트됩니다.`,
       sources: [],
     } satisfies IssueItem;
   });

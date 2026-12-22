@@ -5,8 +5,8 @@
 }
 
 @theme {
-  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
   --font-display: "Noto Serif KR", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --color-ink: #0a0a0b;
@@ -99,6 +99,7 @@
 html,
 body,
 #root {
+  height: 100vh;
   height: 100dvh;
   width: 100vw;
   overflow: hidden;
@@ -111,10 +112,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 타임라인 슬라이더 */
+/* 타임라인 슬라이더: 터치 타겟 높이 28px 확보 + focus-visible 포커스 링 */
 input[type="range"].totw-range {
   -webkit-appearance: none;
   appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].totw-range:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input[type="range"].totw-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
   background: linear-gradient(
@@ -124,14 +135,24 @@ input[type="range"].totw-range {
     rgb(255 255 255 / 0.14) var(--fill, 0%),
     rgb(255 255 255 / 0.14) 100%
   );
-  outline: none;
-  cursor: pointer;
+}
+input[type="range"].totw-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--accent, #e8e3d8) 0%,
+    var(--accent, #e8e3d8) var(--fill, 0%),
+    rgb(255 255 255 / 0.14) var(--fill, 0%),
+    rgb(255 255 255 / 0.14) 100%
+  );
 }
 input[type="range"].totw-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 18px;
   height: 18px;
+  margin-top: -7px;
   border-radius: 9999px;
   background: var(--color-paper);
   border: 3px solid var(--accent, #e8e3d8);
@@ -152,6 +173,44 @@ input[type="range"].totw-range::-moz-range-thumb {
 }
 input[type="range"].totw-range:active::-moz-range-thumb {
   transform: scale(1.14);
+}
+
+/* 짧은 모바일 가로 화면 (예: 667x375): 세로 압축 잘림 방지 좌우 분할 */
+@media (max-height: 500px) and (max-width: 1023px) {
+  .totw-header {
+    height: 44px;
+  }
+  .totw-dock {
+    height: 52px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .totw-dock-months {
+    display: none;
+  }
+  .totw-focus-inner {
+    flex-direction: row !important;
+  }
+  .totw-focus-media {
+    width: 44% !important;
+    height: 100% !important;
+  }
+  .totw-focus-body {
+    padding: 10px 14px !important;
+    gap: 4px !important;
+  }
+  .totw-focus-headline {
+    font-size: 16px !important;
+    line-height: 21px !important;
+  }
+  .totw-focus-summary {
+    font-size: 12px !important;
+    line-height: 17px !important;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
 }
 
 /* 오버레이 내부 스크롤 전용 얇은 스크롤바 */

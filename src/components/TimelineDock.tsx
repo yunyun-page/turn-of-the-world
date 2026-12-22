@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import type { MonthMeta, WeekEntry } from '../types/chronicle';
 
 interface TimelineDockProps {
+  year: number;
   months: MonthMeta[];
   weeks: WeekEntry[];
   week: number;
@@ -10,6 +11,7 @@ interface TimelineDockProps {
 }
 
 export function TimelineDock({
+  year,
   months,
   weeks,
   week,
@@ -20,8 +22,7 @@ export function TimelineDock({
   const current = weeks[week - 1];
   const currentMonthMeta = months[(current?.month ?? 1) - 1];
   const accent = currentMonthMeta?.accentColor ?? '#e8e3d8';
-  const previewWeek = hoverWeek ?? week;
-  const preview = weeks[previewWeek - 1];
+  const preview = hoverWeek !== null ? weeks[hoverWeek - 1] : null;
   const previewLead = preview?.issues.find((i) => i.priority === 'lead') ?? preview?.issues[0];
   const activeMonth = current?.month ?? 1;
 
@@ -37,21 +38,21 @@ export function TimelineDock({
 
   const fillPct = weeks.length > 1 ? ((week - 1) / (weeks.length - 1)) * 100 : 0;
   const previewPct =
-    weeks.length > 1 ? ((previewWeek - 1) / (weeks.length - 1)) * 100 : 0;
+    hoverWeek !== null && weeks.length > 1 ? ((hoverWeek - 1) / (weeks.length - 1)) * 100 : 0;
 
   return (
-    <footer className="flex h-20 shrink-0 flex-col justify-center border-t border-white/10 bg-ink px-3 pb-1.5 pt-1 sm:px-4">
-      {/* Month chapters make the second navigation axis visible, not just keyboard-only. */}
+    <footer className="totw-dock flex h-20 shrink-0 flex-col justify-center gap-1 border-t border-white/10 bg-ink px-3 py-1.5 sm:px-4">
+      {/* 월 챕터 네비게이션 */}
       <nav
         aria-label="월별 이동"
-        className="mb-1 grid shrink-0 grid-cols-12 gap-1"
+        className="totw-dock-months grid shrink-0 grid-cols-12 gap-1"
       >
         {months.map((month) => {
           const isActive = month.month === activeMonth;
           const firstWeek = monthStarts[month.month - 1] ?? 1;
           return (
             <button
-              key={month.month}
+              key={`${year}-${month.month}`}
               type="button"
               aria-label={`${month.month}월 첫 주로 이동`}
               aria-current={isActive ? 'date' : undefined}
@@ -60,7 +61,7 @@ export function TimelineDock({
                 setHoverWeek(null);
                 onWeekChange(firstWeek);
               }}
-              className={`pressable-sm flex h-7 min-w-0 items-center justify-center gap-1 rounded-control px-0.5 font-mono text-[10px] transition sm:text-[11px] ${
+              className={`pressable-sm flex h-7 min-w-0 items-center justify-center gap-1 rounded-control px-0.5 font-mono text-[10px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:text-[11px] ${
                 isActive
                   ? 'bg-raised-panel font-semibold ring-1 ring-outline'
                   : 'text-paper-dim hover:bg-panel hover:text-paper'
@@ -77,7 +78,7 @@ export function TimelineDock({
               <span
                 className="hidden h-1 w-1 shrink-0 rounded-full opacity-60 sm:block"
                 style={{ backgroundColor: month.accentColor }}
-                aria-hidden
+                aria-hidden="true"
               />
               <span className="hidden sm:inline">{month.month}월</span>
               <span className="sm:hidden">{month.month}</span>
@@ -87,17 +88,20 @@ export function TimelineDock({
       </nav>
 
       {/* 주차 스크러버 */}
-      <div className="relative flex items-center gap-2 pt-6">
-        {/* 호버/현재 주차 툴팁 프리뷰 */}
-        {preview && (
-          <div
-            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2"
-            style={{
-              left: `min(max(${previewPct}%, 124px), calc(100% - 124px))`,
-            }}
-          >
-            <div className="hidden max-w-[240px] sm:flex sm:flex-col sm:items-center">
-              <span className="max-w-[240px] truncate rounded-control bg-raised-panel px-2.5 py-1 text-center shadow-lg ring-1 ring-outline">
+      <div className="flex items-center gap-2">
+        <span className="w-8 shrink-0 text-center font-mono text-[10px] text-paper-dim">
+          W01
+        </span>
+        <div className="relative flex min-w-0 flex-1 items-center">
+          {/* 호버/포커스 시에만 월 버튼 위쪽에 툴팁 표시 (라벨·월 버튼과 완전 분리) */}
+          {preview && (
+            <div
+              className="pointer-events-none absolute bottom-full z-30 mb-10 hidden -translate-x-1/2 sm:block"
+              style={{
+                left: `clamp(120px, ${previewPct}%, calc(100% - 120px))`,
+              }}
+            >
+              <span className="block max-w-[260px] truncate rounded-control bg-raised-panel px-2.5 py-1 text-center shadow-xl ring-1 ring-outline">
                 <span className="font-mono text-[11px] font-bold text-paper">
                   {preview.code}
                 </span>{' '}
@@ -110,38 +114,35 @@ export function TimelineDock({
                 )}
               </span>
             </div>
-          </div>
-        )}
+          )}
 
-        <span className="w-8 shrink-0 text-center font-mono text-[10px] text-paper-dim">
-          W01
-        </span>
-        <input
-          type="range"
-          className="totw-range min-w-0 flex-1"
-          min={1}
-          max={weeks.length}
-          step={1}
-          value={week}
-          aria-label="주차 선택"
-          aria-valuetext={`${preview?.code ?? ''} ${preview?.dateRange ?? ''}`}
-          style={
-            {
-              '--accent': accent,
-              '--fill': `${fillPct}%`,
-            } as React.CSSProperties
-          }
-          onChange={(e) => onWeekChange(Number(e.target.value))}
-          onMouseMove={updateHover}
-          onMouseLeave={() => setHoverWeek(null)}
-          onFocus={() => setHoverWeek(week)}
-          onBlur={() => setHoverWeek(null)}
-        />
+          <input
+            type="range"
+            className="totw-range w-full"
+            min={1}
+            max={weeks.length}
+            step={1}
+            value={week}
+            aria-label="주차 선택"
+            aria-valuetext={`${current?.code ?? ''} ${current?.dateRange ?? ''}`}
+            style={
+              {
+                '--accent': accent,
+                '--fill': `${fillPct}%`,
+              } as React.CSSProperties
+            }
+            onChange={(e) => onWeekChange(Number(e.target.value))}
+            onMouseMove={updateHover}
+            onMouseLeave={() => setHoverWeek(null)}
+            onFocus={() => setHoverWeek(week)}
+            onBlur={() => setHoverWeek(null)}
+          />
+        </div>
         <span className="w-8 shrink-0 text-center font-mono text-[10px] text-paper-dim">
           W{String(weeks.length).padStart(2, '0')}
         </span>
         <span
-          className="w-10 shrink-0 text-right font-mono text-xs font-bold sm:w-16 sm:text-sm"
+          className="w-10 shrink-0 text-right font-mono text-xs font-bold sm:w-14 sm:text-sm"
           style={{ color: accent }}
         >
           {current?.code}

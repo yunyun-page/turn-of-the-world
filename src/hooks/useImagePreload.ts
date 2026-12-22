@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { WeekEntry } from '../types/chronicle';
 
+const MAX_PRELOADED = 250;
 const preloaded = new Set<string>();
 
 /**
@@ -14,13 +15,12 @@ export function useImagePreload(weeks: WeekEntry[], weekIndex: number, radius = 
       for (const issue of entry.issues) {
         const src = issue.image?.src;
         if (!src || preloaded.has(src)) continue;
+        if (preloaded.size >= MAX_PRELOADED) {
+          preloaded.clear();
+        }
         preloaded.add(src);
         const img = new Image();
         img.src = src;
-        if (issue.image?.blurDataUrl) {
-          const lqip = new Image();
-          lqip.src = issue.image.blurDataUrl;
-        }
       }
     }
   }, [weeks, weekIndex, radius]);

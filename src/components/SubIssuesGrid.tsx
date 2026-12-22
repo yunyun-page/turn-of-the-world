@@ -14,9 +14,9 @@ const PAGE_SIZE = 3;
 
 export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProps) {
   const [page, setPage] = useState(0);
+  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
   const pageCount = Math.max(1, Math.ceil(issues.length / PAGE_SIZE));
 
-  // 이슈 목록(주차·필터)이 바뀌면 첫 페이지로
   const issuesKey = issues.map((i) => i.id).join(',');
   useEffect(() => {
     setPage(0);
@@ -48,28 +48,38 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
           visible.map((issue, index) => {
             const meta = CATEGORY_META[issue.category];
             const isFocused = issue.id === focusedId;
+            const showImg = Boolean(issue.image && !failedImages.has(issue.id));
             return (
               <button
                 key={issue.id}
                 type="button"
                 onClick={() => onSelect(issue)}
                 aria-pressed={isFocused}
-                className={`pressable group flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden px-4 py-3 text-left transition-colors hover:bg-raised-panel focus-visible:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper/50 ${
+                className={`pressable group flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden px-4 py-3 text-left transition-colors hover:bg-raised-panel focus-visible:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper ${
                   index < visible.length - 1 ? 'border-b border-outline-variant' : ''
                 } ${isFocused ? 'bg-raised-panel' : ''}`}
               >
                 <span className="relative block w-24 shrink-0 self-stretch overflow-hidden rounded-thumb bg-panel-2 ring-1 ring-outline-variant">
-                  {issue.image ? (
+                  {showImg && issue.image ? (
                     <img
                       src={issue.image.src}
                       alt={issue.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setFailedImages((prev) => {
+                          const next = new Set(prev);
+                          next.add(issue.id);
+                          return next;
+                        })
+                      }
                       className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                       draggable={false}
                     />
                   ) : (
                     <span
                       className={`absolute inset-0 bg-gradient-to-br ${meta.gradient}`}
-                      aria-hidden
+                      aria-hidden="true"
                     >
                       <span className="absolute bottom-1.5 left-2 font-display text-lg font-bold text-white/25">
                         {String(Number(issue.id.split('-').pop()) || 0).padStart(2, '0')}
@@ -84,10 +94,10 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full"
                       style={{ backgroundColor: meta.color }}
-                      aria-hidden
+                      aria-hidden="true"
                     />
                     <span className="font-semibold text-paper">{meta.label}</span>
-                    <span aria-hidden className="text-white/25">·</span>
+                    <span aria-hidden="true" className="text-white/25">·</span>
                     <span className="min-w-0 truncate">{issue.region}</span>
                     <span className="ml-auto shrink-0 font-mono">{issue.date.slice(5)}</span>
                   </span>
@@ -100,7 +110,7 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
                   <span className="mt-auto truncate pt-1.5 font-mono text-[10px] text-paper-dim/75">
                     {issue.image
                       ? `${issue.image.credit} · ${issue.image.license}`
-                      : '사진 검증 대기 중'}
+                      : '사진 준비 중'}
                   </span>
                 </span>
               </button>
@@ -117,9 +127,9 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
             onClick={() => setPage((p) => Math.max(0, p - 1))}
             disabled={page === 0}
             aria-label="이전 서브 이슈 페이지"
-            className="pressable-sm rounded-full bg-panel p-1.5 text-paper ring-1 ring-outline-variant enabled:hover:bg-raised-panel disabled:opacity-30"
+            className="pressable-sm rounded-full bg-panel p-1.5 text-paper ring-1 ring-outline-variant enabled:hover:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30"
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden />
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <span className="font-mono text-xs text-paper-dim">
             {page + 1} / {pageCount}
@@ -129,9 +139,9 @@ export function SubIssuesGrid({ issues, focusedId, onSelect }: SubIssuesGridProp
             onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
             disabled={page >= pageCount - 1}
             aria-label="다음 서브 이슈 페이지"
-            className="pressable-sm rounded-full bg-panel p-1.5 text-paper ring-1 ring-outline-variant enabled:hover:bg-raised-panel disabled:opacity-30"
+            className="pressable-sm rounded-full bg-panel p-1.5 text-paper ring-1 ring-outline-variant enabled:hover:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30"
           >
-            <ChevronRight className="h-4 w-4" aria-hidden />
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       )}
