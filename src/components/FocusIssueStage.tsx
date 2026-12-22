@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ExternalLink, Link2, Maximize2, X } from 'lucide-react';
+import { ExternalLink, Link2, X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import { formatDisplayDate } from '../lib/chronicleStream';
 import type { IssueItem } from '../types/chronicle';
@@ -12,10 +12,7 @@ interface FocusIssueStageProps {
   monthLabel: string;
   monthTheme?: string;
   monthAccent: string;
-  canStep: boolean;
-  onStep: (delta: number) => void;
   lightboxOpen: boolean;
-  onToggleLightbox: () => void;
   onCloseLightbox: () => void;
   reduceMotion: boolean;
 }
@@ -25,10 +22,7 @@ export function FocusIssueStage({
   monthLabel,
   monthTheme,
   monthAccent,
-  canStep,
-  onStep,
   lightboxOpen,
-  onToggleLightbox,
   onCloseLightbox,
   reduceMotion,
 }: FocusIssueStageProps) {
@@ -88,13 +82,7 @@ export function FocusIssueStage({
           {/* 미디어 영역: 모바일 상단 48~52% / 데스크톱 풀블리드 */}
           <div className="totw-focus-media relative h-[48%] shrink-0 overflow-hidden sm:h-[52%] lg:absolute lg:inset-0 lg:h-auto">
             {showImage && image ? (
-              <button
-                type="button"
-                onClick={onToggleLightbox}
-                title="사진 크게 보기 (F)"
-                className="block h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper"
-                aria-label="사진 전체 화면으로 보기"
-              >
+              <div className="relative h-full w-full">
                 {image.blurDataUrl && (
                   <img
                     src={image.blurDataUrl}
@@ -113,7 +101,7 @@ export function FocusIssueStage({
                   className="absolute inset-0 h-full w-full object-cover"
                   draggable={false}
                 />
-              </button>
+              </div>
             ) : (
               <div className={`block h-full w-full bg-gradient-to-br ${meta.gradient}`}>
                 <div className="flex h-full w-full flex-col items-start justify-between p-5 lg:p-10">
@@ -137,14 +125,6 @@ export function FocusIssueStage({
               className="lead-scrim pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 lg:block"
               aria-hidden="true"
             />
-            {showImage && (
-              <span
-                className="pointer-events-none absolute right-5 top-5 hidden rounded-full bg-ink/70 p-2.5 text-paper backdrop-blur-md ring-1 ring-white/15 lg:block"
-                aria-hidden="true"
-              >
-                <Maximize2 className="h-4 w-4" />
-              </span>
-            )}
           </div>
 
           {/* 텍스트 영역: 모바일 하단 카드 / 데스크톱 풀스크린 하단 오버레이 */}
@@ -235,30 +215,6 @@ export function FocusIssueStage({
           </div>
         </motion.div>
       </AnimatePresence>
-
-      {/* 데스크톱 캔버스 좌/우 엣지 스텝퍼 */}
-      {canStep && (
-        <>
-          <button
-            type="button"
-            onClick={() => onStep(-1)}
-            aria-label="이전 사건으로 이동"
-            title="이전 사건 (←)"
-            className="pressable-sm absolute left-4 top-[38%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onStep(1)}
-            aria-label="다음 사건으로 이동"
-            title="다음 사건 (→)"
-            className="pressable-sm absolute right-4 top-[38%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </>
-      )}
 
       {/* 라이트박스 */}
       <AnimatePresence>

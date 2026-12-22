@@ -327,10 +327,7 @@ export default function App() {
               monthLabel={`${activeMonth}월`}
               monthTheme={activeMonthMeta?.themeLine}
               monthAccent={monthAccent}
-              canStep={items.length > 1}
-              onStep={handleStep}
               lightboxOpen={lightboxOpen}
-              onToggleLightbox={toggleLightbox}
               onCloseLightbox={() => setLightboxOpen(false)}
               reduceMotion={reduceMotion}
             />
