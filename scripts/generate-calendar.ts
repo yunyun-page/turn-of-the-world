@@ -30,7 +30,7 @@ const MONTHS: MonthMeta[] = [
   { month: 8, season: 'summer', accentColor: '#f87171', title: 'August', themeLine: '폭염과 휴전의 줄타기' },
   { month: 9, season: 'autumn', accentColor: '#e879f9', title: 'September', themeLine: '가을의 시작, 새 학기와 새 회기' },
   { month: 10, season: 'autumn', accentColor: '#f59e0b', title: 'October', themeLine: '단풍과 예산 심의의 달' },
-  { month: 11, season: 'autumn', accentColor: '#b45309', title: 'November', themeLine: '겨울의 문, 연말 수싸움' },
+  { month: 11, season: 'autumn', accentColor: '#e8915b', title: 'November', themeLine: '겨울의 문, 연말 수싸움' },
   { month: 12, season: 'winter', accentColor: '#60a5fa', title: 'December', themeLine: '한 해의 마무리, 크리스마스 주간' },
 ];
 
