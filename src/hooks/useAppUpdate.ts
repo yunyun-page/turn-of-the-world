@@ -6,7 +6,7 @@ const LAST_FORCED_KEY = 'totw:last-forced-build';
 const JUST_UPDATED_KEY = 'totw:just-updated';
 const POLL_INTERVAL_MS = 60_000;
 const MIN_CHECK_GAP_MS = 15_000;
-const UPDATE_DELAY_MS = 1_500;
+export const UPDATE_DELAY_MS = 1_500;
 const UPDATED_TOAST_MS = 5_000;
 
 async function clearClientCaches(): Promise<void> {
@@ -76,13 +76,6 @@ export function useAppUpdate() {
     url.searchParams.set('_v', targetBuildId);
     window.location.replace(url.toString());
   }, []);
-
-  const applyUpdateNow = useCallback(() => {
-    const target = pendingBuildRef.current;
-    if (target) {
-      void performForcedReload(target);
-    }
-  }, [performForcedReload]);
 
   const dismissUpdated = useCallback(() => {
     setStatus('idle');
@@ -187,5 +180,5 @@ export function useAppUpdate() {
     };
   }, [performForcedReload]);
 
-  return { status, applyUpdateNow, dismissUpdated };
+  return { status, dismissUpdated };
 }

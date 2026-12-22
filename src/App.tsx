@@ -71,7 +71,7 @@ function resolveInitialIndex(items: StreamItem[], loc: InitialLocation): number 
 
 export default function App() {
   const reduceMotion = useReducedMotion() ?? false;
-  const { status: updateStatus, applyUpdateNow, dismissUpdated } = useAppUpdate();
+  const { status: updateStatus, dismissUpdated } = useAppUpdate();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(parseLocation);
   const [year, setYear] = useState(initialLoc.year);
   const [yearData, setYearData] = useState<YearData | null>(null);
@@ -267,7 +267,7 @@ export default function App() {
     <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper">
       <UpdateBanner
         status={updateStatus}
-        onApplyNow={applyUpdateNow}
+        accentColor={monthAccent}
         onDismiss={dismissUpdated}
         reduceMotion={reduceMotion}
       />
