@@ -147,6 +147,25 @@ body {
   }
 }
 
+/* 커스텀 셀렉트: Chromium 이중 화살표 방지 */
+select.totw-select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+select.totw-select::picker-icon {
+  display: none;
+}
+
+/* 가로 스크롤 스트립 스크롤바 숨김 */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* 오버레이 내부 스크롤 전용 얇은 스크롤바 */
 .thin-scroll {
   scrollbar-width: thin;

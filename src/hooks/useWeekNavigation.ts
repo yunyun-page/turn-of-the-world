@@ -122,7 +122,10 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
     const onWheel = (e: WheelEvent) => {
       const current = optsRef.current;
       if (current.isOverlayOpen) return;
-      if (e.target instanceof Element && e.target.closest('[data-overlay-scroll]')) {
+      if (
+        e.target instanceof Element &&
+        e.target.closest('[data-overlay-scroll], [data-month-scroll]')
+      ) {
         return;
       }
       if (Math.abs(e.deltaY) < 8) return;
@@ -139,7 +142,10 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
   useEffect(() => {
     const onTouchStart = (e: TouchEvent) => {
       if (optsRef.current.isOverlayOpen) return;
-      if (e.target instanceof Element && e.target.closest('[data-overlay-scroll]')) {
+      if (
+        e.target instanceof Element &&
+        e.target.closest('[data-overlay-scroll], [data-month-scroll]')
+      ) {
         return;
       }
       const t = e.touches[0];

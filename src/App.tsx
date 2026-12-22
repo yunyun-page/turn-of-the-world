@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TopBar, type CategoryFilter } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { TimelineDock } from './components/TimelineDock';
@@ -283,7 +282,7 @@ export default function App() {
             <span className="font-mono text-xs">{year}년 연대기 불러오는 중…</span>
           </div>
         </main>
-        <div className="totw-dock h-12 shrink-0 border-t border-white/10 bg-ink sm:h-14" />
+        <div className="totw-dock h-14 shrink-0 border-t border-white/10 bg-ink" />
       </div>
     );
   }
@@ -296,13 +295,6 @@ export default function App() {
       </p>
 
       <TopBar
-        years={YEARS}
-        year={year}
-        activeMonth={activeMonth}
-        activeDate={activeItem?.issue.date}
-        monthTheme={activeMonthMeta?.themeLine}
-        monthAccent={monthAccent}
-        onYearChange={handleYearChange}
         category={category}
         onCategoryChange={handleCategoryChange}
         isPlaying={isPlaying}
@@ -330,35 +322,6 @@ export default function App() {
           </section>
         ) : (
           <>
-            {/* 모바일 상단: 이전·다음 사건 스텝퍼 + 날짜 + 진행 카운터 */}
-            <div className="flex shrink-0 items-center gap-2 lg:hidden">
-              <button
-                type="button"
-                onClick={() => handleStep(-1)}
-                disabled={items.length <= 1}
-                aria-label="이전 사건"
-                className="pressable-sm inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-paper ring-1 ring-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <span className="min-w-0 flex-1 truncate text-center font-mono text-[11px] text-paper-dim">
-                <span className="font-semibold text-paper">{activeMonth}월</span>
-                <span className="mx-1.5 text-white/30">·</span>
-                {formatDisplayDate(activeItem.issue.date)}
-                <span className="mx-1.5 text-white/30">·</span>
-                {safeIndex + 1} / {items.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => handleStep(1)}
-                disabled={items.length <= 1}
-                aria-label="다음 사건"
-                className="pressable-sm inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-paper ring-1 ring-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-
             <FocusIssueStage
               issue={activeItem.issue}
               monthLabel={`${activeMonth}월`}
@@ -376,14 +339,17 @@ export default function App() {
       </main>
 
       <TimelineDock
+        years={YEARS}
         year={year}
         months={months}
         activeMonth={activeMonth}
         monthStartIndices={monthStartIndices}
         activeIndex={safeIndex}
         totalCount={items.length}
+        onYearChange={handleYearChange}
         onSelectMonth={goToIndex}
         onStep={handleStep}
+        reduceMotion={reduceMotion}
       />
 
       <IndexOverlay

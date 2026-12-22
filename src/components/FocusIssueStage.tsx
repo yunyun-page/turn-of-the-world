@@ -68,6 +68,23 @@ export function FocusIssueStage({
           exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.04 : 0.08, ease: EASE_OUT } }}
           className="totw-focus-inner absolute inset-0 flex min-h-0 flex-col overflow-hidden"
         >
+          {/* 단일 고가시성 날짜 스탬프 (데스크톱·모바일 동일 좌상단) */}
+          <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex max-w-[calc(100%-5rem)] items-center gap-2 rounded-xl bg-ink/75 px-3 py-1.5 shadow-lg backdrop-blur-md ring-1 ring-white/15 sm:left-5 sm:top-5 sm:gap-2.5 sm:px-3.5 sm:py-2">
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: monthAccent }}
+              aria-hidden="true"
+            />
+            <span className="shrink-0 font-mono text-sm font-bold tracking-tight text-paper sm:text-xl">
+              {displayDate}
+            </span>
+            {monthTheme && (
+              <span className="hidden truncate border-l border-white/15 pl-2.5 text-xs font-medium text-paper-dim md:inline">
+                {monthTheme}
+              </span>
+            )}
+          </div>
+
           {/* 미디어 영역: 모바일 상단 48~52% / 데스크톱 풀블리드 */}
           <div className="totw-focus-media relative h-[48%] shrink-0 overflow-hidden sm:h-[52%] lg:absolute lg:inset-0 lg:h-auto">
             {showImage && image ? (
@@ -146,25 +163,6 @@ export function FocusIssueStage({
                 <span className="min-w-0 truncate text-paper-dim lg:text-white/85">
                   {issue.region}
                 </span>
-                <span className="text-white/30" aria-hidden="true">·</span>
-                <span className="shrink-0 font-mono text-paper-dim lg:text-white/80">
-                  {displayDate}
-                </span>
-                <span className="hidden text-white/30 lg:inline" aria-hidden="true">·</span>
-                <span
-                  className="hidden shrink-0 font-semibold lg:inline"
-                  style={{ color: monthAccent }}
-                >
-                  {monthLabel}
-                </span>
-                {monthTheme && (
-                  <>
-                    <span className="hidden text-white/30 lg:inline" aria-hidden="true">·</span>
-                    <span className="hidden min-w-0 truncate text-white/65 lg:inline">
-                      {monthTheme}
-                    </span>
-                  </>
-                )}
               </div>
 
               <h1 className="totw-focus-headline line-clamp-2 shrink-0 font-display text-[20px] font-bold leading-[26px] tracking-[-0.02em] text-paper lg:text-5xl lg:leading-[1.15]">
@@ -246,7 +244,7 @@ export function FocusIssueStage({
             onClick={() => onStep(-1)}
             aria-label="이전 사건으로 이동"
             title="이전 사건 (←)"
-            className="pressable-sm absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
+            className="pressable-sm absolute left-4 top-[38%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -255,7 +253,7 @@ export function FocusIssueStage({
             onClick={() => onStep(1)}
             aria-label="다음 사건으로 이동"
             title="다음 사건 (→)"
-            className="pressable-sm absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
+            className="pressable-sm absolute right-4 top-[38%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
