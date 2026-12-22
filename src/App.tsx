@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { TopBar, type CategoryFilter } from './components/TopBar';
+import { TopBar } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { IndexOverlay } from './components/IndexOverlay';
 import { UpdateBanner } from './components/UpdateBanner';
@@ -9,7 +9,6 @@ import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload } from './hooks/useImagePreload';
 import { YEARS, loadYearData, type YearData } from './data';
 import { buildChronicleStream, formatDisplayDate, type StreamItem } from './lib/chronicleStream';
-import { CATEGORY_META } from './lib/category';
 
 interface InitialLocation {
   year: number;
@@ -78,8 +77,6 @@ export default function App() {
   const [yearData, setYearData] = useState<YearData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [category, setCategory] = useState<CategoryFilter>('all');
-  const [isPlaying, setIsPlaying] = useState(false);
   const [indexOpen, setIndexOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const hasSyncedInitialUrl = useRef(false);
@@ -118,10 +115,7 @@ export default function App() {
     setActiveIndex(resolveInitialIndex(allItems, loc));
   }, [allItems]);
 
-  const items = useMemo(
-    () => (category === 'all' ? allItems : allItems.filter((it) => it.issue.category === category)),
-    [allItems, category],
-  );
+  const items = allItems;
 
   const safeIndex = items.length > 0 ? Math.min(items.length - 1, Math.max(0, activeIndex)) : 0;
   const activeItem = items[safeIndex];
@@ -153,28 +147,11 @@ export default function App() {
     [goToIndex, safeIndex],
   );
 
-  const handleCategoryChange = useCallback(
-    (nextCat: CategoryFilter) => {
-      const currentDate = activeItem?.issue.date;
-      const nextList = nextCat === 'all' ? allItems : allItems.filter((it) => it.issue.category === nextCat);
-      setCategory(nextCat);
-      setLightboxOpen(false);
-      if (currentDate && nextList.length > 0) {
-        const nearest = nextList.findIndex((it) => it.issue.date >= currentDate);
-        setActiveIndex(nearest >= 0 ? nearest : nextList.length - 1);
-      } else {
-        setActiveIndex(0);
-      }
-    },
-    [activeItem, allItems],
-  );
-
   const handleYearChange = useCallback((nextYear: number) => {
     const loc: InitialLocation = { year: nextYear, month: null, seqInMonth: null, legacyWeek: null };
     pendingLocRef.current = loc;
     setInitialLoc(loc);
     setYear(nextYear);
-    setCategory('all');
     setLightboxOpen(false);
     setIndexOpen(false);
   }, []);
@@ -191,7 +168,6 @@ export default function App() {
         pendingLocRef.current = loc;
         setYear(loc.year);
       } else if (allItems.length > 0) {
-        setCategory('all');
         setActiveIndex(resolveInitialIndex(allItems, loc));
       }
     };
@@ -214,22 +190,20 @@ export default function App() {
     }
 
     // 초기 레거시 딥링크에서 history를 덮어쓰기 전에만 replace, 이후 이동은 push
-    if (category === 'all') {
-      try {
-        if (window.location.pathname !== path) {
-          if (!hasSyncedInitialUrl.current || isPopStateRef.current) {
-            window.history.replaceState(null, '', path);
-          } else {
-            window.history.pushState(null, '', path);
-          }
+    try {
+      if (window.location.pathname !== path) {
+        if (!hasSyncedInitialUrl.current || isPopStateRef.current) {
+          window.history.replaceState(null, '', path);
+        } else {
+          window.history.pushState(null, '', path);
         }
-        hasSyncedInitialUrl.current = true;
-        isPopStateRef.current = false;
-      } catch {
-        // history API 제한 환경 무시
       }
+      hasSyncedInitialUrl.current = true;
+      isPopStateRef.current = false;
+    } catch {
+      // history API 제한 환경 무시
     }
-  }, [year, activeItem, allItems, category, initialLoc]);
+  }, [year, activeItem, allItems, initialLoc]);
 
   const toggleLightbox = useCallback(() => {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
@@ -243,16 +217,14 @@ export default function App() {
   // ---- 전후 4건 이미지 프리로드 ----
   useImagePreload(items, safeIndex, 4);
 
-  // ---- 휠·키보드·스와이프·자동재생 통합 ----
+  // ---- 휠·키보드·스와이프 통합 ----
   useWeekNavigation({
     activeIndex: safeIndex,
     totalCount: items.length,
     month: activeMonth,
     monthStartIndices,
-    isPlaying,
     isOverlayOpen: indexOpen || lightboxOpen || !activeItem,
     onIndexChange: goToIndex,
-    onTogglePlay: () => setIsPlaying((v) => !v),
     onToggleIndex: () => setIndexOpen((v) => !v),
     onToggleLightbox: toggleLightbox,
     onCloseOverlays: closeOverlays,
@@ -302,7 +274,7 @@ export default function App() {
 
       <p className="sr-only">
         TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동,
-        Space로 자동 재생, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.
+        G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.
       </p>
 
       <TopBar
@@ -316,44 +288,22 @@ export default function App() {
         onYearChange={handleYearChange}
         onSelectMonth={goToIndex}
         onStep={handleStep}
-        category={category}
-        onCategoryChange={handleCategoryChange}
-        isPlaying={isPlaying}
-        onTogglePlay={() => setIsPlaying((v) => !v)}
         indexOpen={indexOpen}
         onToggleIndex={() => setIndexOpen((v) => !v)}
         reduceMotion={reduceMotion}
       />
 
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-3">
-        {!activeItem ? (
-          <section
-            aria-label="빈 카테고리 결과"
-            className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 rounded-2xl bg-panel p-6 text-center ring-1 ring-outline-variant"
-          >
-            <h1 className="font-display text-xl font-bold text-paper sm:text-2xl">
-              ‘{category === 'all' ? '전체' : CATEGORY_META[category].label}’ 사건이 없습니다
-            </h1>
-            <button
-              type="button"
-              onClick={() => handleCategoryChange('all')}
-              className="pressable-sm min-h-9 rounded-lg bg-paper px-4 py-2 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:text-sm"
-            >
-              전체 카테고리 보기
-            </button>
-          </section>
-        ) : (
-          <>
-            <FocusIssueStage
-              issue={activeItem.issue}
-              monthLabel={`${activeMonth}월`}
-              monthTheme={activeMonthMeta?.themeLine}
-              monthAccent={monthAccent}
-              lightboxOpen={lightboxOpen}
-              onCloseLightbox={() => setLightboxOpen(false)}
-              reduceMotion={reduceMotion}
-            />
-          </>
+        {activeItem && (
+          <FocusIssueStage
+            issue={activeItem.issue}
+            monthLabel={`${activeMonth}월`}
+            monthTheme={activeMonthMeta?.themeLine}
+            monthAccent={monthAccent}
+            lightboxOpen={lightboxOpen}
+            onCloseLightbox={() => setLightboxOpen(false)}
+            reduceMotion={reduceMotion}
+          />
         )}
       </main>
 

@@ -7,18 +7,15 @@ export interface WeekNavigationOptions {
   month: number;
   /** monthStartIndices[m - 1] = m월 첫 사건의 인덱스 (없으면 -1) */
   monthStartIndices: number[];
-  isPlaying: boolean;
-  /** 인덱스 오버레이·라이트박스 등 모달이 열려 있으면 휠/스와이프/자동재생을 막는다 */
+  /** 인덱스 오버레이·라이트박스 등 모달이 열려 있으면 휠/스와이프를 막는다 */
   isOverlayOpen: boolean;
   onIndexChange: (index: number) => void;
-  onTogglePlay: () => void;
   onToggleIndex: () => void;
   onToggleLightbox: () => void;
   onCloseOverlays: () => void;
 }
 
 const WHEEL_DEBOUNCE_MS = 180;
-const AUTOPLAY_MS = 4500;
 const SWIPE_THRESHOLD = 50;
 
 function isInteractiveTarget(target: EventTarget | null): boolean {
@@ -32,7 +29,7 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
 }
 
 /**
- * 휠(오버레이 내부 제외, 180ms 디바운스)·키보드·모바일 스와이프·자동 재생을 통합한 풀스크린 연속 네비게이션 훅.
+ * 휠(오버레이 내부 제외, 180ms 디바운스)·키보드·모바일 스와이프를 통합한 풀스크린 연속 네비게이션 훅.
  */
 export function useWeekNavigation(opts: WeekNavigationOptions) {
   const optsRef = useRef(opts);
@@ -60,15 +57,6 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
     }
   };
 
-  // ---- 자동 재생 ----
-  useEffect(() => {
-    if (!opts.isPlaying || opts.isOverlayOpen) return;
-    const id = window.setInterval(() => {
-      goStep(1);
-    }, AUTOPLAY_MS);
-    return () => window.clearInterval(id);
-  }, [opts.isPlaying, opts.isOverlayOpen]);
-
   // ---- 키보드 ----
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -95,11 +83,6 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
         case 'ArrowDown':
           e.preventDefault();
           jumpMonth(1);
-          break;
-        case ' ':
-          if (e.target instanceof HTMLElement && e.target.tagName === 'BUTTON') break;
-          e.preventDefault();
-          current.onTogglePlay();
           break;
         case 'g':
         case 'G':
