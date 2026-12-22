@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Link2, Maximize2, X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
-import type { IssueItem, WeekEntry } from '../types/chronicle';
+import { formatDisplayDate } from '../lib/chronicleStream';
+import type { IssueItem } from '../types/chronicle';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 interface FocusIssueStageProps {
   issue: IssueItem;
-  weekEntry: WeekEntry;
-  weekAccent: string;
+  monthLabel: string;
+  monthTheme?: string;
+  monthAccent: string;
+  canStep: boolean;
+  onStep: (delta: number) => void;
   lightboxOpen: boolean;
   onToggleLightbox: () => void;
   onCloseLightbox: () => void;
@@ -18,8 +22,11 @@ interface FocusIssueStageProps {
 
 export function FocusIssueStage({
   issue,
-  weekEntry,
-  weekAccent,
+  monthLabel,
+  monthTheme,
+  monthAccent,
+  canStep,
+  onStep,
   lightboxOpen,
   onToggleLightbox,
   onCloseLightbox,
@@ -46,11 +53,12 @@ export function FocusIssueStage({
   }, [lightboxOpen]);
 
   const showImage = Boolean(image && !imgError);
+  const displayDate = formatDisplayDate(issue.date);
 
   return (
     <section
       aria-label="포커스 이슈"
-      className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10 lg:col-span-7 lg:flex-none"
+      className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10"
     >
       <AnimatePresence initial={false} mode="wait">
         <motion.div
@@ -60,7 +68,7 @@ export function FocusIssueStage({
           exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.04 : 0.08, ease: EASE_OUT } }}
           className="totw-focus-inner absolute inset-0 flex min-h-0 flex-col overflow-hidden"
         >
-          {/* 미디어 영역: 모바일 상단 약 48~52% / 데스크톱 풀블리드 */}
+          {/* 미디어 영역: 모바일 상단 48~52% / 데스크톱 풀블리드 */}
           <div className="totw-focus-media relative h-[48%] shrink-0 overflow-hidden sm:h-[52%] lg:absolute lg:inset-0 lg:h-auto">
             {showImage && image ? (
               <button
@@ -90,15 +98,16 @@ export function FocusIssueStage({
                 />
               </button>
             ) : (
-              <div
-                className={`block h-full w-full bg-gradient-to-br ${meta.gradient}`}
-              >
-                <div className="flex h-full w-full flex-col items-start justify-between p-5 lg:p-8">
-                  <span className="font-mono text-xs font-semibold tracking-[0.3em] text-white/60">
-                    {weekEntry.code} · {meta.label.toUpperCase()}
+              <div className={`block h-full w-full bg-gradient-to-br ${meta.gradient}`}>
+                <div className="flex h-full w-full flex-col items-start justify-between p-5 lg:p-10">
+                  <span className="font-mono text-xs font-semibold tracking-[0.18em] text-white/60">
+                    {monthLabel} · {meta.label}
                   </span>
-                  <span className="font-display text-6xl font-bold leading-none text-white/15 sm:text-7xl lg:text-9xl" aria-hidden="true">
-                    {weekEntry.code}
+                  <span
+                    className="font-display text-5xl font-bold leading-none text-white/15 lg:text-8xl"
+                    aria-hidden="true"
+                  >
+                    {monthLabel}
                   </span>
                   <span className="max-w-xs text-xs leading-relaxed text-white/65 lg:hidden">
                     해당 이슈의 공식 자유 라이선스 사진을 준비 중입니다.
@@ -107,64 +116,68 @@ export function FocusIssueStage({
               </div>
             )}
 
-            {/* 데스크톱 하단 그라데이션 */}
             <div
               className="lead-scrim pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 lg:block"
               aria-hidden="true"
             />
             {showImage && (
-              <span className="pointer-events-none absolute right-4 top-4 hidden rounded-full bg-ink/75 p-2 text-paper ring-1 ring-outline/60 lg:block" aria-hidden="true">
+              <span
+                className="pointer-events-none absolute right-5 top-5 hidden rounded-full bg-ink/70 p-2.5 text-paper backdrop-blur-md ring-1 ring-white/15 lg:block"
+                aria-hidden="true"
+              >
                 <Maximize2 className="h-4 w-4" />
               </span>
             )}
           </div>
 
-          {/* 텍스트 영역: 모바일 하단 카드 / 데스크톱 하단 오버레이 */}
-          <div className="totw-focus-body relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-panel p-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:p-6">
-            <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
-              <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-paper">
+          {/* 텍스트 영역: 모바일 하단 카드 / 데스크톱 풀스크린 하단 오버레이 */}
+          <div className="totw-focus-body relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-panel p-4 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:px-10 lg:pb-7 lg:pt-6">
+            <div className="flex min-w-0 max-w-4xl flex-col gap-2 lg:pointer-events-auto lg:gap-2.5">
+              <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] lg:text-xs">
+                <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-paper">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: meta.color }}
+                    aria-hidden="true"
+                  />
+                  {meta.label}
+                </span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span className="min-w-0 truncate text-paper-dim lg:text-white/85">
+                  {issue.region}
+                </span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span className="shrink-0 font-mono text-paper-dim lg:text-white/80">
+                  {displayDate}
+                </span>
+                <span className="hidden text-white/30 lg:inline" aria-hidden="true">·</span>
                 <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: meta.color }}
-                  aria-hidden="true"
-                />
-                {meta.label}
-              </span>
-              <span className="text-white/30" aria-hidden="true">·</span>
-              <span className="min-w-0 truncate text-paper-dim lg:text-white/85">
-                {issue.region}
-              </span>
-              <span className="text-white/30" aria-hidden="true">·</span>
-              <span className="shrink-0 font-mono text-paper-dim lg:text-white/80">
-                {issue.date}
-              </span>
-              <span className="hidden text-white/30 lg:inline" aria-hidden="true">·</span>
-              <span
-                className="hidden shrink-0 font-mono font-semibold lg:inline"
-                style={{ color: weekAccent }}
-              >
-                {weekEntry.code}
-              </span>
-              {weekEntry.weekTheme && (
-                <>
-                  <span className="hidden text-white/30 lg:inline" aria-hidden="true">·</span>
-                  <span className="hidden min-w-0 truncate text-xs text-white/60 lg:inline">
-                    {weekEntry.weekTheme}
-                  </span>
-                </>
-              )}
+                  className="hidden shrink-0 font-semibold lg:inline"
+                  style={{ color: monthAccent }}
+                >
+                  {monthLabel}
+                </span>
+                {monthTheme && (
+                  <>
+                    <span className="hidden text-white/30 lg:inline" aria-hidden="true">·</span>
+                    <span className="hidden min-w-0 truncate text-white/65 lg:inline">
+                      {monthTheme}
+                    </span>
+                  </>
+                )}
+              </div>
+
+              <h1 className="totw-focus-headline line-clamp-2 shrink-0 font-display text-[20px] font-bold leading-[26px] tracking-[-0.02em] text-paper lg:text-5xl lg:leading-[1.15]">
+                {issue.headline}
+              </h1>
+
+              <p className="totw-focus-summary line-clamp-3 max-w-[68ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-lg lg:leading-relaxed lg:text-white/85">
+                {issue.summary}
+              </p>
             </div>
 
-            <h1 className="totw-focus-headline line-clamp-2 shrink-0 font-display text-[20px] font-bold leading-[26px] tracking-[-0.02em] text-paper lg:text-4xl lg:leading-[42px]">
-              {issue.headline}
-            </h1>
-
-            <p className="totw-focus-summary line-clamp-3 max-w-[65ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-base lg:leading-6 lg:text-white/85">
-              {issue.summary}
-            </p>
-
-            {/* 출처 및 사진 라이선스 영역 */}
-            <div className="mt-auto flex min-w-0 shrink-0 flex-col gap-2 border-t border-outline-variant pt-2 lg:gap-2 lg:pt-3">
+            {/* 전체 폭 출처 및 사진 라이선스 바 */}
+            <div className="mt-auto flex min-w-0 shrink-0 flex-col gap-2 border-t border-outline-variant pt-2 lg:pointer-events-auto lg:mt-3 lg:gap-2 lg:border-white/15 lg:pt-3">
               {showImage && image && (
                 <div className="order-1 flex min-w-0 items-center gap-2 lg:order-2">
                   <p className="min-w-0 flex-1 truncate text-[10px] text-white/65 lg:text-[11px]" title={image.caption}>
@@ -195,7 +208,7 @@ export function FocusIssueStage({
                           href={source.url}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex min-h-6 max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-raised-panel/90 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline-variant transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[220px] lg:text-[12px]"
+                          className="inline-flex min-h-6 max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-raised-panel/90 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline-variant transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[260px] lg:text-[12px]"
                           title={`${source.publisher} — ${source.title}`}
                         >
                           <span className="truncate">{source.publisher}</span>
@@ -225,6 +238,30 @@ export function FocusIssueStage({
         </motion.div>
       </AnimatePresence>
 
+      {/* 데스크톱 캔버스 좌/우 엣지 스텝퍼 */}
+      {canStep && (
+        <>
+          <button
+            type="button"
+            onClick={() => onStep(-1)}
+            aria-label="이전 사건으로 이동"
+            title="이전 사건 (←)"
+            className="pressable-sm absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onStep(1)}
+            aria-label="다음 사건으로 이동"
+            title="다음 사건 (→)"
+            className="pressable-sm absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-paper/85 backdrop-blur-md ring-1 ring-white/15 transition hover:bg-ink/85 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:flex"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </>
+      )}
+
       {/* 라이트박스 */}
       <AnimatePresence>
         {lightboxOpen && showImage && image && (
@@ -239,8 +276,8 @@ export function FocusIssueStage({
             onClick={onCloseLightbox}
           >
             <div className="flex h-14 shrink-0 items-center justify-between px-4">
-              <span className="truncate font-mono text-xs tracking-widest text-white/60">
-                {weekEntry.code} · {meta.label}
+              <span className="truncate font-mono text-xs tracking-wider text-white/60">
+                {displayDate} · {meta.label}
               </span>
               <button
                 ref={closeBtnRef}

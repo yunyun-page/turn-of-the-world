@@ -30,6 +30,7 @@ export interface IssueItem {
   date: string; // "2026-01-03"
   headline: string; // 35자 내외 권장 (line-clamp-2)
   summary: string; // 2~3문장 핵심 요약 (line-clamp-3)
+  impactScore?: number; // 절대평가 세계 영향력 점수 (0~100)
   image?: IssueImage; // 없으면 타이포 + 카테고리 그라데이션 폴백
   sources: SourceLink[];
 }

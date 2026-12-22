@@ -7,9 +7,10 @@
  *   `*topic / **description [외부 링크 (출처)]` 구조를 파싱한다.
  * - 본문 요약은 위키텍스트 문장을 2문장까지만 다듬어 쓰고(CC BY-SA),
  *   상세는 sources[] 아웃링크로 연결한다. 마지막 원본으로 Wikipedia 일별 페이지 링크를 포함한다.
+ * - 개수 상한 없이 절대평가 점수(impactScore >= --threshold)를 통과한 주요 사건만 선별한다.
  * - 이미 슬롯이 아닌 이슈가 있는 주는 건너뛴다 (--force 로 덮어쓸 수 있다).
  *
- * Usage: npx tsx scripts/collect-events.ts [year] [--force] [--dry-run]
+ * Usage: npx tsx scripts/collect-events.ts [year] [--threshold 55] [--force] [--dry-run]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -18,11 +19,15 @@ import type { CategoryId, IssueItem, SourceLink, WeekEntry } from '../src/types/
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const year = Number(args.find((a) => !a.startsWith('--')) ?? 2026);
+const thresholdArg =
+  args.find((a) => a.startsWith('--threshold='))?.split('=')[1] ??
+  (args.includes('--threshold') ? args[args.indexOf('--threshold') + 1] : undefined);
+const IMPACT_THRESHOLD = thresholdArg ? Math.max(0, Math.min(100, Number(thresholdArg))) : 55;
+const year = Number(args.find((a) => !a.startsWith('--') && a !== thresholdArg) ?? 2026);
 const FORCE = args.includes('--force');
 const DRY = args.includes('--dry-run');
-if (!Number.isInteger(year) || year < 2000 || year > 2100) {
-  console.error(`Invalid year: ${args.join(' ')}`);
+if (!Number.isInteger(year) || year < 2000 || year > 2100 || Number.isNaN(IMPACT_THRESHOLD)) {
+  console.error(`Invalid arguments: ${args.join(' ')}`);
   process.exit(1);
 }
 
@@ -31,8 +36,44 @@ const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
-const MAX_PER_WEEK = 4;
-const CATEGORY_PRIORITY: CategoryId[] = ['world', 'climate', 'economy', 'tech', 'culture', 'sports'];
+
+const MAJOR_MEDIA_RE =
+  /reuters|associated press|\bap\b|afp|bbc|al jazeera|guardian|new york times|washington post|bloomberg|financial times|wall street journal|wsj|cnn|nhk|yonhap|dw|france 24/i;
+
+const HIGH_IMPACT_PATTERNS: [RegExp, number][] = [
+  [/\b(war|invasion|airstrike|ceasefire|nuclear|missile|coup|martial law|assassination|peace treaty|sanctions|nato|united nations)\b/i, 22],
+  [/\b(president|prime minister|parliament|general election|supreme court|referendum|summit|impeach)\b/i, 14],
+  [/\b(earthquake|tsunami|hurricane|typhoon|wildfire|flood|pandemic|who|outbreak|volcano|record temperature|heatwave)\b/i, 18],
+  [/\b(central bank|interest rate|federal reserve|tariff|recession|default|inflation|stock market|oil price|trillion|billion)\b/i, 14],
+  [/\b(artificial intelligence|breakthrough|nobel|spacecraft|launch|nasa|esa|moon|mars|vaccine|quantum)\b/i, 12],
+  [/\b(olympic|world cup|championship|grand slam|oscar|cannes|grammy)\b/i, 10],
+  [/\b(killed|dead|deaths|death toll|collapse|evacuate|emergency)\b/i, 10],
+];
+
+/** 절대평가 세계 영향력 점수 (0~100): 개수 제한 없이 기준 이상인 사건만 채택 */
+function scoreWorldImpact(ev: Omit<ParsedEvent, 'score'>): number {
+  let score = 0;
+  const text = `${ev.topic} ${ev.description}`;
+
+  // 1. 보도 분량 (서사 충실도)
+  score += Math.min(28, Math.round(ev.description.length / 18));
+
+  // 2. 주요 국제 통신사/언론 교차 검증 가중치
+  const nonWikiSources = ev.sources.filter((s) => s.publisher !== 'Wikipedia');
+  score += Math.min(18, nonWikiSources.length * 9);
+  if (nonWikiSources.some((s) => MAJOR_MEDIA_RE.test(s.publisher) || MAJOR_MEDIA_RE.test(s.url))) {
+    score += 14;
+  }
+
+  // 3. 글로벌 파급력 신호
+  let impactSum = 0;
+  for (const [re, weight] of HIGH_IMPACT_PATTERNS) {
+    if (re.test(text)) impactSum += weight;
+  }
+  score += Math.min(40, impactSum);
+
+  return Math.min(100, score);
+}
 
 interface RawEvent {
   date: string; // ISO
@@ -197,14 +238,17 @@ function parseDayWikitext(dateIso: string, wt: string): ParsedEvent[] {
     const description = stripWikitext(ev.descLines.join(' '));
     if (description.length < 40) continue;
     const text = `${topic}. ${description}`;
-    parsed.push({
+    const base = {
       date: ev.date,
       category: mapCategory(ev.heading),
       region: detectRegion(text),
       topic,
       description,
       sources: extractSources(ev.sourcesRaw.join('\n'), ev.date, year),
-      score: description.length,
+    };
+    parsed.push({
+      ...base,
+      score: scoreWorldImpact(base),
     });
   }
   return parsed;
@@ -268,6 +312,7 @@ function toIssue(ev: ParsedEvent, weekNum: number, slot: number, priority: 'lead
     date: ev.date,
     headline,
     summary,
+    impactScore: ev.score,
     sources: ev.sources,
   };
 }
@@ -331,46 +376,35 @@ async function main() {
   }
 
   let filled = 0;
+  let totalSelected = 0;
   for (const weekEntry of weeks) {
     const hasReal = weekEntry.issues.some((i) => !i.id.includes('-slot-'));
     if (hasReal && !FORCE) continue;
     const candidates = byWeek.get(weekEntry.week) ?? [];
-    if (candidates.length === 0) continue;
-
-    // 카테고리 라운드로빈으로 다양성 확보 후 최대 MAX_PER_WEEK개 선택
-    const pools = new Map<CategoryId, ParsedEvent[]>();
-    for (const cat of CATEGORY_PRIORITY) {
-      pools.set(cat, candidates.filter((e) => e.category === cat)
-        .sort((a, b) => b.score - a.score || a.date.localeCompare(b.date)));
+    // 개수 제한 없이 절대평가 기준(IMPACT_THRESHOLD) 통과 사건 전부 채택
+    const selected = candidates
+      .filter((e) => e.score >= IMPACT_THRESHOLD)
+      .sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
+    if (selected.length === 0) {
+      if (FORCE) weekEntry.issues = [];
+      continue;
     }
-    const selected: ParsedEvent[] = [];
-    let progressed = true;
-    while (selected.length < MAX_PER_WEEK && progressed) {
-      progressed = false;
-      for (const cat of CATEGORY_PRIORITY) {
-        if (selected.length >= MAX_PER_WEEK) break;
-        const next = pools.get(cat)?.shift();
-        if (next) {
-          selected.push(next);
-          progressed = true;
-        }
-      }
-    }
-    if (selected.length === 0) continue;
 
-    const leadIdx = selected.findIndex((e) => e.category === 'world');
-    const lead = leadIdx >= 0 ? selected[leadIdx] : selected[0];
-    const ordered = [lead, ...selected.filter((e) => e !== lead)];
-    weekEntry.issues = ordered.map((ev, idx) => {
-      const issue = toIssue(ev, weekEntry.week, idx + 1, idx === 0 ? 'lead' : 'sub');
+    let leadIdx = 0;
+    for (let i = 1; i < selected.length; i += 1) {
+      if (selected[i].score > selected[leadIdx].score) leadIdx = i;
+    }
+    weekEntry.issues = selected.map((ev, idx) => {
+      const issue = toIssue(ev, weekEntry.week, idx + 1, idx === leadIdx ? 'lead' : 'sub');
       const existingImage = existingImages.get(issue.id);
       if (existingImage) issue.image = existingImage;
       return issue;
     });
     filled += 1;
+    totalSelected += selected.length;
   }
 
-  console.log(`Filled ${filled} weeks (${DRY ? 'dry-run, not writing' : `writing ${weeksPath}`})`);
+  console.log(`Filled ${filled} weeks, ${totalSelected} issues (threshold=${IMPACT_THRESHOLD}, uncapped, ${DRY ? 'dry-run' : `writing ${weeksPath}`})`);
   for (const w of weeks.slice(0, 3)) {
     console.log(` ${w.code} ${w.dateRange}: ${w.issues.map((i) => i.headline.slice(0, 40)).join(' | ')}`);
   }

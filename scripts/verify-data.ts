@@ -48,7 +48,7 @@ for (const { year, weeks: expectedWeeks } of years) {
     check(!seenCodes.has(w.code), `[${year}] duplicate week code: ${w.code}`);
     seenCodes.add(w.code);
     const leads = w.issues.filter((i) => i.priority === 'lead');
-    check(leads.length === 1, `[${year}] ${w.code} lead count=${leads.length} (expected 1)`);
+    check(w.issues.length === 0 || leads.length === 1, `[${year}] ${w.code} lead count=${leads.length} (expected 1)`);
 
     for (const issue of w.issues) {
       check(!seenIds.has(issue.id), `[${year}] duplicate issue id: ${issue.id}`);

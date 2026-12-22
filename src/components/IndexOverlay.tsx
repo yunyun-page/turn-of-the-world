@@ -1,32 +1,37 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
-import type { MonthMeta, WeekEntry } from '../types/chronicle';
+import { formatShortDate, type StreamItem } from '../lib/chronicleStream';
+import type { MonthMeta } from '../types/chronicle';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 interface IndexOverlayProps {
   open: boolean;
-  weeks: WeekEntry[];
+  items: StreamItem[];
   months: MonthMeta[];
-  currentWeek: number;
-  onSelectWeek: (week: number) => void;
+  activeId: string | null;
+  activeMonth: number;
+  onSelectIndex: (index: number) => void;
   onClose: () => void;
   reduceMotion: boolean;
 }
 
 export function IndexOverlay({
   open,
-  weeks,
+  items,
   months,
-  currentWeek,
-  onSelectWeek,
+  activeId,
+  activeMonth,
+  onSelectIndex,
   onClose,
   reduceMotion,
 }: IndexOverlayProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     if (open) {
@@ -38,6 +43,13 @@ export function IndexOverlay({
     }
   }, [open]);
 
+  const jumpToMonthSection = (month: number) => {
+    const target = scrollContainerRef.current?.querySelector(`#index-month-${month}`);
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <AnimatePresence>
       {open && (
@@ -45,16 +57,16 @@ export function IndexOverlay({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.18, ease: EASE_OUT } }}
           exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.12, ease: EASE_OUT } }}
-          className="fixed inset-0 z-40 flex flex-col bg-ink/97 backdrop-blur-sm"
+          className="fixed inset-0 z-40 flex flex-col bg-ink/98 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label="전체 주차 인덱스"
+          aria-label="전체 연대기 인덱스"
         >
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-4">
             <div className="flex min-w-0 items-baseline gap-2">
-              <h2 className="font-display text-base font-bold text-paper">전체 주차 인덱스</h2>
-              <span className="hidden truncate text-xs text-paper-dim sm:inline">
-                {weeks.length}주 · 주차 카드를 선택하면 해당 주로 이동합니다
+              <h2 className="font-display text-base font-bold text-paper">전체 연대기 인덱스</h2>
+              <span className="hidden truncate font-mono text-xs text-paper-dim sm:inline">
+                전체 {items.length}건
               </span>
             </div>
             <button
@@ -68,56 +80,117 @@ export function IndexOverlay({
             </button>
           </div>
 
+          {/* 월 빠른 이동 스트립 */}
+          <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5">
+            {months.map((m) => {
+              const count = items.filter((it) => it.month === m.month).length;
+              const isCurrent = m.month === activeMonth;
+              return (
+                <button
+                  key={m.month}
+                  type="button"
+                  disabled={count === 0}
+                  onClick={() => jumpToMonthSection(m.month)}
+                  className={`shrink-0 rounded-full px-3 py-1 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30 ${
+                    isCurrent
+                      ? 'bg-paper font-semibold text-ink'
+                      : 'text-paper-dim hover:bg-white/10 hover:text-paper'
+                  }`}
+                >
+                  {m.month}월 <span className="font-mono opacity-70">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <div
+            ref={scrollContainerRef}
             data-overlay-scroll
-            className="thin-scroll min-h-0 flex-1 overflow-y-auto p-3 sm:p-4"
+            className="thin-scroll min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5"
           >
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
-              {weeks.map((w) => {
-                const lead =
-                  w.issues.find((i) => i.priority === 'lead') ?? w.issues[0];
-                const monthMeta = months[w.month - 1];
-                const active = w.week === currentWeek;
+            <div className="space-y-8">
+              {months.map((m) => {
+                const monthItems = items.filter((it) => it.month === m.month);
+                if (monthItems.length === 0) return null;
                 return (
-                  <button
-                    key={w.week}
-                    type="button"
-                    onClick={() => onSelectWeek(w.week)}
-                    aria-current={active ? 'true' : undefined}
-                    className={`card-in pressable-sm hover-lift flex flex-col gap-1 rounded-xl bg-panel p-3 text-left ring-1 hover:bg-panel-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
-                      active ? 'ring-2' : 'ring-white/10 hover:ring-white/30'
-                    }`}
-                    style={{
-                      animationDelay: reduceMotion ? undefined : `${Math.min(w.week - 1, 10) * 28}ms`,
-                      ...(active ? { ['--tw-ring-color' as string]: monthMeta?.accentColor } : {}),
-                    }}
-                  >
-                    <span className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-bold text-paper">{w.code}</span>
-                      {lead && (
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: CATEGORY_META[lead.category].color }}
-                          title={CATEGORY_META[lead.category].label}
-                          aria-hidden="true"
-                        />
-                      )}
-                    </span>
-                    <span className="truncate font-mono text-[10px] text-paper-dim">
-                      {w.dateRange}
-                    </span>
-                    <span className="line-clamp-2 min-h-10 text-xs leading-snug text-paper/85">
-                      {lead?.headline ?? w.weekTheme ?? ''}
-                    </span>
-                    {active && (
-                      <span
-                        className="mt-auto text-[10px] font-bold"
-                        style={{ color: monthMeta?.accentColor }}
-                      >
-                        현재 주차
+                  <section key={m.month} id={`index-month-${m.month}`} className="scroll-mt-4">
+                    <div className="mb-3 flex items-baseline justify-between border-b border-outline-variant pb-2">
+                      <div className="flex items-baseline gap-2">
+                        <h3 className="font-display text-lg font-bold text-paper">
+                          {m.month}월
+                        </h3>
+                        <span className="text-xs text-paper-dim">{m.title}</span>
+                        <span className="hidden text-xs text-paper-dim/70 sm:inline">
+                          · {m.themeLine}
+                        </span>
+                      </div>
+                      <span className="font-mono text-xs text-paper-dim">
+                        {monthItems.length}건
                       </span>
-                    )}
-                  </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                      {monthItems.map((item) => {
+                        const { issue } = item;
+                        const meta = CATEGORY_META[issue.category];
+                        const isActive = issue.id === activeId;
+                        const showImg = Boolean(issue.image && !failedImages.has(issue.id));
+                        return (
+                          <button
+                            key={issue.id}
+                            type="button"
+                            onClick={() => onSelectIndex(item.index)}
+                            aria-current={isActive ? 'true' : undefined}
+                            className={`pressable-sm group flex items-stretch gap-3 overflow-hidden rounded-xl bg-panel p-2.5 text-left ring-1 transition hover:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
+                              isActive ? 'ring-2 ring-[#ee5a36]' : 'ring-white/10 hover:ring-white/25'
+                            }`}
+                          >
+                            <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-panel-2 ring-1 ring-outline-variant">
+                              {showImg && issue.image ? (
+                                <img
+                                  src={issue.image.src}
+                                  alt={issue.image.alt}
+                                  loading="lazy"
+                                  decoding="async"
+                                  onError={() =>
+                                    setFailedImages((prev) => {
+                                      const next = new Set(prev);
+                                      next.add(issue.id);
+                                      return next;
+                                    })
+                                  }
+                                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]"
+                                  draggable={false}
+                                />
+                              ) : (
+                                <span
+                                  className={`block h-full w-full bg-gradient-to-br ${meta.gradient}`}
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </span>
+
+                            <span className="flex min-w-0 flex-1 flex-col justify-center gap-1">
+                              <span className="flex items-center gap-1.5 text-[10px] text-paper-dim">
+                                <span
+                                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                  style={{ backgroundColor: meta.color }}
+                                  aria-hidden="true"
+                                />
+                                <span className="font-medium text-paper">{meta.label}</span>
+                                <span className="ml-auto shrink-0 font-mono">
+                                  {formatShortDate(issue.date)}
+                                </span>
+                              </span>
+                              <span className="line-clamp-2 font-display text-[13px] font-semibold leading-snug text-paper/90 group-hover:text-paper">
+                                {issue.headline}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
                 );
               })}
             </div>

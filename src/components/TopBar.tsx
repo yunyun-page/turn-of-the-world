@@ -1,14 +1,17 @@
 import { ChevronDown, LayoutGrid, Pause, Play } from 'lucide-react';
 import { CATEGORY_META, CATEGORY_ORDER } from '../lib/category';
-import type { CategoryId, WeekEntry, YearIndex } from '../types/chronicle';
+import { formatDisplayDate } from '../lib/chronicleStream';
+import type { CategoryId, YearIndex } from '../types/chronicle';
 
 export type CategoryFilter = CategoryId | 'all';
 
 interface TopBarProps {
   years: YearIndex[];
   year: number;
-  weekEntry: WeekEntry;
-  weekAccent: string;
+  activeMonth: number;
+  activeDate?: string;
+  monthTheme?: string;
+  monthAccent: string;
   onYearChange: (year: number) => void;
   category: CategoryFilter;
   onCategoryChange: (category: CategoryFilter) => void;
@@ -24,8 +27,10 @@ const selectClass =
 export function TopBar({
   years,
   year,
-  weekEntry,
-  weekAccent,
+  activeMonth,
+  activeDate,
+  monthTheme,
+  monthAccent,
   onYearChange,
   category,
   onCategoryChange,
@@ -72,25 +77,24 @@ export function TopBar({
         />
       </div>
 
-      {/* 현재 주차 스탬프 (넓은 데스크톱) */}
+      {/* 현재 시점 스탬프 (넓은 데스크톱) */}
       <div className="hidden min-w-0 items-center gap-2 border-l border-white/10 pl-3 xl:flex">
         <span
           className="h-1.5 w-1.5 shrink-0 rounded-full"
-          style={{ backgroundColor: weekAccent }}
+          style={{ backgroundColor: monthAccent }}
           aria-hidden="true"
         />
-        <span
-          className="shrink-0 font-mono text-[11px] font-semibold"
-          style={{ color: weekAccent }}
-        >
-          {weekEntry.code}
+        <span className="shrink-0 text-[11px] font-semibold text-paper">
+          {activeMonth}월
         </span>
-        <span className="shrink-0 font-mono text-[11px] text-paper-dim">
-          {weekEntry.dateRange}
-        </span>
-        {weekEntry.weekTheme && (
-          <span className="max-w-48 truncate text-xs text-paper-dim">
-            {weekEntry.weekTheme}
+        {activeDate && (
+          <span className="shrink-0 font-mono text-[11px] text-paper-dim">
+            {formatDisplayDate(activeDate)}
+          </span>
+        )}
+        {monthTheme && (
+          <span className="max-w-52 truncate text-xs text-paper-dim">
+            {monthTheme}
           </span>
         )}
       </div>
@@ -144,13 +148,13 @@ export function TopBar({
         <span className="hidden sm:inline">{isPlaying ? '일시정지' : '자동재생'}</span>
       </button>
 
-      {/* 전체 인덱스 */}
+      {/* 월별 인덱스 */}
       <button
         type="button"
         onClick={onToggleIndex}
         aria-pressed={indexOpen}
-        aria-label="전체 주차 인덱스 열기"
-        title="전체 주차 인덱스 (G)"
+        aria-label="월별 인덱스 열기"
+        title="월별 인덱스 (G)"
         className={`pressable pressable-sm inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5 ${
           indexOpen
             ? 'bg-paper text-ink ring-paper'

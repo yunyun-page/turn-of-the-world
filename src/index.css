@@ -112,61 +112,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 53주 눈금 룰러: 네이티브 range 입력은 투명하게 두고 커스텀 눈금/플레이헤드를 렌더링 */
-.totw-ruler-wrap {
-  position: relative;
-}
-.totw-ruler-wrap:has(.totw-ruler-input:focus-visible) {
-  outline: 2px solid var(--color-paper);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-input[type="range"].totw-ruler-input {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  margin: 0;
-  padding: 0;
-  outline: none;
-}
-input[type="range"].totw-ruler-input::-webkit-slider-runnable-track {
-  height: 100%;
-  background: transparent;
-}
-input[type="range"].totw-ruler-input::-moz-range-track {
-  height: 100%;
-  background: transparent;
-}
-input[type="range"].totw-ruler-input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 28px;
-  opacity: 0;
-  border: 0;
-  background: transparent;
-}
-input[type="range"].totw-ruler-input::-moz-range-thumb {
-  width: 20px;
-  height: 28px;
-  opacity: 0;
-  border: 0;
-  background: transparent;
-}
-
 /* 짧은 모바일 가로 화면 (예: 667x375): 세로 압축 잘림 방지 좌우 분할 */
 @media (max-height: 500px) and (max-width: 1023px) {
   .totw-header {
     height: 44px;
   }
   .totw-dock {
-    height: 52px;
+    height: 44px;
     padding-top: 2px;
     padding-bottom: 2px;
-  }
-  .totw-dock-months {
-    display: none;
   }
   .totw-focus-inner {
     flex-direction: row !important;
