@@ -114,13 +114,11 @@ body {
 
 /* 짧은 모바일 가로 화면 (예: 667x375): 세로 압축 잘림 방지 좌우 분할 */
 @media (max-height: 500px) and (max-width: 1023px) {
-  .totw-header {
-    height: 44px;
+  .totw-header-row1 {
+    height: 40px;
   }
-  .totw-dock {
-    height: 44px;
-    padding-top: 2px;
-    padding-bottom: 2px;
+  .totw-header-row2 {
+    height: 36px;
   }
   .totw-focus-inner {
     flex-direction: row !important;

@@ -26,7 +26,7 @@ export function UpdateBanner({
           initial={{ opacity: 0, y: reduceMotion ? 0 : -10 }}
           animate={{ opacity: 1, y: 0, transition: { duration: reduceMotion ? 0.08 : 0.2, ease: EASE_OUT } }}
           exit={{ opacity: 0, y: reduceMotion ? 0 : -8, transition: { duration: reduceMotion ? 0.06 : 0.14, ease: EASE_OUT } }}
-          className="fixed left-1/2 top-16 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-raised-panel/95 px-4 py-2 text-xs text-paper shadow-2xl backdrop-blur-md ring-1 ring-white/15 sm:text-sm"
+          className="fixed left-1/2 top-24 z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-raised-panel/95 px-4 py-2 text-xs text-paper shadow-2xl backdrop-blur-md ring-1 ring-white/15 sm:text-sm xl:top-16"
         >
           {status === 'updating' ? (
             <>

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { TopBar, type CategoryFilter } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
-import { TimelineDock } from './components/TimelineDock';
 import { IndexOverlay } from './components/IndexOverlay';
 import { UpdateBanner } from './components/UpdateBanner';
 import { useAppUpdate } from './hooks/useAppUpdate';
@@ -278,14 +277,16 @@ export default function App() {
   if (!yearData || allItems.length === 0) {
     return (
       <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper" aria-busy="true">
-        <div className="totw-header h-14 shrink-0 border-b border-white/10 bg-ink" />
+        <header className="shrink-0 border-b border-white/10 bg-ink">
+          <div className="totw-header-row1 h-12 sm:h-14" />
+          <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
+        </header>
         <main className="flex min-h-0 flex-1 items-center justify-center p-4">
           <div className="flex flex-col items-center gap-2 text-paper-dim">
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
             <span className="font-mono text-xs">{year}년 연대기 불러오는 중…</span>
           </div>
         </main>
-        <div className="totw-dock h-14 shrink-0 border-t border-white/10 bg-ink" />
       </div>
     );
   }
@@ -305,15 +306,26 @@ export default function App() {
       </p>
 
       <TopBar
+        years={YEARS}
+        year={year}
+        months={months}
+        activeMonth={activeMonth}
+        monthStartIndices={monthStartIndices}
+        activeIndex={safeIndex}
+        totalCount={items.length}
+        onYearChange={handleYearChange}
+        onSelectMonth={goToIndex}
+        onStep={handleStep}
         category={category}
         onCategoryChange={handleCategoryChange}
         isPlaying={isPlaying}
         onTogglePlay={() => setIsPlaying((v) => !v)}
         indexOpen={indexOpen}
         onToggleIndex={() => setIndexOpen((v) => !v)}
+        reduceMotion={reduceMotion}
       />
 
-      <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden p-2.5 sm:p-3">
+      <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-3">
         {!activeItem ? (
           <section
             aria-label="빈 카테고리 결과"
@@ -344,20 +356,6 @@ export default function App() {
           </>
         )}
       </main>
-
-      <TimelineDock
-        years={YEARS}
-        year={year}
-        months={months}
-        activeMonth={activeMonth}
-        monthStartIndices={monthStartIndices}
-        activeIndex={safeIndex}
-        totalCount={items.length}
-        onYearChange={handleYearChange}
-        onSelectMonth={goToIndex}
-        onStep={handleStep}
-        reduceMotion={reduceMotion}
-      />
 
       <IndexOverlay
         open={indexOpen}
