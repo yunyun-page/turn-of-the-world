@@ -4,6 +4,8 @@ import { TopBar, type CategoryFilter } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { TimelineDock } from './components/TimelineDock';
 import { IndexOverlay } from './components/IndexOverlay';
+import { UpdateBanner } from './components/UpdateBanner';
+import { useAppUpdate } from './hooks/useAppUpdate';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload } from './hooks/useImagePreload';
 import { YEARS, loadYearData, type YearData } from './data';
@@ -71,6 +73,7 @@ function resolveInitialIndex(items: StreamItem[], loc: InitialLocation): number 
 
 export default function App() {
   const reduceMotion = useReducedMotion() ?? false;
+  const { status: updateStatus, applyUpdateNow, dismissUpdated } = useAppUpdate();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(parseLocation);
   const [year, setYear] = useState(initialLoc.year);
   const [yearData, setYearData] = useState<YearData | null>(null);
@@ -289,6 +292,13 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper">
+      <UpdateBanner
+        status={updateStatus}
+        onApplyNow={applyUpdateNow}
+        onDismiss={dismissUpdated}
+        reduceMotion={reduceMotion}
+      />
+
       <p className="sr-only">
         TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동,
         Space로 자동 재생, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.
