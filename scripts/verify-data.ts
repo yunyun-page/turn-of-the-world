@@ -29,6 +29,7 @@ const years = JSON.parse(readFileSync(join(root, 'src', 'data', 'years.json'), '
 check(Array.isArray(years) && years.length > 0, 'years.json must be a non-empty array');
 
 const referencedImages = new Set<string>();
+const srcCount = new Map<string, number>();
 for (const { year, weeks: expectedWeeks } of years) {
   const monthsPath = join(root, 'src', 'data', String(year), 'months.json');
   const weeksPath = join(root, 'src', 'data', String(year), 'weeks.json');
@@ -71,7 +72,9 @@ for (const { year, weeks: expectedWeeks } of years) {
         check(img.src.startsWith('/images/'), `[${year}] non-local image src in ${issue.id}: ${img.src}`);
         const diskPath = join(root, 'public', img.src.replace(/^\//, ''));
         check(existsSync(diskPath), `[${year}] missing image file for ${issue.id}: ${img.src}`);
-        referencedImages.add(img.src.replace(/^\//, ''));
+        const rel = img.src.replace(/^\//, '');
+        referencedImages.add(rel);
+        srcCount.set(rel, (srcCount.get(rel) ?? 0) + 1);
 
         check(!/\bNC\b|\bND\b|-NC|-ND/i.test(img.license), `[${year}] disallowed license in ${issue.id}: ${img.license}`);
         for (const k of ['alt', 'caption', 'credit', 'license', 'sourceUrl'] as const) {
@@ -106,6 +109,11 @@ for (const { year, weeks: expectedWeeks } of years) {
       check(list.length === 1, `Duplicate image files detected: ${list.join(', ')}`);
     }
   }
+}
+
+// 4. 여러 이슈가 같은 사진(src)을 공유하는 중복 사용 검사
+for (const [src, count] of srcCount) {
+  check(count === 1, `Image src reused by ${count} issues: ${src}`);
 }
 
 if (errors.length > 0) {

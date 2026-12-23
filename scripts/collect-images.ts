@@ -37,6 +37,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const ALLOWED_IMAGE_HOSTS = new Set([
   'upload.wikimedia.org',
+  'thumb.wikimedia.org',
   'commons.wikimedia.org',
   'en.wikipedia.org',
   'images-assets.nasa.gov',
@@ -58,11 +59,15 @@ async function fetchRetry(url: string, attempt = 1): Promise<Response> {
     headers: { 'User-Agent': UA },
     signal: AbortSignal.timeout(15_000),
   });
-  if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-    const wait = Math.min(30_000, 2000 * 2 ** (attempt - 1));
+  if ((res.status === 429 || res.status >= 500) && attempt < 6) {
+    const wait = Math.min(60_000, 3000 * 2 ** (attempt - 1));
     console.warn(`\nHTTP ${res.status} — retry ${attempt} after ${wait}ms (${url.slice(0, 80)})`);
     await sleep(wait);
     return fetchRetry(url, attempt + 1);
+  }
+  if (res.status === 429) {
+    // 속도 제한이 풀릴 때까지 잠시 대기 후 결과 반환
+    await sleep(15_000);
   }
   return res;
 }
@@ -157,9 +162,24 @@ async function searchCommons(phrase: string): Promise<CommonsCandidate[]> {
     format: 'json',
     formatversion: '2',
   });
-  const res = await fetchRetry(`https://commons.wikimedia.org/w/api.php?${params}`);
+  let res = await fetchRetry(`https://commons.wikimedia.org/w/api.php?${params}`);
   if (!res.ok) return [];
-  const json = (await res.json()) as any;
+  let json: any = null;
+  try {
+    json = await res.json();
+  } catch {
+    return [];
+  }
+  // 검색 백엔드 과부하(cirrussearch-too-busy)는 빈 결과로 떨어지지 않게 재시도
+  for (let attempt = 1; json?.error?.code === 'cirrussearch-too-busy-error' && attempt <= 6; attempt += 1) {
+    await sleep(5000 * attempt);
+    res = await fetchRetry(`https://commons.wikimedia.org/w/api.php?${params}`);
+    try {
+      json = await res.json();
+    } catch {
+      return [];
+    }
+  }
   const pages: any[] = json?.query?.pages ?? [];
   const out: CommonsCandidate[] = [];
   for (const page of pages) {
@@ -229,6 +249,19 @@ async function searchWikipedia(phrase: string): Promise<CommonsCandidate | null>
   return result;
 }
 
+/** 허용 호스트의 http URL을 https로 올린다. */
+function upgradeHttp(raw: string): string {
+  try {
+    const u = new URL(raw);
+    if (u.protocol === 'http:' && ALLOWED_IMAGE_HOSTS.has(u.hostname)) {
+      return raw.replace(/^http:\/\//, 'https://');
+    }
+  } catch {
+    /* 그대로 반환 */
+  }
+  return raw;
+}
+
 async function searchNasa(query: string): Promise<CommonsCandidate | null> {
   const res = await fetchRetry(
     `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image&page_size=5`,
@@ -246,7 +279,7 @@ async function searchNasa(query: string): Promise<CommonsCandidate | null> {
     const jpg = links.find((u) => /\.jpe?g$/i.test(u) && !/thumb|small|~small/i.test(u)) ?? links[0];
     if (!jpg) continue;
     return {
-      thumbUrl: jpg,
+      thumbUrl: upgradeHttp(jpg),
       sourceUrl: `https://images.nasa.gov/details/${nasaId}`,
       credit: 'NASA',
       license: 'Public Domain',
@@ -276,6 +309,15 @@ async function main() {
   const imagesDir = join(root, 'public', 'images', String(year));
   mkdirSync(imagesDir, { recursive: true });
 
+  // 이미 다른 이슈에 붙은 사진(sourceUrl)은 다시 쓰지 않는다 — 사진 중복 방지
+  const usedSourceUrls = new Set<string>();
+  for (const w of weeks) {
+    for (const i of w.issues ?? []) {
+      if (i.image?.sourceUrl) usedSourceUrls.add(i.image.sourceUrl);
+    }
+  }
+  const isUsed = (c: CommonsCandidate | null): boolean => !!c && !!c.sourceUrl && usedSourceUrls.has(c.sourceUrl);
+
   let attached = 0;
   let attempted = 0;
   for (const weekEntry of weeks) {
@@ -288,15 +330,15 @@ async function main() {
       let candidate: CommonsCandidate | null = null;
       for (const phrase of phrases.slice(0, 3)) {
         candidate = await searchWikipedia(phrase);
-        await sleep(300);
-        if (candidate && !isRelevantCaption(candidate.caption, issue.headline)) candidate = null;
+        await sleep(500);
+        if (candidate && (!isRelevantCaption(candidate.caption, issue.headline) || isUsed(candidate))) candidate = null;
         if (candidate) break;
       }
       if (!candidate) {
         for (const phrase of phrases.slice(0, 2)) {
           const results = await searchCommons(phrase);
-          await sleep(400);
-          const relevant = results.find((r) => isRelevantCaption(r.caption, issue.headline));
+          await sleep(700);
+          const relevant = results.find((r) => isRelevantCaption(r.caption, issue.headline) && !isUsed(r));
           if (relevant) {
             candidate = relevant;
             break;
@@ -305,8 +347,8 @@ async function main() {
       }
       if (!candidate && (issue.category === 'tech' || issue.category === 'climate')) {
         candidate = await searchNasa(phrases[0] ?? issue.headline);
-        await sleep(250);
-        if (candidate && !isRelevantCaption(candidate.caption, issue.headline)) candidate = null;
+        await sleep(500);
+        if (candidate && (!isRelevantCaption(candidate.caption, issue.headline) || isUsed(candidate))) candidate = null;
       }
       if (!candidate) {
         console.log(`skip(no image) ${issue.id} "${issue.headline.slice(0, 50)}"`);
@@ -349,6 +391,7 @@ async function main() {
           sourceUrl: candidate.sourceUrl,
         };
         issue.image = image;
+        if (candidate.sourceUrl) usedSourceUrls.add(candidate.sourceUrl);
         attached += 1;
         console.log(`ok ${issue.id} <- ${candidate.license} (${Math.round(webp.length / 1024)}KB)`);
       } catch (err) {
@@ -356,7 +399,7 @@ async function main() {
       }
       // 진행 중간 저장 — 중단해도 지금까지 결과 보존
       writeFileSync(weeksPath, `${JSON.stringify(weeks, null, 2)}\n`);
-      await sleep(200);
+      await sleep(500);
     }
   }
   console.log(`done: attached ${attached}/${attempted} issues (weeks ${weekFrom}-${weekTo === Number.MAX_SAFE_INTEGER ? weeks.length : weekTo})`);
