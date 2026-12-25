@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import { formatShortDate, type StreamItem } from '../lib/chronicleStream';
+import { resolveContentLang } from '../lib/lang';
 import type { MonthMeta } from '../types/chronicle';
+import { LocalizedText } from './LocalizedText';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -119,7 +121,9 @@ export function IndexOverlay({
                         <h3 className="font-display text-lg font-bold text-paper">
                           {m.month}월
                         </h3>
-                        <span className="text-xs text-paper-dim">{m.title}</span>
+                        <LocalizedText as="span" lang="en" className="text-xs text-paper-dim">
+                          {m.title}
+                        </LocalizedText>
                         <span className="hidden text-xs text-paper-dim/70 sm:inline">
                           · {m.themeLine}
                         </span>
@@ -150,6 +154,7 @@ export function IndexOverlay({
                                 <img
                                   src={issue.image.src}
                                   alt={issue.image.alt}
+                                  lang={resolveContentLang(issue.image.lang ?? issue.lang, issue.image.alt)}
                                   loading="lazy"
                                   decoding="async"
                                   onError={() =>
@@ -182,9 +187,14 @@ export function IndexOverlay({
                                   {formatShortDate(issue.date)}
                                 </span>
                               </span>
-                              <span className="line-clamp-2 font-display text-[13px] font-semibold leading-snug text-paper/90 group-hover:text-paper">
+                              <LocalizedText
+                                as="span"
+                                lang={issue.lang}
+                                text={issue.headline}
+                                className="line-clamp-2 font-display text-[13px] font-semibold leading-snug text-paper/90 group-hover:text-paper"
+                              >
                                 {issue.headline}
-                              </span>
+                              </LocalizedText>
                             </span>
                           </button>
                         );

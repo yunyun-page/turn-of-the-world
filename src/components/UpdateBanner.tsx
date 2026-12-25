@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { UPDATE_DELAY_MS, type UpdateStatus } from '../hooks/useAppUpdate';
+import { LocalizedText } from './LocalizedText';
 
 interface UpdateBannerProps {
   status: UpdateStatus;
@@ -36,7 +37,7 @@ export function UpdateBanner({
                   style={{ backgroundColor: accentColor }}
                   aria-hidden="true"
                 />
-                UPDATE
+                <LocalizedText lang="en">UPDATE</LocalizedText>
               </span>
               <span className="h-3.5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
               <span className="truncate text-xs font-medium text-paper-dim sm:text-[13px]">
@@ -63,7 +64,7 @@ export function UpdateBanner({
                   style={{ backgroundColor: accentColor }}
                   aria-hidden="true"
                 />
-                UPDATED
+                <LocalizedText lang="en">UPDATED</LocalizedText>
               </span>
               <span className="h-3.5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
               <span className="truncate text-xs font-medium text-paper sm:text-[13px]">

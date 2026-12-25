@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Link2, X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import { formatDisplayDate } from '../lib/chronicleStream';
+import { resolveContentLang } from '../lib/lang';
 import type { IssueItem } from '../types/chronicle';
+import { LocalizedText } from './LocalizedText';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -48,6 +50,8 @@ export function FocusIssueStage({
 
   const showImage = Boolean(image && !imgError);
   const displayDate = formatDisplayDate(issue.date);
+  const imageAltLang = image ? resolveContentLang(image.lang ?? issue.lang, image.alt) : undefined;
+  const imageCaptionExplicitLang = image?.lang ?? issue.lang;
 
   return (
     <section
@@ -95,6 +99,7 @@ export function FocusIssueStage({
                 <img
                   src={image.src}
                   alt={image.alt}
+                  lang={imageAltLang}
                   decoding="async"
                   fetchPriority="high"
                   onError={() => setImgError(true)}
@@ -140,18 +145,33 @@ export function FocusIssueStage({
                   {meta.label}
                 </span>
                 <span className="text-white/30" aria-hidden="true">·</span>
-                <span className="min-w-0 truncate text-paper-dim lg:text-white/85">
+                <LocalizedText
+                  as="span"
+                  lang={issue.lang}
+                  text={issue.region}
+                  className="min-w-0 truncate text-paper-dim lg:text-white/85"
+                >
                   {issue.region}
-                </span>
+                </LocalizedText>
               </div>
 
-              <h1 className="totw-focus-headline line-clamp-2 shrink-0 font-display text-[20px] font-bold leading-[26px] tracking-[-0.02em] text-paper lg:text-5xl lg:leading-[1.15]">
+              <LocalizedText
+                as="h1"
+                lang={issue.lang}
+                text={issue.headline}
+                className="totw-focus-headline line-clamp-2 shrink-0 font-display text-[20px] font-bold leading-[26px] tracking-[-0.02em] text-paper lg:text-5xl lg:leading-[1.15]"
+              >
                 {issue.headline}
-              </h1>
+              </LocalizedText>
 
-              <p className="totw-focus-summary line-clamp-3 max-w-[68ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-lg lg:leading-relaxed lg:text-white/85">
+              <LocalizedText
+                as="p"
+                lang={issue.lang}
+                text={issue.summary}
+                className="totw-focus-summary line-clamp-3 max-w-[68ch] shrink-0 text-sm leading-relaxed text-paper-dim lg:text-lg lg:leading-relaxed lg:text-white/85"
+              >
                 {issue.summary}
-              </p>
+              </LocalizedText>
             </div>
 
             {/* 전체 폭 출처 및 사진 라이선스 바 */}
@@ -159,7 +179,11 @@ export function FocusIssueStage({
               {showImage && image && (
                 <div className="order-1 flex min-w-0 items-center gap-2 lg:order-2">
                   <p className="min-w-0 flex-1 truncate text-[10px] text-white/65 lg:text-[11px]" title={image.caption}>
-                    {image.caption} · {image.credit} · {image.license}
+                    <LocalizedText lang={imageCaptionExplicitLang} text={image.caption}>
+                      {image.caption}
+                    </LocalizedText>
+                    {' · '}
+                    {image.credit} · {image.license}
                   </p>
                   <a
                     href={image.sourceUrl}
@@ -247,6 +271,7 @@ export function FocusIssueStage({
               <motion.img
                 src={image.src}
                 alt={image.alt}
+                lang={imageAltLang}
                 initial={reduceMotion ? undefined : { scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.2, ease: EASE_OUT }}
@@ -256,9 +281,15 @@ export function FocusIssueStage({
               />
             </div>
             <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
-              <p className="truncate text-sm font-medium text-white" title={image.caption}>
+              <LocalizedText
+                as="p"
+                lang={imageCaptionExplicitLang}
+                text={image.caption}
+                className="truncate text-sm font-medium text-white"
+                title={image.caption}
+              >
                 {image.caption}
-              </p>
+              </LocalizedText>
               <p className="truncate text-xs text-white/65">
                 {image.credit} · {image.license}
                 {' · '}
