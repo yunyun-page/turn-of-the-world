@@ -16,6 +16,8 @@ export interface WeekNavigationOptions {
 }
 
 const WHEEL_DEBOUNCE_MS = 180;
+const BOUNDARY_COOLDOWN_MS = 350;
+const SCROLL_EPSILON_PX = 2;
 const SWIPE_THRESHOLD = 50;
 
 function isInteractiveTarget(target: EventTarget | null): boolean {
@@ -36,6 +38,7 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
   optsRef.current = opts;
 
   const lockRef = useRef(0);
+  const lastScrollTimeRef = useRef(0);
   const touchRef = useRef<{ x: number; y: number } | null>(null);
 
   const goStep = (delta: number) => {
@@ -100,8 +103,12 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // ---- 마우스 휠 (우측 연속 피드·오버레이 내부 스크롤은 그대로 허용) ----
+  // ---- 마우스 휠 (문서 세로 스크롤 여유가 있으면 네이티브 스크롤 우선, 경계에서 350ms 쿨다운 후 이동) ----
   useEffect(() => {
+    const onScroll = () => {
+      lastScrollTimeRef.current = performance.now();
+    };
+
     const onWheel = (e: WheelEvent) => {
       const current = optsRef.current;
       if (current.isOverlayOpen) return;
@@ -112,13 +119,35 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
         return;
       }
       if (Math.abs(e.deltaY) < 8) return;
+
       const now = performance.now();
+      const doc = document.documentElement;
+      const maxScrollTop = Math.max(0, doc.scrollHeight - doc.clientHeight);
+      const scrollTop = window.scrollY || doc.scrollTop;
+
+      if (maxScrollTop > SCROLL_EPSILON_PX) {
+        const canScrollDown = scrollTop < maxScrollTop - SCROLL_EPSILON_PX;
+        const canScrollUp = scrollTop > SCROLL_EPSILON_PX;
+        if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) {
+          lastScrollTimeRef.current = now;
+          return;
+        }
+        if (now - lastScrollTimeRef.current < BOUNDARY_COOLDOWN_MS) {
+          return;
+        }
+      }
+
       if (now - lockRef.current < WHEEL_DEBOUNCE_MS) return;
       lockRef.current = now;
       goStep(e.deltaY > 0 ? 1 : -1);
     };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('wheel', onWheel, { passive: true });
-    return () => window.removeEventListener('wheel', onWheel);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onWheel);
+    };
   }, []);
 
   // ---- 모바일 좌우 스와이프: 이전 사건 ↔ 다음 사건 ----

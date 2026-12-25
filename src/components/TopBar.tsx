@@ -78,12 +78,12 @@ export function TopBar({
         disabled={!canStep}
         aria-label="이전 사건"
         title="이전 사건 (←)"
-        className="pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
+        className="pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-full p-1 text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
       >
-        <ChevronLeft className="h-[18px] w-[18px]" aria-hidden="true" />
+        <ChevronLeft className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
       </button>
 
-      <span className="hidden min-w-[52px] text-center font-mono text-[11px] text-paper-dim sm:inline-block">
+      <span className="hidden min-w-[3.25rem] text-center font-mono text-xs text-paper-dim sm:inline-block">
         {totalCount > 0 ? `${activeIndex + 1}/${totalCount}` : '0/0'}
       </span>
 
@@ -93,17 +93,17 @@ export function TopBar({
         disabled={!canStep}
         aria-label="다음 사건"
         title="다음 사건 (→)"
-        className="pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
+        className="pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-full p-1 text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
       >
-        <ChevronRight className="h-[18px] w-[18px]" aria-hidden="true" />
+        <ChevronRight className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
       </button>
     </div>
   );
 
   return (
-    <header className="shrink-0 border-b border-white/10 bg-ink">
+    <header className="totw-topbar shrink-0 border-b border-white/10 bg-ink/95 backdrop-blur-md">
       {/* 1행: 브랜드 + (xl 이상 통합 날짜 바) + 인덱스 */}
-      <div className="totw-header-row1 flex h-12 items-center gap-2 px-3 sm:h-14 sm:gap-3 sm:px-4">
+      <div className="totw-header-row1 flex min-h-12 flex-wrap items-center gap-2 px-3 py-1.5 sm:min-h-14 sm:gap-3 sm:px-4">
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
           <img
             src="/favicon.svg"
@@ -111,19 +111,19 @@ export function TopBar({
             className="h-7 w-7 shrink-0"
             draggable={false}
           />
-          <span className="hidden truncate font-display text-[15px] font-semibold tracking-tight text-paper sm:inline lg:text-base">
+          <span className="hidden font-display text-sm font-semibold tracking-tight text-paper sm:inline lg:text-base">
             Turn of the World
           </span>
         </div>
 
         {/* 데스크톱(xl+): 연도 · 1월~12월 · 이전/다음 스텝퍼를 상단 1행에 통합 */}
-        <div className="hidden min-w-0 flex-1 items-center gap-2.5 xl:flex">
+        <div className="hidden min-w-0 flex-1 flex-wrap items-center gap-2.5 xl:flex">
           <span className="h-5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
           {yearSelect}
 
           <nav
             aria-label="월별 이동"
-            className="grid min-w-0 flex-1 grid-cols-12 items-center gap-0.5"
+            className="flex min-w-0 flex-1 basis-[28rem] flex-wrap items-center justify-between gap-0.5"
           >
             {months.map((month) => {
               const isActive = month.month === activeMonth;
@@ -144,7 +144,7 @@ export function TopBar({
                   onClick={() => {
                     if (startIdx >= 0) onSelectMonth(startIdx);
                   }}
-                  className={`relative flex h-8 min-w-0 items-center justify-center gap-1 rounded-full px-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 ${
+                  className={`relative flex min-h-8 min-w-0 items-center justify-center gap-1 rounded-full px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 ${
                     isActive
                       ? 'font-semibold text-paper'
                       : 'text-paper-dim hover:bg-white/[0.04] hover:text-paper'
@@ -176,19 +176,19 @@ export function TopBar({
           aria-pressed={indexOpen}
           aria-label="전체 연대기 인덱스 열기"
           title="전체 인덱스 (G)"
-          className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
+          className={`pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
             indexOpen
               ? 'bg-paper text-ink ring-paper'
               : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
           }`}
         >
-          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+          <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="hidden sm:inline">인덱스</span>
         </button>
       </div>
 
       {/* 2행 (모바일·태블릿, xl 미만): 상단에 통합된 연도 · 월 · 이전/다음 바 */}
-      <div className="totw-header-row2 flex h-10 items-center gap-2 border-t border-white/[0.07] px-2.5 sm:h-11 sm:gap-3 sm:px-4 xl:hidden">
+      <div className="totw-header-row2 flex min-h-10 flex-wrap items-center gap-1.5 border-t border-white/[0.07] px-2 py-1 sm:min-h-11 sm:gap-3 sm:px-4 xl:hidden">
         {yearSelect}
 
         <span className="h-4 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
@@ -196,7 +196,7 @@ export function TopBar({
         <nav
           aria-label="월별 이동"
           data-month-scroll
-          className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto md:grid md:grid-cols-12 md:overflow-visible"
+          className="no-scrollbar flex min-w-[5rem] flex-1 items-center gap-1 overflow-x-auto md:flex-wrap md:justify-between md:overflow-visible"
         >
           {months.map((month) => {
             const isActive = month.month === activeMonth;
@@ -218,7 +218,7 @@ export function TopBar({
                 onClick={() => {
                   if (startIdx >= 0) onSelectMonth(startIdx);
                 }}
-                className={`relative flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 md:min-w-0 md:px-1 ${
+                className={`relative flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 md:min-w-0 md:px-1.5 ${
                   isActive
                     ? 'bg-white/[0.08] font-semibold text-paper md:bg-transparent'
                     : 'text-paper-dim hover:bg-white/[0.04] hover:text-paper'

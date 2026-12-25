@@ -138,6 +138,7 @@ export default function App() {
       const wrapped = ((next % items.length) + items.length) % items.length;
       setActiveIndex(wrapped);
       setLightboxOpen(false);
+      window.scrollTo(0, 0);
     },
     [items.length],
   );
@@ -232,7 +233,7 @@ export default function App() {
 
   if (loadError) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink p-6 text-center text-paper">
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-ink p-6 text-center text-paper">
         <h1 className="font-display text-2xl font-bold">데이터를 불러올 수 없습니다</h1>
         <p className="max-w-md text-sm text-paper-dim">{loadError}</p>
         <button
@@ -248,10 +249,10 @@ export default function App() {
 
   if (!yearData || allItems.length === 0) {
     return (
-      <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper" aria-busy="true">
+      <div className="flex min-h-dvh flex-col bg-ink font-sans text-paper" aria-busy="true">
         <header className="shrink-0 border-b border-white/10 bg-ink">
-          <div className="totw-header-row1 h-12 sm:h-14" />
-          <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
+          <div className="totw-header-row1 min-h-12 sm:min-h-14" />
+          <div className="totw-header-row2 min-h-10 border-t border-white/[0.07] sm:min-h-11 xl:hidden" />
         </header>
         <main className="flex min-h-0 flex-1 items-center justify-center p-4">
           <div className="flex flex-col items-center gap-2 text-paper-dim">
@@ -264,7 +265,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper">
+    <div className="flex min-h-dvh flex-col bg-ink font-sans text-paper">
       <UpdateBanner
         status={updateStatus}
         accentColor={monthAccent}
@@ -293,7 +294,7 @@ export default function App() {
         reduceMotion={reduceMotion}
       />
 
-      <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-3">
+      <main className="flex min-h-0 flex-1 flex-col p-2 sm:p-3">
         {activeItem && (
           <FocusIssueStage
             issue={activeItem.issue}
