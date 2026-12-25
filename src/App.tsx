@@ -214,6 +214,18 @@ export default function App() {
     setLightboxOpen(false);
   }, []);
 
+  const handleSelectIndexFromOverlay = useCallback(
+    (idx: number) => {
+      goToIndex(idx);
+      setIndexOpen(false);
+    },
+    [goToIndex],
+  );
+
+  const handleCloseIndex = useCallback(() => {
+    setIndexOpen(false);
+  }, []);
+
   // ---- 전후 4건 이미지 프리로드 ----
   useImagePreload(items, safeIndex, 4);
 
@@ -313,11 +325,8 @@ export default function App() {
         months={months}
         activeId={activeItem?.issue.id ?? null}
         activeMonth={activeMonth}
-        onSelectIndex={(idx) => {
-          goToIndex(idx);
-          setIndexOpen(false);
-        }}
-        onClose={() => setIndexOpen(false)}
+        onSelectIndex={handleSelectIndexFromOverlay}
+        onClose={handleCloseIndex}
         reduceMotion={reduceMotion}
       />
     </div>
