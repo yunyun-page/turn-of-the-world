@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Keyboard, LayoutGrid } from 'lucide-react';
 import type { MonthMeta, YearIndex } from '../types/chronicle';
 
 interface TopBarProps {
@@ -15,6 +15,8 @@ interface TopBarProps {
   onStep: (delta: number) => void;
   indexOpen: boolean;
   onToggleIndex: () => void;
+  shortcutsEnabled: boolean;
+  onToggleShortcuts: () => void;
   reduceMotion: boolean;
 }
 
@@ -31,6 +33,8 @@ export function TopBar({
   onStep,
   indexOpen,
   onToggleIndex,
+  shortcutsEnabled,
+  onToggleShortcuts,
   reduceMotion,
 }: TopBarProps) {
   const canStep = totalCount > 1;
@@ -169,22 +173,50 @@ export function TopBar({
 
         <div className="flex-1 xl:hidden" />
 
-        {/* 전체 인덱스 */}
-        <button
-          type="button"
-          onClick={onToggleIndex}
-          aria-pressed={indexOpen}
-          aria-label="전체 연대기 인덱스 열기"
-          title="전체 인덱스 (G)"
-          className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
-            indexOpen
-              ? 'bg-paper text-ink ring-paper'
-              : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
-          }`}
-        >
-          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden sm:inline">인덱스</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* 단일 키 단축키(G, F) 토글 */}
+          <button
+            type="button"
+            onClick={onToggleShortcuts}
+            aria-pressed={shortcutsEnabled}
+            aria-label="키보드 단축키 (G, F)"
+            title={
+              shortcutsEnabled
+                ? '단축키 켜짐 (G: 인덱스, F: 사진 확대) — 클릭하여 끄기'
+                : '단축키 꺼짐 (G, F 비활성) — 클릭하여 켜기'
+            }
+            className={`pressable pressable-sm relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
+              shortcutsEnabled
+                ? 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
+                : 'bg-transparent text-paper-dim/60 ring-white/10 hover:bg-white/5 hover:text-paper-dim'
+            }`}
+          >
+            <Keyboard className="h-4 w-4" aria-hidden="true" />
+            {!shortcutsEnabled && (
+              <span
+                className="pointer-events-none absolute h-[1.5px] w-5 -rotate-45 rounded-full bg-current"
+                aria-hidden="true"
+              />
+            )}
+          </button>
+
+          {/* 전체 인덱스 */}
+          <button
+            type="button"
+            onClick={onToggleIndex}
+            aria-pressed={indexOpen}
+            aria-label="전체 연대기 인덱스 열기"
+            title={shortcutsEnabled ? '전체 인덱스 (G)' : '전체 인덱스'}
+            className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
+              indexOpen
+                ? 'bg-paper text-ink ring-paper'
+                : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
+            }`}
+          >
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">인덱스</span>
+          </button>
+        </div>
       </div>
 
       {/* 2행 (모바일·태블릿, xl 미만): 상단에 통합된 연도 · 월 · 이전/다음 바 */}
