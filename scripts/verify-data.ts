@@ -116,6 +116,110 @@ for (const [src, count] of srcCount) {
   check(count === 1, `Image src reused by ${count} issues: ${src}`);
 }
 
+// 5. 외부 폰트 스타일시트 비동기 로딩 및 CDN SRI/CORS 검증 (index.html 및 빌드 시 dist/index.html)
+const SRI_TOKEN_RE = /^(sha256|sha384|sha512)-[A-Za-z0-9+/=]+$/;
+const EXTERNAL_HREF_RE = /^(?:https?:)?\/\//i;
+
+interface ParsedLinkTag {
+  attrs: Map<string, string>;
+  raw: string;
+}
+
+function parseLinkTags(html: string): ParsedLinkTag[] {
+  const results: ParsedLinkTag[] = [];
+  const tagRe = /<link\b([^>]*?)\/?>/gi;
+  let tagMatch: RegExpExecArray | null;
+  while ((tagMatch = tagRe.exec(html)) !== null) {
+    const rawAttrs = tagMatch[1];
+    const attrs = new Map<string, string>();
+    const attrRe = /([a-zA-Z0-9_-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+    let attrMatch: RegExpExecArray | null;
+    while ((attrMatch = attrRe.exec(rawAttrs)) !== null) {
+      const name = attrMatch[1].toLowerCase();
+      const value = attrMatch[2] ?? attrMatch[3] ?? attrMatch[4] ?? '';
+      attrs.set(name, value);
+    }
+    results.push({ attrs, raw: tagMatch[0] });
+  }
+  return results;
+}
+
+function verifyHtmlExternalStylesheets(relPath: string) {
+  const fullPath = join(root, relPath);
+  const html = readFileSync(fullPath, 'utf8');
+
+  const withoutNoscript = html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '');
+  const noscriptBlocks = [...html.matchAll(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/gi)].map((m) => m[1]);
+  const noscriptLinks = noscriptBlocks.flatMap((block) => parseLinkTags(block));
+  const headLinks = parseLinkTags(withoutNoscript);
+  const allLinks = [...headLinks, ...noscriptLinks];
+
+  // 5a. <noscript> 바깥에 렌더링 차단 외부 stylesheet <link> 금지
+  for (const link of headLinks) {
+    const rel = (link.attrs.get('rel') ?? '').toLowerCase();
+    const href = link.attrs.get('href') ?? '';
+    if (rel === 'stylesheet' && EXTERNAL_HREF_RE.test(href)) {
+      errors.push(`[${relPath}] Render-blocking external stylesheet outside <noscript>: ${href}`);
+    }
+    // CSP script-src 'self' 위반 방지를 위해 인라인 이벤트 핸들러 금지
+    for (const attrName of link.attrs.keys()) {
+      if (/^on[a-z]+$/i.test(attrName)) {
+        errors.push(`[${relPath}] Disallowed inline event handler "${attrName}" on <link>: ${href}`);
+      }
+    }
+  }
+
+  // 5b. 비동기 폰트 preload 및 <noscript> 폴백 존재 확인
+  const hasAsyncPretendard = headLinks.some((link) => {
+    const rel = (link.attrs.get('rel') ?? '').toLowerCase();
+    const asAttr = (link.attrs.get('as') ?? '').toLowerCase();
+    const href = link.attrs.get('href') ?? '';
+    return rel === 'preload' && asAttr === 'style' && link.attrs.has('data-async-font') && href.includes('cdn.jsdelivr.net');
+  });
+  check(hasAsyncPretendard, `[${relPath}] Missing async font preload <link rel="preload" as="style" data-async-font> for cdn.jsdelivr.net`);
+
+  const hasAsyncNotoSerif = headLinks.some((link) => {
+    const rel = (link.attrs.get('rel') ?? '').toLowerCase();
+    const asAttr = (link.attrs.get('as') ?? '').toLowerCase();
+    const href = link.attrs.get('href') ?? '';
+    return rel === 'preload' && asAttr === 'style' && link.attrs.has('data-async-font') && href.includes('fonts.googleapis.com');
+  });
+  check(hasAsyncNotoSerif, `[${relPath}] Missing async font preload <link rel="preload" as="style" data-async-font> for fonts.googleapis.com`);
+
+  const hasNoscriptPretendard = noscriptLinks.some(
+    (link) => (link.attrs.get('rel') ?? '').toLowerCase() === 'stylesheet' && (link.attrs.get('href') ?? '').includes('cdn.jsdelivr.net'),
+  );
+  check(hasNoscriptPretendard, `[${relPath}] Missing <noscript> fallback stylesheet for cdn.jsdelivr.net`);
+
+  const hasNoscriptNotoSerif = noscriptLinks.some(
+    (link) => (link.attrs.get('rel') ?? '').toLowerCase() === 'stylesheet' && (link.attrs.get('href') ?? '').includes('fonts.googleapis.com'),
+  );
+  check(hasNoscriptNotoSerif, `[${relPath}] Missing <noscript> fallback stylesheet for fonts.googleapis.com`);
+
+  // 5c. cdn.jsdelivr.net 정적 스타일시트(preload 및 noscript 포함)에 유효한 SRI integrity와 crossorigin="anonymous" 강제
+  for (const link of allLinks) {
+    const href = link.attrs.get('href') ?? '';
+    if (!href.includes('cdn.jsdelivr.net')) continue;
+    const rel = (link.attrs.get('rel') ?? '').toLowerCase();
+    const asAttr = (link.attrs.get('as') ?? '').toLowerCase();
+    const isStylesheetLink = rel === 'stylesheet' || (rel === 'preload' && asAttr === 'style');
+    if (!isStylesheetLink) continue;
+
+    const integrity = (link.attrs.get('integrity') ?? '').trim();
+    const hasValidSri = Boolean(integrity) && integrity.split(/\s+/).some((tok) => SRI_TOKEN_RE.test(tok));
+    const crossorigin = link.attrs.get('crossorigin')?.toLowerCase();
+    const hasAnonymousCors = crossorigin === 'anonymous';
+
+    check(hasValidSri, `[${relPath}] cdn.jsdelivr.net stylesheet link missing valid SRI integrity hash: ${href}`);
+    check(hasAnonymousCors, `[${relPath}] cdn.jsdelivr.net stylesheet link missing crossorigin="anonymous": ${href}`);
+  }
+}
+
+verifyHtmlExternalStylesheets('index.html');
+if (existsSync(join(root, 'dist', 'index.html'))) {
+  verifyHtmlExternalStylesheets('dist/index.html');
+}
+
 if (errors.length > 0) {
   console.error(`verify-data FAILED (${errors.length} error(s)):`);
   for (const e of errors) console.error(`  - ${e}`);
