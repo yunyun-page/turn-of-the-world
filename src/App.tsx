@@ -4,7 +4,9 @@ import { TopBar } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { IndexOverlay } from './components/IndexOverlay';
 import { UpdateBanner } from './components/UpdateBanner';
+import { LiveAnnouncer } from './components/LiveAnnouncer';
 import { useAppUpdate } from './hooks/useAppUpdate';
+import { useStatusAnnouncement } from './hooks/useStatusAnnouncement';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload } from './hooks/useImagePreload';
 import { YEARS, loadYearData, type YearData } from './data';
@@ -69,12 +71,20 @@ function resolveInitialIndex(items: StreamItem[], loc: InitialLocation): number 
   return monthIdx >= 0 ? monthIdx : items.length - 1;
 }
 
+const ISSUE_ANNOUNCE_DEBOUNCE_MS = 200;
+
+function formatIssueAnnouncement(item: StreamItem, index: number, totalCount: number): string {
+  return `${item.month}월, ${formatDisplayDate(item.issue.date)}, ${item.issue.headline}, ${index + 1}/${totalCount}`;
+}
+
 export default function App() {
   const reduceMotion = useReducedMotion() ?? false;
   const { status: updateStatus, dismissUpdated } = useAppUpdate();
+  const { message: announcement, announce } = useStatusAnnouncement();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(parseLocation);
   const [year, setYear] = useState(initialLoc.year);
-  const [yearData, setYearData] = useState<YearData | null>(null);
+  const [yearState, setYearState] = useState<{ year: number; data: YearData } | null>(null);
+  const [isLoadingYear, setIsLoadingYear] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [indexOpen, setIndexOpen] = useState(false);
@@ -83,37 +93,61 @@ export default function App() {
   const isPopStateRef = useRef(false);
   const pendingLocRef = useRef<InitialLocation | null>(initialLoc);
 
+  // ---- 앱 업데이트 상태 알림을 공유 LiveAnnouncer로 조율 ----
+  useEffect(() => {
+    if (updateStatus === 'updating') {
+      announce('새 버전 적용 중 · 캐시 정리 후 새로고침합니다');
+    } else if (updateStatus === 'updated') {
+      announce('최신 버전으로 업데이트되었습니다');
+    }
+  }, [updateStatus, announce]);
+
   // ---- 연도별 데이터 지연 로드 ----
   useEffect(() => {
     let active = true;
+    setIsLoadingYear(true);
     setLoadError(null);
+    announce(`${year}년 연대기 불러오는 중`);
+
     loadYearData(year)
       .then((data) => {
         if (!active) return;
-        setYearData(data);
+        const nextItems = buildChronicleStream(data.weeks, data.months);
+        const loc = pendingLocRef.current;
+        let nextIndex = 0;
+        if (loc) {
+          pendingLocRef.current = null;
+          nextIndex = resolveInitialIndex(nextItems, loc);
+        }
+        setYearState({ year, data });
+        setActiveIndex(nextIndex);
+        setIsLoadingYear(false);
+
+        const nextItem = nextItems[nextIndex];
+        if (nextItem) {
+          announce(
+            `${year}년 연대기 불러옴. ${formatIssueAnnouncement(nextItem, nextIndex, nextItems.length)}`,
+          );
+        }
       })
       .catch((err) => {
         if (!active) return;
-        setLoadError(err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.');
+        const message = err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.';
+        setLoadError(message);
+        setIsLoadingYear(false);
+        announce(`데이터를 불러올 수 없습니다. ${message}`);
       });
     return () => {
       active = false;
     };
-  }, [year]);
+  }, [year, announce]);
 
+  const yearData = yearState?.data ?? null;
   const months = yearData?.months ?? [];
   const allItems = useMemo(
     () => (yearData ? buildChronicleStream(yearData.weeks, yearData.months) : []),
     [yearData],
   );
-
-  // 초기 URL 위치 해석
-  useEffect(() => {
-    if (allItems.length === 0 || !pendingLocRef.current) return;
-    const loc = pendingLocRef.current;
-    pendingLocRef.current = null;
-    setActiveIndex(resolveInitialIndex(allItems, loc));
-  }, [allItems]);
 
   const items = allItems;
 
@@ -133,13 +167,26 @@ export default function App() {
   }, [items]);
 
   const goToIndex = useCallback(
-    (next: number) => {
+    (next: number, options?: { immediateAnnounce?: boolean }) => {
       if (items.length === 0) return;
       const wrapped = ((next % items.length) + items.length) % items.length;
       setActiveIndex(wrapped);
       setLightboxOpen(false);
+      const targetItem = items[wrapped];
+      if (targetItem) {
+        announce(formatIssueAnnouncement(targetItem, wrapped, items.length), {
+          debounceMs: options?.immediateAnnounce ? 0 : ISSUE_ANNOUNCE_DEBOUNCE_MS,
+        });
+      }
     },
-    [items.length],
+    [items, announce],
+  );
+
+  const handleSelectMonth = useCallback(
+    (monthStartIndex: number) => {
+      goToIndex(monthStartIndex, { immediateAnnounce: true });
+    },
+    [goToIndex],
   );
 
   const handleStep = useCallback(
@@ -168,16 +215,21 @@ export default function App() {
         pendingLocRef.current = loc;
         setYear(loc.year);
       } else if (allItems.length > 0) {
-        setActiveIndex(resolveInitialIndex(allItems, loc));
+        const nextIdx = resolveInitialIndex(allItems, loc);
+        setActiveIndex(nextIdx);
+        const targetItem = allItems[nextIdx];
+        if (targetItem) {
+          announce(formatIssueAnnouncement(targetItem, nextIdx, allItems.length));
+        }
       }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [year, allItems]);
+  }, [year, allItems, announce]);
 
   // ---- URL, canonical, title 동기화 (`/{year}/{MM}/{NN}`) ----
   useEffect(() => {
-    if (!activeItem || allItems.length === 0) return;
+    if (!activeItem || allItems.length === 0 || yearState?.year !== year) return;
     const monthStr = String(activeItem.month).padStart(2, '0');
     const monthGroup = allItems.filter((it) => it.month === activeItem.month);
     const seqInMonth = Math.max(1, monthGroup.findIndex((it) => it.issue.id === activeItem.issue.id) + 1);
@@ -203,7 +255,7 @@ export default function App() {
     } catch {
       // history API 제한 환경 무시
     }
-  }, [year, activeItem, allItems, initialLoc]);
+  }, [year, yearState?.year, activeItem, allItems, initialLoc]);
 
   const toggleLightbox = useCallback(() => {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
@@ -230,41 +282,24 @@ export default function App() {
     onCloseOverlays: closeOverlays,
   });
 
-  if (loadError) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink p-6 text-center text-paper">
-        <h1 className="font-display text-2xl font-bold">데이터를 불러올 수 없습니다</h1>
-        <p className="max-w-md text-sm text-paper-dim">{loadError}</p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-        >
-          새로고침
-        </button>
-      </div>
-    );
-  }
-
-  if (!yearData || allItems.length === 0) {
-    return (
-      <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper" aria-busy="true">
-        <header className="shrink-0 border-b border-white/10 bg-ink">
-          <div className="totw-header-row1 h-12 sm:h-14" />
-          <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
-        </header>
-        <main className="flex min-h-0 flex-1 items-center justify-center p-4">
-          <div className="flex flex-col items-center gap-2 text-paper-dim">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
-            <span className="font-mono text-xs">{year}년 연대기 불러오는 중…</span>
-          </div>
-        </main>
-      </div>
-    );
-  }
+  const isReady = Boolean(yearData && allItems.length > 0 && !loadError);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper">
+    <div
+      className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper"
+      aria-busy={isLoadingYear || undefined}
+    >
+      <a
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-paper focus:ring-offset-2 focus:ring-offset-ink"
+      >
+        본문으로 건너뛰기
+      </a>
+
       <UpdateBanner
         status={updateStatus}
         accentColor={monthAccent}
@@ -272,54 +307,91 @@ export default function App() {
         reduceMotion={reduceMotion}
       />
 
-      <p className="sr-only">
-        TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동,
-        G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.
-      </p>
-
-      <TopBar
-        years={YEARS}
-        year={year}
-        months={months}
-        activeMonth={activeMonth}
-        monthStartIndices={monthStartIndices}
-        activeIndex={safeIndex}
-        totalCount={items.length}
-        onYearChange={handleYearChange}
-        onSelectMonth={goToIndex}
-        onStep={handleStep}
-        indexOpen={indexOpen}
-        onToggleIndex={() => setIndexOpen((v) => !v)}
-        reduceMotion={reduceMotion}
-      />
-
-      <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-3">
-        {activeItem && (
-          <FocusIssueStage
-            issue={activeItem.issue}
-            monthLabel={`${activeMonth}월`}
-            monthTheme={activeMonthMeta?.themeLine}
-            monthAccent={monthAccent}
-            lightboxOpen={lightboxOpen}
-            onCloseLightbox={() => setLightboxOpen(false)}
+      {!loadError &&
+        (isReady ? (
+          <TopBar
+            years={YEARS}
+            year={year}
+            months={months}
+            activeMonth={activeMonth}
+            monthStartIndices={monthStartIndices}
+            activeIndex={safeIndex}
+            totalCount={items.length}
+            onYearChange={handleYearChange}
+            onSelectMonth={handleSelectMonth}
+            onStep={handleStep}
+            indexOpen={indexOpen}
+            onToggleIndex={() => setIndexOpen((v) => !v)}
             reduceMotion={reduceMotion}
           />
+        ) : (
+          <header className="shrink-0 border-b border-white/10 bg-ink">
+            <div className="totw-header-row1 h-11 sm:h-12 xl:h-14" />
+            <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
+          </header>
+        ))}
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 focus:outline-none sm:p-3"
+      >
+        <LiveAnnouncer message={announcement} />
+
+        <p className="sr-only">
+          TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동,
+          G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.
+        </p>
+
+        {loadError ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+            <h1 className="font-display text-2xl font-bold">데이터를 불러올 수 없습니다</h1>
+            <p className="max-w-md text-sm text-paper-dim">{loadError}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              새로고침
+            </button>
+          </div>
+        ) : !isReady ? (
+          <div className="flex flex-1 items-center justify-center p-4">
+            <div className="flex flex-col items-center gap-2 text-paper-dim">
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
+              <span className="font-mono text-xs">{year}년 연대기 불러오는 중…</span>
+            </div>
+          </div>
+        ) : (
+          activeItem && (
+            <FocusIssueStage
+              issue={activeItem.issue}
+              monthLabel={`${activeMonth}월`}
+              monthTheme={activeMonthMeta?.themeLine}
+              monthAccent={monthAccent}
+              lightboxOpen={lightboxOpen}
+              onCloseLightbox={() => setLightboxOpen(false)}
+              reduceMotion={reduceMotion}
+            />
+          )
         )}
       </main>
 
-      <IndexOverlay
-        open={indexOpen}
-        items={items}
-        months={months}
-        activeId={activeItem?.issue.id ?? null}
-        activeMonth={activeMonth}
-        onSelectIndex={(idx) => {
-          goToIndex(idx);
-          setIndexOpen(false);
-        }}
-        onClose={() => setIndexOpen(false)}
-        reduceMotion={reduceMotion}
-      />
+      {isReady && (
+        <IndexOverlay
+          open={indexOpen}
+          items={items}
+          months={months}
+          activeId={activeItem?.issue.id ?? null}
+          activeMonth={activeMonth}
+          onSelectIndex={(idx) => {
+            goToIndex(idx, { immediateAnnounce: true });
+            setIndexOpen(false);
+          }}
+          onClose={() => setIndexOpen(false)}
+          reduceMotion={reduceMotion}
+        />
+      )}
     </div>
   );
 }

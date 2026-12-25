@@ -34,12 +34,12 @@ export function TopBar({
   reduceMotion,
 }: TopBarProps) {
   const canStep = totalCount > 1;
-  const activeMonthMobileRef = useRef<HTMLButtonElement | null>(null);
+  const activeMonthRef = useRef<HTMLButtonElement | null>(null);
 
   // 모바일 가로 스크롤 스트립에서 활성 월을 가운데로 자연스럽게 정렬
   useEffect(() => {
     if (window.innerWidth >= 768) return;
-    activeMonthMobileRef.current?.scrollIntoView({
+    activeMonthRef.current?.scrollIntoView({
       inline: 'center',
       block: 'nearest',
       behavior: reduceMotion ? 'auto' : 'smooth',
@@ -54,7 +54,6 @@ export function TopBar({
         value={year}
         onChange={(e) => {
           onYearChange(Number(e.target.value));
-          e.currentTarget.blur();
         }}
       >
         {years.map((y) => (
@@ -102,28 +101,32 @@ export function TopBar({
 
   return (
     <header className="shrink-0 border-b border-white/10 bg-ink">
-      {/* 1행: 브랜드 + (xl 이상 통합 날짜 바) + 인덱스 */}
-      <div className="totw-header-row1 flex h-12 items-center gap-2 px-3 sm:h-14 sm:gap-3 sm:px-4">
-        <div className="flex min-w-0 shrink-0 items-center gap-2.5">
-          <img
-            src="/favicon.svg"
-            alt="TOTW — Turn of the World"
-            className="h-7 w-7 shrink-0"
-            draggable={false}
-          />
-          <span className="hidden truncate font-display text-[15px] font-semibold tracking-tight text-paper sm:inline lg:text-base">
-            Turn of the World
-          </span>
+      {/* 단일 DOM 반응형 헤더: DOM 순서와 시각적 순서 [연도 선택 -> 월별 이동 -> 스텝퍼 -> 인덱스] 일치 */}
+      <div className="flex flex-wrap items-center xl:h-14 xl:flex-nowrap xl:gap-2.5 xl:px-4">
+        {/* 1행 (<xl) / 좌측 영역 (xl+): 브랜드 + 연도 선택 */}
+        <div className="totw-header-row1 flex h-11 w-full items-center justify-between gap-2 px-3 sm:h-12 sm:gap-3 sm:px-4 xl:h-auto xl:w-auto xl:justify-start xl:gap-2.5 xl:px-0">
+          <div className="flex min-w-0 shrink-0 items-center gap-2.5">
+            <img
+              src="/favicon.svg"
+              alt="TOTW — Turn of the World"
+              className="h-7 w-7 shrink-0"
+              draggable={false}
+            />
+            <span className="truncate font-display text-[15px] font-semibold tracking-tight text-paper lg:text-base">
+              Turn of the World
+            </span>
+          </div>
+
+          <span className="hidden h-5 w-px shrink-0 bg-outline-variant xl:inline-block" aria-hidden="true" />
+          {yearSelect}
         </div>
 
-        {/* 데스크톱(xl+): 연도 · 1월~12월 · 이전/다음 스텝퍼를 상단 1행에 통합 */}
-        <div className="hidden min-w-0 flex-1 items-center gap-2.5 xl:flex">
-          <span className="h-5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
-          {yearSelect}
-
+        {/* 2행 (<xl) / 우측 영역 (xl+): 월별 이동 + 이전/다음 스텝퍼 + 인덱스 */}
+        <div className="totw-header-row2 flex h-10 w-full min-w-0 items-center gap-1.5 border-t border-white/[0.07] px-2.5 sm:h-11 sm:gap-2.5 sm:px-4 xl:h-auto xl:w-auto xl:flex-1 xl:gap-2.5 xl:border-t-0 xl:px-0">
           <nav
             aria-label="월별 이동"
-            className="grid min-w-0 flex-1 grid-cols-12 items-center gap-0.5"
+            data-month-scroll
+            className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto md:grid md:grid-cols-12 md:gap-0.5 md:overflow-visible"
           >
             {months.map((month) => {
               const isActive = month.month === activeMonth;
@@ -131,7 +134,8 @@ export function TopBar({
               const disabled = startIdx < 0;
               return (
                 <button
-                  key={`${year}-xl-${month.month}`}
+                  key={`${year}-${month.month}`}
+                  ref={isActive ? activeMonthRef : undefined}
                   type="button"
                   disabled={disabled}
                   aria-label={`${month.month}월 첫 사건으로 이동`}
@@ -144,9 +148,9 @@ export function TopBar({
                   onClick={() => {
                     if (startIdx >= 0) onSelectMonth(startIdx);
                   }}
-                  className={`relative flex h-8 min-w-0 items-center justify-center gap-1 rounded-full px-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 ${
+                  className={`relative flex h-8 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 md:min-w-0 md:px-0.5 lg:px-1 ${
                     isActive
-                      ? 'font-semibold text-paper'
+                      ? 'bg-white/[0.08] font-semibold text-paper md:bg-transparent'
                       : 'text-paper-dim hover:bg-white/[0.04] hover:text-paper'
                   }`}
                 >
@@ -162,82 +166,27 @@ export function TopBar({
             })}
           </nav>
 
-          <span className="h-5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
+          <span className="h-4 w-px shrink-0 bg-outline-variant xl:h-5" aria-hidden="true" />
           {stepper}
-          <span className="h-5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
+          <span className="h-4 w-px shrink-0 bg-outline-variant xl:h-5" aria-hidden="true" />
+
+          {/* 전체 인덱스 */}
+          <button
+            type="button"
+            onClick={onToggleIndex}
+            aria-pressed={indexOpen}
+            aria-label="전체 연대기 인덱스 열기"
+            title="전체 인덱스 (G)"
+            className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
+              indexOpen
+                ? 'bg-paper text-ink ring-paper'
+                : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
+            }`}
+          >
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">인덱스</span>
+          </button>
         </div>
-
-        <div className="flex-1 xl:hidden" />
-
-        {/* 전체 인덱스 */}
-        <button
-          type="button"
-          onClick={onToggleIndex}
-          aria-pressed={indexOpen}
-          aria-label="전체 연대기 인덱스 열기"
-          title="전체 인덱스 (G)"
-          className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
-            indexOpen
-              ? 'bg-paper text-ink ring-paper'
-              : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
-          }`}
-        >
-          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden sm:inline">인덱스</span>
-        </button>
-      </div>
-
-      {/* 2행 (모바일·태블릿, xl 미만): 상단에 통합된 연도 · 월 · 이전/다음 바 */}
-      <div className="totw-header-row2 flex h-10 items-center gap-2 border-t border-white/[0.07] px-2.5 sm:h-11 sm:gap-3 sm:px-4 xl:hidden">
-        {yearSelect}
-
-        <span className="h-4 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
-
-        <nav
-          aria-label="월별 이동"
-          data-month-scroll
-          className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto md:grid md:grid-cols-12 md:overflow-visible"
-        >
-          {months.map((month) => {
-            const isActive = month.month === activeMonth;
-            const startIdx = monthStartIndices[month.month - 1] ?? -1;
-            const disabled = startIdx < 0;
-            return (
-              <button
-                key={`${year}-sm-${month.month}`}
-                ref={isActive ? activeMonthMobileRef : undefined}
-                type="button"
-                disabled={disabled}
-                aria-label={`${month.month}월 첫 사건으로 이동`}
-                aria-current={isActive ? 'date' : undefined}
-                title={
-                  disabled
-                    ? `${month.month}월 (등록된 사건 없음)`
-                    : `${month.month}월 · ${month.themeLine}`
-                }
-                onClick={() => {
-                  if (startIdx >= 0) onSelectMonth(startIdx);
-                }}
-                className={`relative flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 md:min-w-0 md:px-1 ${
-                  isActive
-                    ? 'bg-white/[0.08] font-semibold text-paper md:bg-transparent'
-                    : 'text-paper-dim hover:bg-white/[0.04] hover:text-paper'
-                }`}
-              >
-                {isActive && (
-                  <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ee5a36]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="whitespace-nowrap">{month.month}월</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <span className="h-4 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
-        {stepper}
       </div>
     </header>
   );

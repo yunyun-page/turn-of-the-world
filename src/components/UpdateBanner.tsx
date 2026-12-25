@@ -21,8 +21,8 @@ export function UpdateBanner({
     <AnimatePresence>
       {status !== 'idle' && (
         <motion.div
-          role="status"
-          aria-live="polite"
+          role="region"
+          aria-label="앱 업데이트 알림"
           initial={{ opacity: 0, y: reduceMotion ? 0 : -10 }}
           animate={{ opacity: 1, y: 0, transition: { duration: reduceMotion ? 0.08 : 0.2, ease: EASE_OUT } }}
           exit={{ opacity: 0, y: reduceMotion ? 0 : -8, transition: { duration: reduceMotion ? 0.06 : 0.14, ease: EASE_OUT } }}
