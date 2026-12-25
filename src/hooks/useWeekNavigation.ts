@@ -7,7 +7,7 @@ export interface WeekNavigationOptions {
   month: number;
   /** monthStartIndices[m - 1] = m월 첫 사건의 인덱스 (없으면 -1) */
   monthStartIndices: number[];
-  /** 인덱스 오버레이·라이트박스 등 모달이 열려 있으면 휠/스와이프를 막는다 */
+  /** 인덱스 오버레이·라이트박스 등 모달이 열려 있으면 휠/스와이프/전역 단축키를 막는다 */
   isOverlayOpen: boolean;
   onIndexChange: (index: number) => void;
   onToggleIndex: () => void;
@@ -65,6 +65,7 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
         current.onCloseOverlays();
         return;
       }
+      if (current.isOverlayOpen) return;
       if (isInteractiveTarget(e.target)) return;
 
       switch (e.key) {

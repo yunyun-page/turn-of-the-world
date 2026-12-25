@@ -205,6 +205,10 @@ export default function App() {
     }
   }, [year, activeItem, allItems, initialLoc]);
 
+  const openLightbox = useCallback(() => {
+    if (activeItem?.issue.image) setLightboxOpen(true);
+  }, [activeItem]);
+
   const toggleLightbox = useCallback(() => {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
   }, [activeItem]);
@@ -301,6 +305,7 @@ export default function App() {
             monthTheme={activeMonthMeta?.themeLine}
             monthAccent={monthAccent}
             lightboxOpen={lightboxOpen}
+            onOpenLightbox={openLightbox}
             onCloseLightbox={() => setLightboxOpen(false)}
             reduceMotion={reduceMotion}
           />

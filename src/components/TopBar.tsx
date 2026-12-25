@@ -173,7 +173,8 @@ export function TopBar({
         <button
           type="button"
           onClick={onToggleIndex}
-          aria-pressed={indexOpen}
+          aria-haspopup="dialog"
+          aria-expanded={indexOpen}
           aria-label="전체 연대기 인덱스 열기"
           title="전체 인덱스 (G)"
           className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${

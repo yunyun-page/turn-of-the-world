@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Link2, X } from 'lucide-react';
+import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
+import { ModalDialog } from './ModalDialog';
 import { CATEGORY_META } from '../lib/category';
 import { formatDisplayDate } from '../lib/chronicleStream';
 import type { IssueItem } from '../types/chronicle';
@@ -13,6 +14,7 @@ interface FocusIssueStageProps {
   monthTheme?: string;
   monthAccent: string;
   lightboxOpen: boolean;
+  onOpenLightbox: () => void;
   onCloseLightbox: () => void;
   reduceMotion: boolean;
 }
@@ -23,6 +25,7 @@ export function FocusIssueStage({
   monthTheme,
   monthAccent,
   lightboxOpen,
+  onOpenLightbox,
   onCloseLightbox,
   reduceMotion,
 }: FocusIssueStageProps) {
@@ -30,23 +33,13 @@ export function FocusIssueStage({
   const image = issue.image;
   const [imgError, setImgError] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setImgError(false);
   }, [issue.id]);
 
-  useEffect(() => {
-    if (lightboxOpen) {
-      prevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      closeBtnRef.current?.focus();
-    } else if (prevFocusRef.current) {
-      prevFocusRef.current.focus();
-      prevFocusRef.current = null;
-    }
-  }, [lightboxOpen]);
-
   const showImage = Boolean(image && !imgError);
+  const isLightboxOpen = lightboxOpen && showImage && Boolean(image);
   const displayDate = formatDisplayDate(issue.date);
 
   return (
@@ -161,6 +154,18 @@ export function FocusIssueStage({
                   <p className="min-w-0 flex-1 truncate text-[10px] text-white/65 lg:text-[11px]" title={image.caption}>
                     {image.caption} · {image.credit} · {image.license}
                   </p>
+                  <button
+                    type="button"
+                    onClick={onOpenLightbox}
+                    aria-haspopup="dialog"
+                    aria-expanded={isLightboxOpen}
+                    aria-label="사진 크게 보기"
+                    title="사진 크게 보기 (F)"
+                    className="pressable-sm inline-flex min-h-6 shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-medium text-paper ring-1 ring-white/15 transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                  >
+                    <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                    <span>크게 보기</span>
+                  </button>
                   <a
                     href={image.sourceUrl}
                     target="_blank"
@@ -217,18 +222,17 @@ export function FocusIssueStage({
       </AnimatePresence>
 
       {/* 라이트박스 */}
-      <AnimatePresence>
-        {lightboxOpen && showImage && image && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.18, ease: EASE_OUT } }}
-            exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.12, ease: EASE_OUT } }}
-            className="fixed inset-0 z-50 flex flex-col bg-black/92 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-label="사진 크게 보기"
-            onClick={onCloseLightbox}
-          >
+      <ModalDialog
+        open={isLightboxOpen}
+        onClose={onCloseLightbox}
+        ariaLabel="사진 크게 보기"
+        reduceMotion={reduceMotion}
+        initialFocusRef={closeBtnRef}
+        className="flex flex-col bg-black/92 backdrop-blur-sm"
+        onBackdropClick={onCloseLightbox}
+      >
+        {image && (
+          <>
             <div className="flex h-14 shrink-0 items-center justify-between px-4">
               <span className="truncate font-mono text-xs tracking-wider text-white/60">
                 {displayDate} · {meta.label}
@@ -273,9 +277,9 @@ export function FocusIssueStage({
                 </a>
               </p>
             </div>
-          </motion.div>
+          </>
         )}
-      </AnimatePresence>
+      </ModalDialog>
     </section>
   );
 }
