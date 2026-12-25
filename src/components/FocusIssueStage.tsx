@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Link2, X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
@@ -17,7 +17,7 @@ interface FocusIssueStageProps {
   reduceMotion: boolean;
 }
 
-export function FocusIssueStage({
+export const FocusIssueStage = memo(function FocusIssueStage({
   issue,
   monthLabel,
   monthTheme,
@@ -278,4 +278,4 @@ export function FocusIssueStage({
       </AnimatePresence>
     </section>
   );
-}
+});

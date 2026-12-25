@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
@@ -18,7 +18,7 @@ interface IndexOverlayProps {
   reduceMotion: boolean;
 }
 
-export function IndexOverlay({
+function IndexOverlayComponent({
   open,
   items,
   months,
@@ -204,3 +204,17 @@ export function IndexOverlay({
     </AnimatePresence>
   );
 }
+
+export const IndexOverlay = memo(IndexOverlayComponent, (prev, next) => {
+  if (!prev.open && !next.open) return true;
+  return (
+    prev.open === next.open &&
+    prev.items === next.items &&
+    prev.months === next.months &&
+    prev.activeId === next.activeId &&
+    prev.activeMonth === next.activeMonth &&
+    prev.onSelectIndex === next.onSelectIndex &&
+    prev.onClose === next.onClose &&
+    prev.reduceMotion === next.reduceMotion
+  );
+});

@@ -4,11 +4,13 @@ import { TopBar } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { IndexOverlay } from './components/IndexOverlay';
 import { UpdateBanner } from './components/UpdateBanner';
-import { useAppUpdate } from './hooks/useAppUpdate';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload } from './hooks/useImagePreload';
 import { YEARS, loadYearData, type YearData } from './data';
 import { buildChronicleStream, formatDisplayDate, type StreamItem } from './lib/chronicleStream';
+import type { MonthMeta } from './types/chronicle';
+
+const EMPTY_MONTHS: MonthMeta[] = [];
 
 interface InitialLocation {
   year: number;
@@ -71,7 +73,6 @@ function resolveInitialIndex(items: StreamItem[], loc: InitialLocation): number 
 
 export default function App() {
   const reduceMotion = useReducedMotion() ?? false;
-  const { status: updateStatus, dismissUpdated } = useAppUpdate();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(parseLocation);
   const [year, setYear] = useState(initialLoc.year);
   const [yearData, setYearData] = useState<YearData | null>(null);
@@ -101,7 +102,7 @@ export default function App() {
     };
   }, [year]);
 
-  const months = yearData?.months ?? [];
+  const months = yearData?.months ?? EMPTY_MONTHS;
   const allItems = useMemo(
     () => (yearData ? buildChronicleStream(yearData.weeks, yearData.months) : []),
     [yearData],
@@ -205,6 +206,26 @@ export default function App() {
     }
   }, [year, activeItem, allItems, initialLoc]);
 
+  const handleToggleIndex = useCallback(() => {
+    setIndexOpen((v) => !v);
+  }, []);
+
+  const handleCloseIndex = useCallback(() => {
+    setIndexOpen(false);
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxOpen(false);
+  }, []);
+
+  const handleSelectIndex = useCallback(
+    (idx: number) => {
+      goToIndex(idx);
+      setIndexOpen(false);
+    },
+    [goToIndex],
+  );
+
   const toggleLightbox = useCallback(() => {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
   }, [activeItem]);
@@ -225,7 +246,7 @@ export default function App() {
     monthStartIndices,
     isOverlayOpen: indexOpen || lightboxOpen || !activeItem,
     onIndexChange: goToIndex,
-    onToggleIndex: () => setIndexOpen((v) => !v),
+    onToggleIndex: handleToggleIndex,
     onToggleLightbox: toggleLightbox,
     onCloseOverlays: closeOverlays,
   });
@@ -266,9 +287,7 @@ export default function App() {
   return (
     <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper">
       <UpdateBanner
-        status={updateStatus}
         accentColor={monthAccent}
-        onDismiss={dismissUpdated}
         reduceMotion={reduceMotion}
       />
 
@@ -289,7 +308,7 @@ export default function App() {
         onSelectMonth={goToIndex}
         onStep={handleStep}
         indexOpen={indexOpen}
-        onToggleIndex={() => setIndexOpen((v) => !v)}
+        onToggleIndex={handleToggleIndex}
         reduceMotion={reduceMotion}
       />
 
@@ -301,7 +320,7 @@ export default function App() {
             monthTheme={activeMonthMeta?.themeLine}
             monthAccent={monthAccent}
             lightboxOpen={lightboxOpen}
-            onCloseLightbox={() => setLightboxOpen(false)}
+            onCloseLightbox={handleCloseLightbox}
             reduceMotion={reduceMotion}
           />
         )}
@@ -313,11 +332,8 @@ export default function App() {
         months={months}
         activeId={activeItem?.issue.id ?? null}
         activeMonth={activeMonth}
-        onSelectIndex={(idx) => {
-          goToIndex(idx);
-          setIndexOpen(false);
-        }}
-        onClose={() => setIndexOpen(false)}
+        onSelectIndex={handleSelectIndex}
+        onClose={handleCloseIndex}
         reduceMotion={reduceMotion}
       />
     </div>
