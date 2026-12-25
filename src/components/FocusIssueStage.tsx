@@ -52,7 +52,7 @@ export function FocusIssueStage({
   return (
     <section
       aria-label="포커스 이슈"
-      className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10"
+      className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-outline-variant"
     >
       <AnimatePresence initial={false} mode="wait">
         <motion.div
@@ -63,7 +63,7 @@ export function FocusIssueStage({
           className="totw-focus-inner absolute inset-0 flex min-h-0 flex-col overflow-hidden"
         >
           {/* 단일 고가시성 날짜 스탬프 (데스크톱·모바일 동일 좌상단) */}
-          <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex max-w-[calc(100%-5rem)] items-center gap-2 rounded-xl bg-ink/75 px-3 py-1.5 shadow-lg backdrop-blur-md ring-1 ring-white/15 sm:left-5 sm:top-5 sm:gap-2.5 sm:px-3.5 sm:py-2">
+          <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex max-w-[calc(100%-5rem)] items-center gap-2 rounded-xl bg-ink/85 px-3 py-1.5 shadow-lg backdrop-blur-md ring-1 ring-outline-variant sm:left-5 sm:top-5 sm:gap-2.5 sm:px-3.5 sm:py-2">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
               style={{ backgroundColor: monthAccent }}
@@ -186,7 +186,7 @@ export function FocusIssueStage({
                           href={source.url}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex min-h-6 max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-raised-panel/90 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline-variant transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[260px] lg:text-[12px]"
+                          className="inline-flex min-h-6 max-w-[44vw] shrink-0 items-center gap-1 truncate rounded-full bg-raised-panel/90 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:max-w-[260px] lg:text-[12px]"
                           title={`${source.publisher} — ${source.title}`}
                         >
                           <span className="truncate">{source.publisher}</span>
@@ -196,7 +196,7 @@ export function FocusIssueStage({
                     </div>
                   </>
                 ) : (
-                  <span className="min-w-0 truncate text-[11px] text-paper-dim/75">
+                  <span className="min-w-0 truncate text-[11px] text-paper-dim">
                     출처 정리 중
                   </span>
                 )}

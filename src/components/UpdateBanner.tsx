@@ -26,7 +26,7 @@ export function UpdateBanner({
           initial={{ opacity: 0, y: reduceMotion ? 0 : -10 }}
           animate={{ opacity: 1, y: 0, transition: { duration: reduceMotion ? 0.08 : 0.2, ease: EASE_OUT } }}
           exit={{ opacity: 0, y: reduceMotion ? 0 : -8, transition: { duration: reduceMotion ? 0.06 : 0.14, ease: EASE_OUT } }}
-          className="fixed left-1/2 top-[96px] z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5 overflow-hidden rounded-xl bg-ink/88 px-3.5 py-2.5 text-paper shadow-2xl backdrop-blur-md ring-1 ring-white/15 xl:top-[68px]"
+          className="fixed left-1/2 top-[96px] z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5 overflow-hidden rounded-xl bg-ink/88 px-3.5 py-2.5 text-paper shadow-2xl backdrop-blur-md ring-1 ring-outline xl:top-[68px]"
         >
           {status === 'updating' ? (
             <>
@@ -42,7 +42,7 @@ export function UpdateBanner({
               <span className="truncate text-xs font-medium text-paper-dim sm:text-[13px]">
                 새 버전 적용 중 · 캐시 정리 후 새로고침합니다
               </span>
-              <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/5" aria-hidden="true">
+              <div className="absolute inset-x-0 bottom-0 h-[2px] bg-outline-variant" aria-hidden="true">
                 <motion.div
                   className="h-full origin-left"
                   style={{ backgroundColor: accentColor }}

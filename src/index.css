@@ -15,8 +15,8 @@
   --color-raised-panel: #1c1c1f;
   --color-paper: #e8e3d8;
   --color-paper-dim: #a8a29e;
-  --color-outline: #5d5d62;
-  --color-outline-variant: #27272a;
+  --color-outline: #85858f;
+  --color-outline-variant: #6b6b73;
   --radius-card: 16px;
   --radius-thumb: 12px;
   --radius-control: 8px;
@@ -39,9 +39,10 @@
   background: linear-gradient(
     to top,
     rgb(10 10 11 / 0.96) 0%,
-    rgb(10 10 11 / 0.84) 32%,
-    rgb(10 10 11 / 0.48) 58%,
-    rgb(10 10 11 / 0.14) 80%,
+    rgb(10 10 11 / 0.92) 30%,
+    rgb(10 10 11 / 0.85) 55%,
+    rgb(10 10 11 / 0.50) 78%,
+    rgb(10 10 11 / 0.18) 92%,
     rgb(10 10 11 / 0) 100%
   );
 }
