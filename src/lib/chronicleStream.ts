@@ -1,4 +1,10 @@
-import type { IssueItem, MonthMeta, WeekEntry } from '../types/chronicle';
+import type {
+  IndexManifestItem,
+  IssueItem,
+  MonthMeta,
+  WeekEntry,
+  YearNavManifest,
+} from '../types/chronicle';
 
 export interface StreamItem {
   issue: IssueItem;
@@ -6,6 +12,12 @@ export interface StreamItem {
   month: number; // 1..12 (issue.date 기준 실제 월)
   week: number; // 레거시 /2026/w46 딥링크 호환용 ISO 주차
   monthTheme?: string;
+}
+
+export interface YearChronicleAssets {
+  nav: YearNavManifest;
+  monthlyChunks: Record<number, StreamItem[]>;
+  indexItems: IndexManifestItem[];
 }
 
 function parseMonth(isoDate: string, fallback: number): number {
@@ -53,4 +65,105 @@ export function formatDisplayDate(isoDate: string): string {
 /** "2026-11-15" -> "11.15" */
 export function formatShortDate(isoDate: string): string {
   return isoDate.slice(5).replace(/-/g, '.');
+}
+
+/**
+ * 연도별 weeks/months 원천 데이터를 기반으로 빌드 타임 파생 에셋을 생성한다.
+ * - nav: TopBar / useWeekNavigation / 레거시 주차 해석용 경량 매니페스트
+ * - monthlyChunks: 1..12월별 사전 정렬된 StreamItem 배열 (중복 monthTheme 생략)
+ * - indexItems: IndexOverlay 렌더링에 필요한 최소 필드만 포함한 전체 인덱스
+ */
+export function buildYearChronicleAssets(
+  weeks: WeekEntry[],
+  months: MonthMeta[],
+): YearChronicleAssets {
+  const stream = buildChronicleStream(weeks, months);
+  const monthStartIndices = new Array<number>(12).fill(-1);
+  const monthCounts = new Array<number>(12).fill(0);
+  const weekToMonth: Record<string, number> = {};
+  const weekToIndex: Record<string, number> = {};
+  const monthlyChunks: Record<number, StreamItem[]> = {};
+  for (let m = 1; m <= 12; m += 1) {
+    monthlyChunks[m] = [];
+  }
+
+  const indexItems: IndexManifestItem[] = [];
+
+  for (const item of stream) {
+    const mIdx = item.month - 1;
+    if (mIdx >= 0 && mIdx < 12) {
+      if (monthStartIndices[mIdx] === -1) monthStartIndices[mIdx] = item.index;
+      monthCounts[mIdx] += 1;
+    }
+
+    const weekKey = String(item.week);
+    if (weekToMonth[weekKey] === undefined) {
+      weekToMonth[weekKey] = item.month;
+      weekToIndex[weekKey] = item.index;
+    }
+
+    monthlyChunks[item.month].push({
+      issue: item.issue,
+      index: item.index,
+      month: item.month,
+      week: item.week,
+    });
+
+    indexItems.push({
+      index: item.index,
+      id: item.issue.id,
+      month: item.month,
+      date: item.issue.date,
+      category: item.issue.category,
+      headline: item.issue.headline,
+      ...(item.issue.image
+        ? {
+            image: {
+              src: item.issue.image.src,
+              alt: item.issue.image.alt,
+            },
+          }
+        : {}),
+    });
+  }
+
+  return {
+    nav: {
+      months,
+      totalCount: stream.length,
+      monthStartIndices,
+      monthCounts,
+      weekToMonth,
+      weekToIndex,
+    },
+    monthlyChunks,
+    indexItems,
+  };
+}
+
+/** 전역 스트림 인덱스가 속한 월(1..12)을 반환한다. */
+export function findMonthForIndex(nav: YearNavManifest, index: number): number {
+  for (let m = 1; m <= 12; m += 1) {
+    const start = nav.monthStartIndices[m - 1] ?? -1;
+    const count = nav.monthCounts[m - 1] ?? 0;
+    if (start >= 0 && index >= start && index < start + count) {
+      return m;
+    }
+  }
+  return 1;
+}
+
+/** 주어진 월 기준으로 이전(-1) 또는 다음(+1) 비어있지 않은 월을 순환 탐색한다. */
+export function findAdjacentMonth(
+  nav: YearNavManifest,
+  month: number,
+  delta: -1 | 1,
+): number | null {
+  for (let step = 1; step <= 12; step += 1) {
+    const candidate = ((month - 1 + delta * step) % 12 + 12) % 12 + 1;
+    if ((nav.monthCounts[candidate - 1] ?? 0) > 0) {
+      return candidate;
+    }
+  }
+  return null;
 }
