@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import { formatShortDate, type StreamItem } from '../lib/chronicleStream';
+import { buildThumbnailSrcSet, getImageVariantSrc, THUMBNAIL_IMAGE_SIZES } from '../lib/responsiveImage';
 import type { MonthMeta } from '../types/chronicle';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
@@ -148,7 +149,9 @@ export function IndexOverlay({
                             <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-panel-2 ring-1 ring-outline-variant">
                               {showImg && issue.image ? (
                                 <img
-                                  src={issue.image.src}
+                                  src={getImageVariantSrc(issue.image.src, 240)}
+                                  srcSet={buildThumbnailSrcSet(issue.image.src)}
+                                  sizes={THUMBNAIL_IMAGE_SIZES}
                                   alt={issue.image.alt}
                                   loading="lazy"
                                   decoding="async"

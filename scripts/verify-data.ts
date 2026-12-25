@@ -8,10 +8,15 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { MonthMeta, WeekEntry, YearIndex } from '../src/types/chronicle';
+import { getImageVariantSrc, IMAGE_VARIANT_WIDTHS, type ImageVariantWidth } from '../src/lib/responsiveImage';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VALID_CATEGORIES = new Set(['world', 'tech', 'economy', 'climate', 'culture', 'sports']);
 const MAX_IMAGE_BYTES = 300_000;
+const MAX_VARIANT_BYTES: Record<ImageVariantWidth, number> = {
+  240: 40_000,
+  640: 200_000,
+};
 
 const errors: string[] = [];
 
@@ -29,6 +34,7 @@ const years = JSON.parse(readFileSync(join(root, 'src', 'data', 'years.json'), '
 check(Array.isArray(years) && years.length > 0, 'years.json must be a non-empty array');
 
 const referencedImages = new Set<string>();
+const expectedVariants = new Map<string, ImageVariantWidth>();
 const srcCount = new Map<string, number>();
 for (const { year, weeks: expectedWeeks } of years) {
   const monthsPath = join(root, 'src', 'data', String(year), 'months.json');
@@ -76,6 +82,15 @@ for (const { year, weeks: expectedWeeks } of years) {
         referencedImages.add(rel);
         srcCount.set(rel, (srcCount.get(rel) ?? 0) + 1);
 
+        for (const width of IMAGE_VARIANT_WIDTHS) {
+          const variantSrc = getImageVariantSrc(img.src, width);
+          const variantRel = variantSrc.replace(/^\//, '');
+          const variantDiskPath = join(root, 'public', variantRel);
+          check(variantRel !== rel, `[${year}] invalid ${width}w variant path for ${issue.id}: ${img.src}`);
+          check(existsSync(variantDiskPath), `[${year}] missing ${width}w variant file for ${issue.id}: ${variantSrc}`);
+          expectedVariants.set(variantRel, width);
+        }
+
         check(!/\bNC\b|\bND\b|-NC|-ND/i.test(img.license), `[${year}] disallowed license in ${issue.id}: ${img.license}`);
         for (const k of ['alt', 'caption', 'credit', 'license', 'sourceUrl'] as const) {
           check(Boolean(img[k]?.trim()), `[${year}] missing image.${k} in ${issue.id}`);
@@ -90,23 +105,47 @@ for (const { year, weeks: expectedWeeks } of years) {
     }
   }
 
-  // 3. 이미지 파일 크기 / 고아 파일 / 중복 해시 검사
+  // 3. 이미지 파일 크기 / 반응형 변형 / 고아 파일 / 중복 해시 검사
   const imgDir = join(root, 'public', 'images', String(year));
   if (existsSync(imgDir)) {
-    const byHash = new Map<string, string[]>();
+    const byHashBase = new Map<string, string[]>();
+    const byHashVariant = new Map<ImageVariantWidth, Map<string, string[]>>(
+      IMAGE_VARIANT_WIDTHS.map((w) => [w, new Map<string, string[]>()]),
+    );
     for (const file of readdirSync(imgDir).filter((f) => f.endsWith('.webp')).sort()) {
       const rel = `images/${year}/${file}`;
-      check(referencedImages.has(rel), `Orphaned image file: public/${rel}`);
+      const variantWidth = expectedVariants.get(rel);
+      const isBase = referencedImages.has(rel);
+      check(isBase || variantWidth !== undefined, `Orphaned image file: public/${rel}`);
       const full = join(imgDir, file);
       const size = statSync(full).size;
-      check(size <= MAX_IMAGE_BYTES, `Image exceeds ${MAX_IMAGE_BYTES}B: public/${rel} (${size}B)`);
+      check(size > 0, `Empty image file: public/${rel}`);
       const h = createHash('sha256').update(readFileSync(full)).digest('hex');
-      const list = byHash.get(h) ?? [];
-      list.push(rel);
-      byHash.set(h, list);
+
+      if (variantWidth !== undefined) {
+        const maxBytes = MAX_VARIANT_BYTES[variantWidth];
+        check(
+          size <= maxBytes,
+          `Variant image (${variantWidth}w) exceeds ${maxBytes}B: public/${rel} (${size}B)`,
+        );
+        const tierMap = byHashVariant.get(variantWidth)!;
+        const list = tierMap.get(h) ?? [];
+        list.push(rel);
+        tierMap.set(h, list);
+      } else {
+        check(size <= MAX_IMAGE_BYTES, `Image exceeds ${MAX_IMAGE_BYTES}B: public/${rel} (${size}B)`);
+        const list = byHashBase.get(h) ?? [];
+        list.push(rel);
+        byHashBase.set(h, list);
+      }
     }
-    for (const [, list] of byHash) {
+    for (const [, list] of byHashBase) {
       check(list.length === 1, `Duplicate image files detected: ${list.join(', ')}`);
+    }
+    for (const [width, tierMap] of byHashVariant) {
+      for (const [, list] of tierMap) {
+        check(list.length === 1, `Duplicate ${width}w variant image files detected: ${list.join(', ')}`);
+      }
     }
   }
 }
@@ -122,4 +161,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`verify-data PASSED (${years.length} year(s), ${referencedImages.size} unique image(s))`);
+console.log(
+  `verify-data PASSED (${years.length} year(s), ${referencedImages.size} unique image(s), ${expectedVariants.size} responsive variant(s))`,
+);

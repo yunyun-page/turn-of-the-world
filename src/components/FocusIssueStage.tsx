@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Link2, X } from 'lucide-react';
 import { CATEGORY_META } from '../lib/category';
 import { formatDisplayDate } from '../lib/chronicleStream';
+import { buildHeroSrcSet, HERO_IMAGE_SIZES } from '../lib/responsiveImage';
 import type { IssueItem } from '../types/chronicle';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
@@ -94,6 +95,8 @@ export function FocusIssueStage({
                 )}
                 <img
                   src={image.src}
+                  srcSet={buildHeroSrcSet(image.src)}
+                  sizes={HERO_IMAGE_SIZES}
                   alt={image.alt}
                   decoding="async"
                   fetchPriority="high"

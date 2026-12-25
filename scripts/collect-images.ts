@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IssueImage, WeekEntry } from '../src/types/chronicle';
+import { IMAGE_FULL_WIDTH, IMAGE_VARIANT_WIDTHS } from '../src/lib/responsiveImage';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -372,7 +373,7 @@ async function main() {
         if (buf.length < 10_000) throw new Error(`too small (${buf.length}B)`);
         if (buf.length > MAX_DOWNLOAD_BYTES) throw new Error(`too large (${buf.length}B)`);
         const webp = await sharp(buf)
-          .resize({ width: 1280, withoutEnlargement: true })
+          .resize({ width: IMAGE_FULL_WIDTH, withoutEnlargement: true })
           .webp({ quality: 74 })
           .toBuffer();
         const blurBuf = await sharp(buf)
@@ -381,6 +382,13 @@ async function main() {
           .toBuffer();
         const fileName = `${issue.id}.webp`;
         writeFileSync(join(imagesDir, fileName), webp);
+        for (const width of IMAGE_VARIANT_WIDTHS) {
+          const variantBuf = await sharp(buf)
+            .resize({ width, withoutEnlargement: true })
+            .webp({ quality: 74 })
+            .toBuffer();
+          writeFileSync(join(imagesDir, `${issue.id}-${width}w.webp`), variantBuf);
+        }
         const image: IssueImage = {
           src: `/images/${year}/${fileName}`,
           blurDataUrl: `data:image/jpeg;base64,${blurBuf.toString('base64')}`,

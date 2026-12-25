@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { StreamItem } from '../lib/chronicleStream';
+import { buildHeroSrcSet, HERO_IMAGE_SIZES } from '../lib/responsiveImage';
 
 const MAX_PRELOADED = 250;
 const preloaded = new Set<string>();
@@ -20,6 +21,11 @@ export function useImagePreload(items: StreamItem[], activeIndex: number, radius
       }
       preloaded.add(src);
       const img = new Image();
+      const srcSet = buildHeroSrcSet(src);
+      if (srcSet) {
+        img.sizes = HERO_IMAGE_SIZES;
+        img.srcset = srcSet;
+      }
       img.src = src;
     }
   }, [items, activeIndex, radius]);
