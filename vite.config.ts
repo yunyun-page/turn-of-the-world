@@ -45,10 +45,18 @@ export default defineConfig(({ command }) => {
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            'vendor-react': ['react', 'react-dom'],
-            'vendor-motion': ['framer-motion'],
-            'vendor-icons': ['lucide-react'],
+          manualChunks(id: string): string | undefined {
+            const normalized = id.replace(/\\/g, '/');
+            if (/node_modules\/(react|react-dom|scheduler)\//.test(normalized)) {
+              return 'vendor-react';
+            }
+            if (/node_modules\/(framer-motion|motion-dom|motion-utils|tslib)\//.test(normalized)) {
+              return 'vendor-motion';
+            }
+            if (/node_modules\/lucide-react\//.test(normalized)) {
+              return 'vendor-icons';
+            }
+            return undefined;
           },
         },
       },
