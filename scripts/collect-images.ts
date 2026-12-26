@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IssueImage, WeekEntry } from '../src/types/chronicle';
+import { isValidIssueId, resolveSafeImageOutputPath } from './lib/validation';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -320,9 +321,15 @@ async function main() {
 
   let attached = 0;
   let attempted = 0;
+  let invalidIdCount = 0;
   for (const weekEntry of weeks) {
     if (weekEntry.week < weekFrom || weekEntry.week > weekTo) continue;
     for (const issue of weekEntry.issues) {
+      if (!isValidIssueId(issue.id)) {
+        invalidIdCount += 1;
+        console.error(`skip(invalid id) ${String(issue.id)}`);
+        continue;
+      }
       if (issue.id.includes('-slot-')) continue;
       if (issue.image && !FORCE) continue;
       attempted += 1;
@@ -380,7 +387,8 @@ async function main() {
           .jpeg({ quality: 35 })
           .toBuffer();
         const fileName = `${issue.id}.webp`;
-        writeFileSync(join(imagesDir, fileName), webp);
+        const outputPath = resolveSafeImageOutputPath(imagesDir, issue.id);
+        writeFileSync(outputPath, webp);
         const image: IssueImage = {
           src: `/images/${year}/${fileName}`,
           blurDataUrl: `data:image/jpeg;base64,${blurBuf.toString('base64')}`,
@@ -403,6 +411,10 @@ async function main() {
     }
   }
   console.log(`done: attached ${attached}/${attempted} issues (weeks ${weekFrom}-${weekTo === Number.MAX_SAFE_INTEGER ? weeks.length : weekTo})`);
+  if (invalidIdCount > 0) {
+    console.error(`collect-images rejected ${invalidIdCount} invalid issue.id value(s)`);
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {
