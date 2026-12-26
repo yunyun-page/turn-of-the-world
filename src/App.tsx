@@ -261,6 +261,7 @@ export default function App() {
       const wrapped = ((next % totalCount) + totalCount) % totalCount;
       setActiveIndex(wrapped);
       setLightboxOpen(false);
+      window.scrollTo(0, 0);
       const targetItem = itemsByIndex.get(wrapped);
       if (targetItem) {
         announce(formatIssueAnnouncement(targetItem, wrapped, totalCount), {
@@ -420,7 +421,7 @@ export default function App() {
 
   return (
     <div
-      className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper"
+      className="flex min-h-dvh flex-col bg-ink font-sans text-paper"
       aria-busy={!isReady && !loadError || undefined}
     >
       <a
@@ -466,16 +467,16 @@ export default function App() {
           reduceMotion={reduceMotion}
         />
       ) : (
-        <header className="shrink-0 border-b border-white/10 bg-ink">
-          <div className="totw-header-row1 h-11 sm:h-12 xl:h-14" />
-          <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
+        <header className="shrink-0 border-b border-white/10 bg-ink/95 backdrop-blur-md">
+          <div className="totw-header-row1 min-h-11 sm:min-h-12 xl:min-h-14" />
+          <div className="totw-header-row2 min-h-10 border-t border-white/[0.07] sm:min-h-11 xl:hidden" />
         </header>
       )}
 
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 focus:outline-none sm:p-3"
+        className="flex min-h-0 flex-1 flex-col p-2 focus:outline-none sm:p-3"
       >
         <LiveAnnouncer message={announcement} />
 
@@ -499,6 +500,7 @@ export default function App() {
             </div>
           </div>
         ) : (
+
           <FocusIssueStage
             issue={activeItem.issue}
             monthLabel={`${activeMonth}월`}
