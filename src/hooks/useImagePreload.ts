@@ -166,8 +166,12 @@ export function schedulePreloadQueue(
   const inFlight = deps.inFlight ?? defaultInFlight;
   const createImage = deps.createImage ?? (() => new Image());
   const scheduleIdle = deps.scheduleIdle ?? defaultScheduleIdle;
-  const setTimer = deps.setTimer ?? setTimeout;
-  const clearTimer = deps.clearTimer ?? clearTimeout;
+  const setTimer: (cb: () => void, ms: number) => ReturnType<typeof setTimeout> =
+    deps.setTimer ??
+    ((setTimeout as unknown) as (cb: () => void, ms: number) => ReturnType<typeof setTimeout>);
+  const clearTimer: (id: ReturnType<typeof setTimeout>) => void =
+    deps.clearTimer ??
+    ((clearTimeout as unknown) as (id: ReturnType<typeof setTimeout>) => void);
 
   const candidates = getPreloadCandidates(items, activeIndex, effectiveRadius).filter(
     (src) => !cache.has(src),

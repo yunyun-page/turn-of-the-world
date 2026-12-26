@@ -51,7 +51,7 @@ interface YearIndexState {
 
 export default function App() {
   const reduceMotion = useReducedMotion();
-  const { status: updateStatus, dismissUpdated } = useAppUpdate();
+  const { status: updateStatus, applyUpdateNow, deferUpdate, dismissUpdated } = useAppUpdate();
   const { message: announcement, announce } = useStatusAnnouncement();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(() => parseLocation(YEARS));
   const [year, setYear] = useState(initialLoc.year);
@@ -361,6 +361,14 @@ export default function App() {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
   }, [activeItem]);
 
+  const handleToggleIndex = useCallback(() => {
+    setIndexOpen((v) => !v);
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxOpen(false);
+  }, []);
+
   const closeOverlays = useCallback(() => {
     setIndexOpen(false);
     setLightboxOpen(false);
@@ -412,7 +420,7 @@ export default function App() {
     isIndexOpen: indexOpen,
     shortcutsEnabled,
     onIndexChange: goToIndex,
-    onToggleIndex: () => setIndexOpen((v) => !v),
+    onToggleIndex: handleToggleIndex,
     onToggleLightbox: toggleLightbox,
     onCloseOverlays: closeOverlays,
   });
@@ -438,6 +446,8 @@ export default function App() {
       <UpdateBanner
         status={updateStatus}
         accentColor={monthAccent}
+        onApplyUpdate={applyUpdateNow}
+        onDeferUpdate={deferUpdate}
         onDismiss={dismissUpdated}
         reduceMotion={reduceMotion}
       />
@@ -461,7 +471,7 @@ export default function App() {
           onSelectMonth={handleSelectMonth}
           onStep={handleStep}
           indexOpen={indexOpen}
-          onToggleIndex={() => setIndexOpen((v) => !v)}
+          onToggleIndex={handleToggleIndex}
           shortcutsEnabled={shortcutsEnabled}
           onToggleShortcuts={handleToggleShortcuts}
           reduceMotion={reduceMotion}
@@ -508,7 +518,7 @@ export default function App() {
             monthAccent={monthAccent}
             lightboxOpen={lightboxOpen}
             onOpenLightbox={openLightbox}
-            onCloseLightbox={() => setLightboxOpen(false)}
+            onCloseLightbox={handleCloseLightbox}
             onHeroReady={handleHeroReady}
             reduceMotion={reduceMotion}
           />

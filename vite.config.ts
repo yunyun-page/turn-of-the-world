@@ -155,7 +155,7 @@ function versionManifestPlugin(buildId: string): Plugin {
     configureServer(server) {
       server.middlewares.use('/version.json', (_req, res) => {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         res.end(payload);
       });
     },

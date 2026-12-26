@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
 import { ModalDialog } from './ModalDialog';
 import { CATEGORY_META } from '../lib/category';
@@ -20,7 +20,7 @@ interface FocusIssueStageProps {
   reduceMotion: boolean;
 }
 
-export function FocusIssueStage({
+export const FocusIssueStage = memo(function FocusIssueStage({
   issue,
   monthLabel,
   monthTheme,
@@ -345,4 +345,4 @@ export function FocusIssueStage({
       </ModalDialog>
     </section>
   );
-}
+});

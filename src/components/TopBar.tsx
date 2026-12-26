@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Keyboard, LayoutGrid } from 'lucide-react';
 import type { MonthMeta, YearIndex } from '../types/chronicle';
 
@@ -20,7 +20,7 @@ interface TopBarProps {
   reduceMotion: boolean;
 }
 
-export function TopBar({
+export const TopBar = memo(function TopBar({
   years,
   year,
   months,
@@ -224,4 +224,4 @@ export function TopBar({
       </div>
     </header>
   );
-}
+});

@@ -96,7 +96,7 @@ interface IndexOverlayProps {
   reduceMotion: boolean;
 }
 
-export const IndexOverlay = memo(function IndexOverlay({
+function IndexOverlayComponent({
   open,
   items,
   loading = false,
@@ -275,5 +275,23 @@ export const IndexOverlay = memo(function IndexOverlay({
             사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)
           </div>
     </ModalDialog>
+  );
+}
+
+export const IndexOverlay = memo(IndexOverlayComponent, (prev, next) => {
+  if (!prev.open && !next.open) return true;
+  return (
+    prev.open === next.open &&
+    prev.items === next.items &&
+    prev.loading === next.loading &&
+    prev.error === next.error &&
+    prev.totalCount === next.totalCount &&
+    prev.monthCounts === next.monthCounts &&
+    prev.months === next.months &&
+    prev.activeId === next.activeId &&
+    prev.activeMonth === next.activeMonth &&
+    prev.onSelectIndex === next.onSelectIndex &&
+    prev.onClose === next.onClose &&
+    prev.reduceMotion === next.reduceMotion
   );
 });
