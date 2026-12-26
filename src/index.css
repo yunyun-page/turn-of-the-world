@@ -281,3 +281,23 @@ select.totw-select::picker-icon {
 .index-jumping .index-month-section {
   content-visibility: visible;
 }
+
+/* 네이티브 <dialog> 풀스크린 모달 UA 스타일 리셋 */
+dialog.totw-modal-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+  overflow: hidden;
+}
+dialog.totw-modal-dialog::backdrop {
+  background: transparent;
+}

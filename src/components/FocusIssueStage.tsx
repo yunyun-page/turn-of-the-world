@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Link2, X } from 'lucide-react';
-import { usePresence } from '../hooks/usePresence';
+import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
+import { ModalDialog } from './ModalDialog';
 import { CATEGORY_META } from '../lib/category';
 import { formatDisplayDate } from '../lib/chronicleStream';
 import { buildHeroSrcSet, HERO_IMAGE_SIZES } from '../lib/responsiveImage';
@@ -14,6 +14,7 @@ interface FocusIssueStageProps {
   monthTheme?: string;
   monthAccent: string;
   lightboxOpen: boolean;
+  onOpenLightbox?: () => void;
   onCloseLightbox: () => void;
   onHeroReady?: (issueId: string) => void;
   reduceMotion: boolean;
@@ -25,6 +26,7 @@ export function FocusIssueStage({
   monthTheme,
   monthAccent,
   lightboxOpen,
+  onOpenLightbox,
   onCloseLightbox,
   onHeroReady,
   reduceMotion,
@@ -34,7 +36,6 @@ export function FocusIssueStage({
   const [imgError, setImgError] = useState(false);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const prevFocusRef = useRef<HTMLElement | null>(null);
   const lastReadyIssueIdRef = useRef<string | null>(null);
 
   const notifyHeroReady = useCallback(
@@ -67,18 +68,9 @@ export function FocusIssueStage({
     [image, issue.id, notifyHeroReady],
   );
 
-  useEffect(() => {
-    if (lightboxOpen) {
-      prevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      closeBtnRef.current?.focus();
-    } else if (prevFocusRef.current) {
-      prevFocusRef.current.focus();
-      prevFocusRef.current = null;
-    }
-  }, [lightboxOpen]);
-
   const showImage = Boolean(image && !imgError);
   const isImgLoaded = Boolean(image && loadedSrc === image.src);
+  const isLightboxOpen = lightboxOpen && showImage && Boolean(image);
   const displayDate = formatDisplayDate(issue.date);
   const imageAltLang = image ? resolveContentLang(image.lang ?? issue.lang, image.alt) : undefined;
   const imageCaptionExplicitLang = image?.lang ?? issue.lang;
@@ -225,6 +217,18 @@ export function FocusIssueStage({
                     {' · '}
                     {image.credit} · {image.license}
                   </p>
+                  <button
+                    type="button"
+                    onClick={onOpenLightbox}
+                    aria-haspopup="dialog"
+                    aria-expanded={isLightboxOpen}
+                    aria-label="사진 크게 보기"
+                    title="사진 크게 보기 (F)"
+                    className="pressable-sm inline-flex min-h-6 shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-medium text-paper ring-1 ring-white/15 transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                  >
+                    <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                    <span>크게 보기</span>
+                  </button>
                   <a
                     href={image.sourceUrl}
                     target="_blank"
@@ -280,72 +284,68 @@ export function FocusIssueStage({
         </div>
 
       {/* 라이트박스 */}
-      {lightboxPresence.isMounted && showImage && image && (
-        <div
-          onAnimationEnd={lightboxPresence.handleAnimationEnd}
-          style={{
-            animationDuration: lightboxPresence.isExiting
-              ? `${lightboxExitMs}ms`
-              : `${reduceMotion ? 80 : 180}ms`,
-          }}
-          className={`fixed inset-0 z-50 flex flex-col bg-black/92 backdrop-blur-sm ${
-            lightboxPresence.isExiting ? 'totw-fade-out pointer-events-none' : 'totw-fade-in'
-          }`}
-          role="dialog"
-          aria-modal="true"
-          aria-label="사진 크게 보기"
-          onClick={onCloseLightbox}
-        >
-          <div className="flex h-14 shrink-0 items-center justify-between px-4">
-            <span className="truncate font-mono text-xs tracking-wider text-white/60">
-              {displayDate} · {meta.label}
-            </span>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={onCloseLightbox}
-              aria-label="닫기 (Esc)"
-              className="pressable-sm rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
-            <img
-              src={image.src}
-              alt={image.alt}
-              lang={imageAltLang}
-              className={`max-h-full max-w-full object-contain ${reduceMotion ? '' : 'totw-scale-in'}`}
-              onClick={(e) => e.stopPropagation()}
-              draggable={false}
-            />
-          </div>
-          <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
-            <LocalizedText
-              as="p"
-              lang={imageCaptionExplicitLang}
-              text={image.caption}
-              className="truncate text-sm font-medium text-white"
-              title={image.caption}
-            >
-              {image.caption}
-            </LocalizedText>
-            <p className="truncate text-xs text-white/65">
-              {image.credit} · {image.license}
-              {' · '}
-              <a
-                href={image.sourceUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="rounded underline underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-                onClick={(e) => e.stopPropagation()}
+      <ModalDialog
+        open={isLightboxOpen}
+        onClose={onCloseLightbox}
+        ariaLabel="사진 크게 보기"
+        reduceMotion={reduceMotion}
+        initialFocusRef={closeBtnRef}
+        className="flex flex-col bg-black/92 backdrop-blur-sm"
+        onBackdropClick={onCloseLightbox}
+      >
+        {image && (
+          <>
+            <div className="flex h-14 shrink-0 items-center justify-between px-4">
+              <span className="truncate font-mono text-xs tracking-wider text-white/60">
+                {displayDate} · {meta.label}
+              </span>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={onCloseLightbox}
+                aria-label="닫기 (Esc)"
+                className="pressable-sm rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
               >
-                원본 사진 페이지
-              </a>
-            </p>
-          </div>
-        </div>
-      )}
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
+              <img
+                src={image.src}
+                alt={image.alt}
+                lang={imageAltLang}
+                className={`max-h-full max-w-full object-contain ${reduceMotion ? '' : 'totw-scale-in'}`}
+                onClick={(e) => e.stopPropagation()}
+                draggable={false}
+              />
+            </div>
+            <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
+              <LocalizedText
+                as="p"
+                lang={imageCaptionExplicitLang}
+                text={image.caption}
+                className="truncate text-sm font-medium text-white"
+                title={image.caption}
+              >
+                {image.caption}
+              </LocalizedText>
+              <p className="truncate text-xs text-white/65">
+                {image.credit} · {image.license}
+                {' · '}
+                <a
+                  href={image.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="rounded underline underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  원본 사진 페이지
+                </a>
+              </p>
+            </div>
+          </>
+        )}
+      </ModalDialog>
     </section>
   );
 }

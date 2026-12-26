@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { usePresence } from '../hooks/usePresence';
+import { ModalDialog } from './ModalDialog';
 import { CATEGORY_META } from '../lib/category';
 import { formatShortDate } from '../lib/chronicleStream';
 import { buildThumbnailSrcSet, getImageVariantSrc, THUMBNAIL_IMAGE_SIZES } from '../lib/responsiveImage';
@@ -111,7 +111,6 @@ export const IndexOverlay = memo(function IndexOverlay({
   reduceMotion,
 }: IndexOverlayProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const prevFocusRef = useRef<HTMLElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const jumpCleanupRef = useRef<(() => void) | null>(null);
 
@@ -128,26 +127,9 @@ export const IndexOverlay = memo(function IndexOverlay({
     return grouped;
   }, [items]);
 
-  useEffect(() => {
-    if (open) {
-      prevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      closeBtnRef.current?.focus();
-    } else {
-      jumpCleanupRef.current?.();
-      if (prevFocusRef.current) {
-        prevFocusRef.current.focus();
-        prevFocusRef.current = null;
-      }
-    }
-  }, [open]);
-
-  const exitMs = reduceMotion ? 60 : 120;
-  const presence = usePresence(open, exitMs);
-
   useEffect(() => () => {
     jumpCleanupRef.current?.();
   }, []);
-
   const jumpToMonthSection = (month: number) => {
     const container = scrollContainerRef.current;
     const target = container?.querySelector(`#index-month-${month}`);
@@ -176,22 +158,14 @@ export const IndexOverlay = memo(function IndexOverlay({
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  if (!presence.isMounted) return null;
-
   return (
-    <div
-      onAnimationEnd={presence.handleAnimationEnd}
-      style={{
-        animationDuration: presence.isExiting
-          ? `${exitMs}ms`
-          : `${reduceMotion ? 80 : 180}ms`,
-      }}
-      className={`fixed inset-0 z-40 flex flex-col bg-ink/98 backdrop-blur-md ${
-        presence.isExiting ? 'totw-fade-out pointer-events-none' : 'totw-fade-in'
-      }`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="전체 연대기 인덱스"
+    <ModalDialog
+      open={open}
+      onClose={onClose}
+      ariaLabel="전체 연대기 인덱스"
+      reduceMotion={reduceMotion}
+      initialFocusRef={closeBtnRef}
+      className="flex flex-col bg-ink/98 backdrop-blur-md"
     >
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-4">
             <div className="flex min-w-0 items-baseline gap-2">
@@ -300,6 +274,6 @@ export const IndexOverlay = memo(function IndexOverlay({
           <div className="shrink-0 border-t border-white/10 px-4 py-2 text-center text-[11px] text-paper-dim">
             사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)
           </div>
-        </div>
+    </ModalDialog>
   );
 });
