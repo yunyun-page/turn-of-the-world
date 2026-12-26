@@ -1,39 +1,118 @@
-import type { MonthMeta, WeekEntry, YearIndex } from '../types/chronicle';
+import { CHRONICLE_ASSET_URLS } from 'virtual:chronicle-assets';
+import type { IndexManifestItem, YearIndex, YearNavManifest } from '../types/chronicle';
+import type { StreamItem } from '../lib/chronicleStream';
+import {
+  resolveInitialIndexFromNav,
+  resolvePrefetchMonth,
+  type InitialLocation,
+} from '../lib/location';
 import yearsRaw from './years.json';
 
 export const YEARS = yearsRaw as YearIndex[];
 
-export interface YearData {
-  weeks: WeekEntry[];
-  months: MonthMeta[];
+const NAV_PROMISES = new Map<number, Promise<YearNavManifest>>();
+const MONTH_PROMISES = new Map<string, Promise<StreamItem[]>>();
+const INDEX_PROMISES = new Map<number, Promise<IndexManifestItem[]>>();
+
+export function resolveSafeYear(year: number): number {
+  return YEARS.some((y) => y.year === year) ? year : YEARS[0].year;
+}
+
+async function fetchJson<T>(url: string, label: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to load ${label} (${res.status})`);
+  }
+  return (await res.json()) as T;
 }
 
 /**
- * `src/data/{year}/` 아래 weeks.json / months.json 을 연도별 청크로 지연 로드한다.
- * 새 연도는 폴더와 JSON을 추가하고 `years.json`에 등록하면 자동으로 반영된다.
+ * 연도별 경량 네비게이션 매니페스트를 로드한다 (in-flight 프라미스 재사용).
  */
-const weeksLoaders = import.meta.glob<WeekEntry[]>('./*/weeks.json', {
-  import: 'default',
-});
-const monthsLoaders = import.meta.glob<MonthMeta[]>('./*/months.json', {
-  import: 'default',
-});
+export function loadYearNav(year: number): Promise<YearNavManifest> {
+  const safeYear = resolveSafeYear(year);
+  const existing = NAV_PROMISES.get(safeYear);
+  if (existing) return existing;
 
-const CACHE = new Map<number, YearData>();
-
-export async function loadYearData(year: number): Promise<YearData> {
-  const safeYear = YEARS.some((y) => y.year === year) ? year : YEARS[0].year;
-  const cached = CACHE.get(safeYear);
-  if (cached) return cached;
-
-  const loadWeeks = weeksLoaders[`./${safeYear}/weeks.json`];
-  const loadMonths = monthsLoaders[`./${safeYear}/months.json`];
-  if (!loadWeeks || !loadMonths) {
-    throw new Error(`Missing data loaders for year ${safeYear}`);
+  const urls = CHRONICLE_ASSET_URLS[safeYear];
+  if (!urls?.nav) {
+    return Promise.reject(new Error(`Missing navigation manifest for year ${safeYear}`));
   }
 
-  const [weeks, months] = await Promise.all([loadWeeks(), loadMonths()]);
-  const data: YearData = { weeks, months };
-  CACHE.set(safeYear, data);
-  return data;
+  const promise = fetchJson<YearNavManifest>(urls.nav, `${safeYear} nav manifest`).catch((err) => {
+    NAV_PROMISES.delete(safeYear);
+    throw err;
+  });
+  NAV_PROMISES.set(safeYear, promise);
+  return promise;
+}
+
+/**
+ * 특정 연도·월(1..12)의 사전 정렬된 스트림 청크를 로드한다 (in-flight 프라미스 재사용).
+ */
+export function loadMonthItems(year: number, month: number): Promise<StreamItem[]> {
+  const safeYear = resolveSafeYear(year);
+  if (!Number.isInteger(month) || month < 1 || month > 12) {
+    return Promise.resolve([]);
+  }
+  const key = `${safeYear}-${month}`;
+  const existing = MONTH_PROMISES.get(key);
+  if (existing) return existing;
+
+  const url = CHRONICLE_ASSET_URLS[safeYear]?.months?.[month];
+  if (!url) {
+    return Promise.reject(new Error(`Missing month ${month} chunk for year ${safeYear}`));
+  }
+
+  const promise = fetchJson<StreamItem[]>(url, `${safeYear}-${month} month chunk`).catch((err) => {
+    MONTH_PROMISES.delete(key);
+    throw err;
+  });
+  MONTH_PROMISES.set(key, promise);
+  return promise;
+}
+
+/**
+ * IndexOverlay 오픈 시 전체 연도의 경량 인덱스 매니페스트를 지연 로드한다.
+ */
+export function loadYearIndex(year: number): Promise<IndexManifestItem[]> {
+  const safeYear = resolveSafeYear(year);
+  const existing = INDEX_PROMISES.get(safeYear);
+  if (existing) return existing;
+
+  const url = CHRONICLE_ASSET_URLS[safeYear]?.index;
+  if (!url) {
+    return Promise.reject(new Error(`Missing index manifest for year ${safeYear}`));
+  }
+
+  const promise = fetchJson<IndexManifestItem[]>(url, `${safeYear} index manifest`).catch((err) => {
+    INDEX_PROMISES.delete(safeYear);
+    throw err;
+  });
+  INDEX_PROMISES.set(safeYear, promise);
+  return promise;
+}
+
+/**
+ * React 마운트 전 모듈 부트스트랩 단계에서 nav 매니페스트와 초기 월 청크 요청을 선제 시작한다.
+ * 이후 App에서 동일한 loadYearNav / loadMonthItems 호출 시 진행 중인 프라미스를 그대로 재사용한다.
+ */
+export function prefetchInitialChronicle(loc: InitialLocation): void {
+  const safeYear = resolveSafeYear(loc.year);
+  const navPromise = loadYearNav(safeYear);
+  const targetMonth = resolvePrefetchMonth(loc);
+
+  if (targetMonth !== null) {
+    void loadMonthItems(safeYear, targetMonth).catch(() => {});
+  }
+
+  void navPromise
+    .then((nav) => {
+      const resolved = resolveInitialIndexFromNav(nav, loc);
+      if (resolved.month !== targetMonth) {
+        return loadMonthItems(safeYear, resolved.month);
+      }
+      return undefined;
+    })
+    .catch(() => {});
 }

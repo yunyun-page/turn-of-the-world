@@ -60,3 +60,33 @@ export interface YearIndex {
   /** 해당 연도의 ISO 주차 수 (52 또는 53) */
   weeks: number;
 }
+
+/** 빌드 시 생성되는 연도별 경량 네비게이션 매니페스트 */
+export interface YearNavManifest {
+  months: MonthMeta[];
+  totalCount: number;
+  /** monthStartIndices[m - 1] = m월 첫 사건의 전체 인덱스 (없으면 -1) */
+  monthStartIndices: number[];
+  /** monthCounts[m - 1] = m월 사건 수 */
+  monthCounts: number[];
+  /** 레거시 ISO 주차 -> 첫 사건이 속한 월(1..12) */
+  weekToMonth: Record<string, number>;
+  /** 레거시 ISO 주차 -> 첫 사건의 전체 인덱스 */
+  weekToIndex: Record<string, number>;
+}
+
+/** IndexOverlay 전용 경량 인덱스 항목 */
+export interface IndexManifestItem {
+  index: number;
+  id: string;
+  month: number;
+  date: string;
+  category: CategoryId;
+  lang?: string;
+  headline: string;
+  image?: {
+    src: string;
+    alt: string;
+    lang?: string;
+  };
+}

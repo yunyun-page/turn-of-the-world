@@ -7,139 +7,221 @@ import { useAppUpdate } from './hooks/useAppUpdate';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload } from './hooks/useImagePreload';
-import { YEARS, loadYearData, type YearData } from './data';
-import { buildChronicleStream, formatDisplayDate, type StreamItem } from './lib/chronicleStream';
+import { YEARS, loadMonthItems, loadYearIndex, loadYearNav } from './data';
+import {
+  findAdjacentMonth,
+  findMonthForIndex,
+  formatDisplayDate,
+  type StreamItem,
+} from './lib/chronicleStream';
+import {
+  parseLocation,
+  resolveInitialIndexFromNav,
+  type InitialLocation,
+} from './lib/location';
+import type { IndexManifestItem, YearNavManifest } from './types/chronicle';
 
-interface InitialLocation {
+const EDGE_PREFETCH_RADIUS = 4;
+
+interface YearMonthsState {
   year: number;
-  month: number | null;
-  seqInMonth: number | null;
-  legacyWeek: number | null;
+  months: Partial<Record<number, StreamItem[]>>;
 }
 
-/**
- * URL 경로 파싱:
- * - 신규: `/{year}/{MM}/{NN}` (예: `/2026/11/05` = 11월 5번째 사건)
- * - 레거시 호환: `/{year}/w{01..53}` 또는 `?y=&w=`
- */
-function parseLocation(): InitialLocation {
-  try {
-    const pathname = window.location.pathname;
-    const monthMatch = pathname.match(/^\/(\d{4})\/(\d{1,2})(?:\/(\d{1,3}))?\/?$/);
-    if (monthMatch) {
-      const yearNum = Number(monthMatch[1]);
-      const year = YEARS.some((y) => y.year === yearNum) ? yearNum : YEARS[0].year;
-      const monthNum = Number(monthMatch[2]);
-      const month = Number.isInteger(monthNum) && monthNum >= 1 && monthNum <= 12 ? monthNum : null;
-      const seqRaw = monthMatch[3] ? Number(monthMatch[3]) : null;
-      const seqInMonth = seqRaw && Number.isInteger(seqRaw) && seqRaw >= 1 ? seqRaw : null;
-      return { year, month, seqInMonth, legacyWeek: null };
-    }
-
-    const legacyMatch = pathname.match(/^\/(\d{4})\/w(\d{1,2})/i);
-    const params = new URLSearchParams(window.location.search);
-    const yearRaw = legacyMatch?.[1] ?? params.get('y');
-    const weekRaw = legacyMatch?.[2] ?? params.get('w');
-    const yearNum = Number(yearRaw);
-    const year = YEARS.some((y) => y.year === yearNum) ? yearNum : YEARS[0].year;
-    const weekNum = Number(weekRaw);
-    const legacyWeek = Number.isInteger(weekNum) && weekNum >= 1 ? weekNum : null;
-    return { year, month: null, seqInMonth: null, legacyWeek };
-  } catch {
-    return { year: YEARS[0].year, month: null, seqInMonth: null, legacyWeek: null };
-  }
-}
-
-function resolveInitialIndex(items: StreamItem[], loc: InitialLocation): number {
-  if (items.length === 0) return 0;
-  if (loc.legacyWeek !== null) {
-    const idx = items.findIndex((it) => it.week === loc.legacyWeek);
-    if (idx >= 0) return idx;
-  }
-  if (loc.month !== null) {
-    const monthItems = items.filter((it) => it.month === loc.month);
-    if (monthItems.length > 0) {
-      const pos = Math.min(monthItems.length - 1, Math.max(0, (loc.seqInMonth ?? 1) - 1));
-      return monthItems[pos].index;
-    }
-  }
-  // 기본 진입: 현재 월 첫 사건(또는 마지막 사건)
-  const currentMonth = new Date().getMonth() + 1;
-  const monthIdx = items.findIndex((it) => it.month === currentMonth);
-  return monthIdx >= 0 ? monthIdx : items.length - 1;
+interface YearIndexState {
+  year: number;
+  items: IndexManifestItem[];
 }
 
 export default function App() {
   const reduceMotion = useReducedMotion();
   const { status: updateStatus, dismissUpdated } = useAppUpdate();
-  const [initialLoc, setInitialLoc] = useState<InitialLocation>(parseLocation);
+  const [initialLoc, setInitialLoc] = useState<InitialLocation>(() => parseLocation(YEARS));
   const [year, setYear] = useState(initialLoc.year);
-  const [yearData, setYearData] = useState<YearData | null>(null);
+  const [navState, setNavState] = useState<{ year: number; data: YearNavManifest } | null>(null);
+  const [monthsState, setMonthsState] = useState<YearMonthsState>(() => ({
+    year: initialLoc.year,
+    months: {},
+  }));
+  const [indexState, setIndexState] = useState<YearIndexState | null>(null);
+  const [indexLoading, setIndexLoading] = useState(false);
+  const [indexError, setIndexError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [indexOpen, setIndexOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const hasSyncedInitialUrl = useRef(false);
   const isPopStateRef = useRef(false);
+  const hasNavigatedRef = useRef(false);
   const pendingLocRef = useRef<InitialLocation | null>(initialLoc);
 
-  // ---- 연도별 데이터 지연 로드 ----
+  // ---- 연도별 네비게이션 매니페스트 + 초기 활성 월 청크 로드 ----
   useEffect(() => {
     let active = true;
     setLoadError(null);
-    loadYearData(year)
-      .then((data) => {
+    setIndexError(null);
+
+    loadYearNav(year)
+      .then(async (navData) => {
         if (!active) return;
-        setYearData(data);
+
+        const loc = pendingLocRef.current ?? {
+          year,
+          month: null,
+          seqInMonth: null,
+          legacyWeek: null,
+        };
+        pendingLocRef.current = null;
+        const resolved = resolveInitialIndexFromNav(navData, loc);
+
+        const initialItems =
+          navData.totalCount > 0 ? await loadMonthItems(year, resolved.month) : [];
+        if (!active) return;
+
+        setNavState({ year, data: navData });
+        setActiveIndex(resolved.index);
+        setMonthsState((prev) => {
+          const base = prev.year === year ? prev.months : {};
+          return {
+            year,
+            months: {
+              ...base,
+              [resolved.month]: initialItems,
+            },
+          };
+        });
       })
       .catch((err) => {
         if (!active) return;
         setLoadError(err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.');
       });
+
     return () => {
       active = false;
     };
   }, [year]);
 
-  const months = yearData?.months ?? [];
-  const allItems = useMemo(
-    () => (yearData ? buildChronicleStream(yearData.weeks, yearData.months) : []),
-    [yearData],
+  const nav = navState?.year === year ? navState.data : null;
+  const loadedMonths = useMemo(
+    () => (monthsState.year === year ? monthsState.months : {}),
+    [monthsState, year],
   );
+  const indexItems = indexState?.year === year ? indexState.items : [];
 
-  // 초기 URL 위치 해석
-  useEffect(() => {
-    if (allItems.length === 0 || !pendingLocRef.current) return;
-    const loc = pendingLocRef.current;
-    pendingLocRef.current = null;
-    setActiveIndex(resolveInitialIndex(allItems, loc));
-  }, [allItems]);
+  const months = nav?.months ?? [];
+  const totalCount = nav?.totalCount ?? 0;
+  const monthStartIndices = nav?.monthStartIndices ?? [];
 
-  const items = allItems;
-
-  const safeIndex = items.length > 0 ? Math.min(items.length - 1, Math.max(0, activeIndex)) : 0;
-  const activeItem = items[safeIndex];
-  const activeMonth = activeItem?.month ?? 1;
+  const safeIndex = totalCount > 0 ? Math.min(totalCount - 1, Math.max(0, activeIndex)) : 0;
+  const activeMonth = nav ? findMonthForIndex(nav, safeIndex) : 1;
   const activeMonthMeta = months[activeMonth - 1];
   const monthAccent = activeMonthMeta?.accentColor ?? '#e8e3d8';
 
-  const monthStartIndices = useMemo(() => {
-    const starts = new Array<number>(12).fill(-1);
-    for (let i = 0; i < items.length; i += 1) {
-      const m = items[i].month - 1;
-      if (m >= 0 && m < 12 && starts[m] === -1) starts[m] = i;
+  const itemsByIndex = useMemo(() => {
+    const map = new Map<number, StreamItem>();
+    for (const chunk of Object.values(loadedMonths)) {
+      if (!chunk) continue;
+      for (const item of chunk) {
+        map.set(item.index, item);
+      }
     }
-    return starts;
-  }, [items]);
+    return map;
+  }, [loadedMonths]);
+
+  const activeMonthItems = loadedMonths[activeMonth];
+  const activeItem = itemsByIndex.get(safeIndex);
+
+  // ---- 활성 월 온디맨드 로드 + 경계 4건 이내 인접 월 백그라운드 프리페치 ----
+  useEffect(() => {
+    if (!nav || totalCount === 0) return;
+    let active = true;
+
+    const ensureMonthLoaded = (targetMonth: number, isBlocking: boolean) => {
+      if (loadedMonths[targetMonth] !== undefined) return;
+      loadMonthItems(year, targetMonth)
+        .then((monthItems) => {
+          if (!active) return;
+          setMonthsState((prev) => {
+            if (prev.year !== year) return prev;
+            if (prev.months[targetMonth] !== undefined) return prev;
+            return {
+              year,
+              months: {
+                ...prev.months,
+                [targetMonth]: monthItems,
+              },
+            };
+          });
+        })
+        .catch((err) => {
+          if (!active || !isBlocking) return;
+          setLoadError(err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.');
+        });
+    };
+
+    ensureMonthLoaded(activeMonth, true);
+
+    // 콜드 스타트 시에는 목표 월만 가져오고, 사용자 이동 이후 월 경계 4건 이내에서 인접 월을 프리페치한다.
+    if (hasNavigatedRef.current) {
+      const monthStart = nav.monthStartIndices[activeMonth - 1] ?? -1;
+      const monthCount = nav.monthCounts[activeMonth - 1] ?? 0;
+      if (monthStart >= 0 && monthCount > 0) {
+        const distFromStart = safeIndex - monthStart;
+        const distFromEnd = monthStart + monthCount - 1 - safeIndex;
+        if (distFromStart <= EDGE_PREFETCH_RADIUS) {
+          const prevMonth = findAdjacentMonth(nav, activeMonth, -1);
+          if (prevMonth && prevMonth !== activeMonth) {
+            ensureMonthLoaded(prevMonth, false);
+          }
+        }
+        if (distFromEnd <= EDGE_PREFETCH_RADIUS) {
+          const nextMonth = findAdjacentMonth(nav, activeMonth, 1);
+          if (nextMonth && nextMonth !== activeMonth) {
+            ensureMonthLoaded(nextMonth, false);
+          }
+        }
+      }
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [year, nav, totalCount, safeIndex, activeMonth, loadedMonths]);
+
+  // ---- IndexOverlay 오픈 시에만 경량 인덱스 매니페스트 온디맨드 로드 ----
+  useEffect(() => {
+    if (!indexOpen) return;
+    if (indexState?.year === year) return;
+    let active = true;
+    setIndexLoading(true);
+    setIndexError(null);
+
+    loadYearIndex(year)
+      .then((items) => {
+        if (!active) return;
+        setIndexState({ year, items });
+        setIndexLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setIndexError(err instanceof Error ? err.message : '인덱스를 불러오지 못했습니다.');
+        setIndexLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [indexOpen, year, indexState]);
 
   const goToIndex = useCallback(
     (next: number) => {
-      if (items.length === 0) return;
-      const wrapped = ((next % items.length) + items.length) % items.length;
+      if (totalCount === 0) return;
+      hasNavigatedRef.current = true;
+      const wrapped = ((next % totalCount) + totalCount) % totalCount;
       setActiveIndex(wrapped);
       setLightboxOpen(false);
     },
-    [items.length],
+    [totalCount],
   );
 
   const handleStep = useCallback(
@@ -150,6 +232,7 @@ export default function App() {
   const handleYearChange = useCallback((nextYear: number) => {
     const loc: InitialLocation = { year: nextYear, month: null, seqInMonth: null, legacyWeek: null };
     pendingLocRef.current = loc;
+    hasNavigatedRef.current = true;
     setInitialLoc(loc);
     setYear(nextYear);
     setLightboxOpen(false);
@@ -159,28 +242,31 @@ export default function App() {
   // ---- 브라우저 뒤로가기/앞으로가기(popstate) 동기화 ----
   useEffect(() => {
     const onPopState = () => {
-      const loc = parseLocation();
+      const loc = parseLocation(YEARS);
       isPopStateRef.current = true;
+      hasNavigatedRef.current = true;
       setInitialLoc(loc);
       setLightboxOpen(false);
       setIndexOpen(false);
       if (loc.year !== year) {
         pendingLocRef.current = loc;
         setYear(loc.year);
-      } else if (allItems.length > 0) {
-        setActiveIndex(resolveInitialIndex(allItems, loc));
+      } else if (nav && nav.totalCount > 0) {
+        setActiveIndex(resolveInitialIndexFromNav(nav, loc).index);
       }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [year, allItems]);
+  }, [year, nav]);
 
   // ---- URL, canonical, title 동기화 (`/{year}/{MM}/{NN}`) ----
   useEffect(() => {
-    if (!activeItem || allItems.length === 0) return;
+    if (!activeItem || !activeMonthItems || totalCount === 0) return;
     const monthStr = String(activeItem.month).padStart(2, '0');
-    const monthGroup = allItems.filter((it) => it.month === activeItem.month);
-    const seqInMonth = Math.max(1, monthGroup.findIndex((it) => it.issue.id === activeItem.issue.id) + 1);
+    const seqInMonth = Math.max(
+      1,
+      activeMonthItems.findIndex((it) => it.issue.id === activeItem.issue.id) + 1,
+    );
     const path = `/${year}/${monthStr}/${String(seqInMonth).padStart(2, '0')}`;
     document.title = `${activeItem.month}월 · ${formatDisplayDate(activeItem.issue.date)} — TOTW | Turn of the World`;
 
@@ -203,7 +289,7 @@ export default function App() {
     } catch {
       // history API 제한 환경 무시
     }
-  }, [year, activeItem, allItems, initialLoc]);
+  }, [year, activeItem, activeMonthItems, totalCount, initialLoc]);
 
   const toggleLightbox = useCallback(() => {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
@@ -215,12 +301,12 @@ export default function App() {
   }, []);
 
   // ---- 전후 4건 이미지 프리로드 ----
-  useImagePreload(items, safeIndex, 4);
+  useImagePreload(itemsByIndex, totalCount, safeIndex, 4);
 
   // ---- 휠·키보드·스와이프 통합 ----
   useWeekNavigation({
     activeIndex: safeIndex,
-    totalCount: items.length,
+    totalCount,
     month: activeMonth,
     monthStartIndices,
     isOverlayOpen: indexOpen || lightboxOpen || !activeItem,
@@ -246,7 +332,7 @@ export default function App() {
     );
   }
 
-  if (!yearData || allItems.length === 0) {
+  if (!nav || totalCount === 0) {
     return (
       <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper" aria-busy="true">
         <header className="shrink-0 border-b border-white/10 bg-ink">
@@ -284,7 +370,7 @@ export default function App() {
         activeMonth={activeMonth}
         monthStartIndices={monthStartIndices}
         activeIndex={safeIndex}
-        totalCount={items.length}
+        totalCount={totalCount}
         onYearChange={handleYearChange}
         onSelectMonth={goToIndex}
         onStep={handleStep}
@@ -294,7 +380,7 @@ export default function App() {
       />
 
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-3">
-        {activeItem && (
+        {activeItem ? (
           <FocusIssueStage
             issue={activeItem.issue}
             monthLabel={`${activeMonth}월`}
@@ -304,12 +390,23 @@ export default function App() {
             onCloseLightbox={() => setLightboxOpen(false)}
             reduceMotion={reduceMotion}
           />
+        ) : (
+          <div className="flex min-h-0 flex-1 items-center justify-center rounded-2xl bg-panel ring-1 ring-white/10">
+            <div className="flex flex-col items-center gap-2 text-paper-dim">
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
+              <span className="font-mono text-xs">{activeMonth}월 사건 불러오는 중…</span>
+            </div>
+          </div>
         )}
       </main>
 
       <IndexOverlay
         open={indexOpen}
-        items={items}
+        items={indexItems}
+        loading={indexLoading}
+        error={indexError}
+        totalCount={totalCount}
+        monthCounts={nav.monthCounts}
         months={months}
         activeId={activeItem?.issue.id ?? null}
         activeMonth={activeMonth}

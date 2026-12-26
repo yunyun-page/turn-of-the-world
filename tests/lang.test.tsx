@@ -12,8 +12,7 @@ import {
   isValidBcp47,
   resolveContentLang,
 } from '../src/lib/lang';
-import type { StreamItem } from '../src/lib/chronicleStream';
-import type { IssueItem, MonthMeta } from '../src/types/chronicle';
+import type { IndexManifestItem, IssueItem, MonthMeta } from '../src/types/chronicle';
 
 const ENGLISH_ISSUE: IssueItem = {
   id: '2026-w01-01',
@@ -203,9 +202,32 @@ test('FocusIssueStage falls back to detectContentLang when issue.lang is omitted
 });
 
 test('IndexOverlay sets lang="en" on English headlines and images, omits on Korean entries', () => {
-  const items: StreamItem[] = [
-    { index: 0, month: 1, week: 1, weekCode: 'W01', issue: ENGLISH_ISSUE },
-    { index: 1, month: 12, week: 53, weekCode: 'W53', issue: KOREAN_ISSUE },
+  const items: IndexManifestItem[] = [
+    {
+      index: 0,
+      id: ENGLISH_ISSUE.id,
+      month: 1,
+      date: ENGLISH_ISSUE.date,
+      category: ENGLISH_ISSUE.category,
+      lang: ENGLISH_ISSUE.lang,
+      headline: ENGLISH_ISSUE.headline,
+      image: ENGLISH_ISSUE.image
+        ? {
+            src: ENGLISH_ISSUE.image.src,
+            alt: ENGLISH_ISSUE.image.alt,
+            lang: ENGLISH_ISSUE.image.lang,
+          }
+        : undefined,
+    },
+    {
+      index: 1,
+      id: KOREAN_ISSUE.id,
+      month: 12,
+      date: KOREAN_ISSUE.date,
+      category: KOREAN_ISSUE.category,
+      lang: KOREAN_ISSUE.lang,
+      headline: KOREAN_ISSUE.headline,
+    },
   ];
 
   const html = renderToStaticMarkup(
