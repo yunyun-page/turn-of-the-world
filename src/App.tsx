@@ -312,6 +312,18 @@ export default function App() {
     }
   }, []);
 
+  const handleSelectIndexFromOverlay = useCallback(
+    (idx: number) => {
+      goToIndex(idx);
+      setIndexOpen(false);
+    },
+    [goToIndex],
+  );
+
+  const handleCloseIndex = useCallback(() => {
+    setIndexOpen(false);
+  }, []);
+
   // ---- 히어로 준비 이후 유휴 시간 전후 2건 이미지 프리로드 ----
   useImagePreload(itemsByIndex, totalCount, safeIndex, {
     heroReady: isHeroReady,
@@ -426,11 +438,8 @@ export default function App() {
         months={months}
         activeId={activeItem?.issue.id ?? null}
         activeMonth={activeMonth}
-        onSelectIndex={(idx) => {
-          goToIndex(idx);
-          setIndexOpen(false);
-        }}
-        onClose={() => setIndexOpen(false)}
+        onSelectIndex={handleSelectIndexFromOverlay}
+        onClose={handleCloseIndex}
         reduceMotion={reduceMotion}
       />
     </div>

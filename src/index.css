@@ -271,3 +271,12 @@ select.totw-select::picker-icon {
   background: rgb(255 255 255 / 0.25);
   border-radius: 9999px;
 }
+
+/* 인덱스 오버레이 월별 섹션: 화면 밖 레이아웃·페인트 지연 */
+.index-month-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+.index-jumping .index-month-section {
+  content-visibility: visible;
+}
