@@ -7,10 +7,11 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "verify-data": "tsx scripts/verify-data.ts",
+    "verify-bundle": "tsx scripts/verify-bundle.ts",
     "test:unit": "tsx --tsconfig tsconfig.json --test scripts/verify-data.test.ts tests/*.test.tsx",
     "test:collector": "tsx --test scripts/collect-images.test.ts",
     "test": "npm run typecheck && npm run verify-data && npm run test:unit && npm run test:collector",
-    "build:bundle": "vite build",
+    "build:bundle": "vite build && npm run verify-bundle",
     "build": "npm run typecheck && npm run build:bundle",
     "preview": "vite preview",
     "sitemap": "tsx scripts/generate-sitemap.ts",
@@ -18,7 +19,6 @@
     "optimize-images": "tsx scripts/optimize-images.ts"
   },
   "dependencies": {
-    "framer-motion": "^12.23.0",
     "lucide-react": "^0.525.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

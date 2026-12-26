@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { TopBar } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { IndexOverlay } from './components/IndexOverlay';
 import { UpdateBanner } from './components/UpdateBanner';
 import { useAppUpdate } from './hooks/useAppUpdate';
+import { useReducedMotion } from './hooks/useReducedMotion';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload } from './hooks/useImagePreload';
 import { YEARS, loadYearData, type YearData } from './data';
@@ -70,7 +70,7 @@ function resolveInitialIndex(items: StreamItem[], loc: InitialLocation): number 
 }
 
 export default function App() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const { status: updateStatus, dismissUpdated } = useAppUpdate();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(parseLocation);
   const [year, setYear] = useState(initialLoc.year);

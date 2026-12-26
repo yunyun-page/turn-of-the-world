@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Link2, X } from 'lucide-react';
+import { usePresence } from '../hooks/usePresence';
 import { CATEGORY_META } from '../lib/category';
 import { formatDisplayDate } from '../lib/chronicleStream';
 import { buildHeroSrcSet, HERO_IMAGE_SIZES } from '../lib/responsiveImage';
 import { resolveContentLang } from '../lib/lang';
 import type { IssueItem } from '../types/chronicle';
 import { LocalizedText } from './LocalizedText';
-
-const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 interface FocusIssueStageProps {
   issue: IssueItem;
@@ -53,20 +51,20 @@ export function FocusIssueStage({
   const displayDate = formatDisplayDate(issue.date);
   const imageAltLang = image ? resolveContentLang(image.lang ?? issue.lang, image.alt) : undefined;
   const imageCaptionExplicitLang = image?.lang ?? issue.lang;
+  const lightboxVisible = Boolean(lightboxOpen && showImage && image);
+  const lightboxExitMs = reduceMotion ? 60 : 120;
+  const lightboxPresence = usePresence(lightboxVisible, lightboxExitMs);
 
   return (
     <section
       aria-label="포커스 이슈"
       className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10"
     >
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div
-          key={issue.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.06 : 0.14, ease: EASE_OUT } }}
-          exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.04 : 0.08, ease: EASE_OUT } }}
-          className="totw-focus-inner absolute inset-0 flex min-h-0 flex-col overflow-hidden"
-        >
+      <div
+        key={issue.id}
+        style={{ animationDuration: reduceMotion ? '60ms' : '140ms' }}
+        className="totw-focus-inner totw-fade-in absolute inset-0 flex min-h-0 flex-col overflow-hidden"
+      >
           {/* 단일 고가시성 날짜 스탬프 (데스크톱·모바일 동일 좌상단) */}
           <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex max-w-[calc(100%-5rem)] items-center gap-2 rounded-xl bg-ink/75 px-3 py-1.5 shadow-lg backdrop-blur-md ring-1 ring-white/15 sm:left-5 sm:top-5 sm:gap-2.5 sm:px-3.5 sm:py-2">
             <span
@@ -240,76 +238,75 @@ export function FocusIssueStage({
               </div>
             </div>
           </div>
-        </motion.div>
-      </AnimatePresence>
+        </div>
 
       {/* 라이트박스 */}
-      <AnimatePresence>
-        {lightboxOpen && showImage && image && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.18, ease: EASE_OUT } }}
-            exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.12, ease: EASE_OUT } }}
-            className="fixed inset-0 z-50 flex flex-col bg-black/92 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-label="사진 크게 보기"
-            onClick={onCloseLightbox}
-          >
-            <div className="flex h-14 shrink-0 items-center justify-between px-4">
-              <span className="truncate font-mono text-xs tracking-wider text-white/60">
-                {displayDate} · {meta.label}
-              </span>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={onCloseLightbox}
-                aria-label="닫기 (Esc)"
-                className="pressable-sm rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
-              <motion.img
-                src={image.src}
-                alt={image.alt}
-                lang={imageAltLang}
-                initial={reduceMotion ? undefined : { scale: 0.96, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.2, ease: EASE_OUT }}
-                className="max-h-full max-w-full object-contain"
+      {lightboxPresence.isMounted && showImage && image && (
+        <div
+          onAnimationEnd={lightboxPresence.handleAnimationEnd}
+          style={{
+            animationDuration: lightboxPresence.isExiting
+              ? `${lightboxExitMs}ms`
+              : `${reduceMotion ? 80 : 180}ms`,
+          }}
+          className={`fixed inset-0 z-50 flex flex-col bg-black/92 backdrop-blur-sm ${
+            lightboxPresence.isExiting ? 'totw-fade-out pointer-events-none' : 'totw-fade-in'
+          }`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="사진 크게 보기"
+          onClick={onCloseLightbox}
+        >
+          <div className="flex h-14 shrink-0 items-center justify-between px-4">
+            <span className="truncate font-mono text-xs tracking-wider text-white/60">
+              {displayDate} · {meta.label}
+            </span>
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={onCloseLightbox}
+              aria-label="닫기 (Esc)"
+              className="pressable-sm rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
+            <img
+              src={image.src}
+              alt={image.alt}
+              lang={imageAltLang}
+              className={`max-h-full max-w-full object-contain ${reduceMotion ? '' : 'totw-scale-in'}`}
+              onClick={(e) => e.stopPropagation()}
+              draggable={false}
+            />
+          </div>
+          <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
+            <LocalizedText
+              as="p"
+              lang={imageCaptionExplicitLang}
+              text={image.caption}
+              className="truncate text-sm font-medium text-white"
+              title={image.caption}
+            >
+              {image.caption}
+            </LocalizedText>
+            <p className="truncate text-xs text-white/65">
+              {image.credit} · {image.license}
+              {' · '}
+              <a
+                href={image.sourceUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="rounded underline underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
                 onClick={(e) => e.stopPropagation()}
-                draggable={false}
-              />
-            </div>
-            <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
-              <LocalizedText
-                as="p"
-                lang={imageCaptionExplicitLang}
-                text={image.caption}
-                className="truncate text-sm font-medium text-white"
-                title={image.caption}
               >
-                {image.caption}
-              </LocalizedText>
-              <p className="truncate text-xs text-white/65">
-                {image.credit} · {image.license}
-                {' · '}
-                <a
-                  href={image.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="rounded underline underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  원본 사진 페이지
-                </a>
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                원본 사진 페이지
+              </a>
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

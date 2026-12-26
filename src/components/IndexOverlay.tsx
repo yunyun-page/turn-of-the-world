@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { usePresence } from '../hooks/usePresence';
 import { CATEGORY_META } from '../lib/category';
 import { formatShortDate, type StreamItem } from '../lib/chronicleStream';
 import { buildThumbnailSrcSet, getImageVariantSrc, THUMBNAIL_IMAGE_SIZES } from '../lib/responsiveImage';
 import { resolveContentLang } from '../lib/lang';
 import type { MonthMeta } from '../types/chronicle';
 import { LocalizedText } from './LocalizedText';
-
-const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 interface IndexOverlayProps {
   open: boolean;
@@ -46,6 +44,9 @@ export function IndexOverlay({
     }
   }, [open]);
 
+  const exitMs = reduceMotion ? 60 : 120;
+  const presence = usePresence(open, exitMs);
+
   const jumpToMonthSection = (month: number) => {
     const target = scrollContainerRef.current?.querySelector(`#index-month-${month}`);
     if (target) {
@@ -53,18 +54,23 @@ export function IndexOverlay({
     }
   };
 
+  if (!presence.isMounted) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: reduceMotion ? 0.08 : 0.18, ease: EASE_OUT } }}
-          exit={{ opacity: 0, transition: { duration: reduceMotion ? 0.06 : 0.12, ease: EASE_OUT } }}
-          className="fixed inset-0 z-40 flex flex-col bg-ink/98 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-label="전체 연대기 인덱스"
-        >
+    <div
+      onAnimationEnd={presence.handleAnimationEnd}
+      style={{
+        animationDuration: presence.isExiting
+          ? `${exitMs}ms`
+          : `${reduceMotion ? 80 : 180}ms`,
+      }}
+      className={`fixed inset-0 z-40 flex flex-col bg-ink/98 backdrop-blur-md ${
+        presence.isExiting ? 'totw-fade-out pointer-events-none' : 'totw-fade-in'
+      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="전체 연대기 인덱스"
+    >
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-4">
             <div className="flex min-w-0 items-baseline gap-2">
               <h2 className="font-display text-base font-bold text-paper">전체 연대기 인덱스</h2>
@@ -212,8 +218,6 @@ export function IndexOverlay({
           <div className="shrink-0 border-t border-white/10 px-4 py-2 text-center text-[11px] text-paper-dim">
             사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
   );
 }
