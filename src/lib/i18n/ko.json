@@ -1,0 +1,127 @@
+{
+  "app": {
+    "name": "TOTW — Turn of the World",
+    "skipToContent": "본문으로 건너뛰기"
+  },
+  "nav": {
+    "monthsLabel": "월별 이동",
+    "yearSelect": "연도 선택",
+    "prevIssue": "이전 사건",
+    "nextIssue": "다음 사건",
+    "prevIssueTitle": "이전 사건 (←)",
+    "nextIssueTitle": "다음 사건 (→)",
+    "monthJumpLabel": "{month}월 첫 사건으로 이동",
+    "monthEmptyTitle": "{month}월 (등록된 사건 없음)",
+    "monthThemeTitle": "{month}월 · {theme}",
+    "shortcutsToggleLabel": "키보드 단축키 (G, F)",
+    "shortcutsOnTitle": "단축키 켜짐 (G: 인덱스, F: 사진 확대) — 클릭하여 끄기",
+    "shortcutsOffTitle": "단축키 꺼짐 (G, F 비활성) — 클릭하여 켜기",
+    "indexOpenLabel": "전체 연대기 인덱스 열기",
+    "indexTitleShort": "전체 인덱스",
+    "indexTitleShortcut": "전체 인덱스 (G)",
+    "autoPlayStart": "자동 재생 시작",
+    "autoPlayPause": "자동 재생 일시정지",
+    "autoPlayStartTitle": "자동 재생 (Space)",
+    "autoPlayPauseTitle": "자동 재생 일시정지 (Space)",
+    "shareLabel": "현재 사건 링크 공유",
+    "shareTitle": "현재 사건 링크 공유",
+    "shareUnavailable": "공유할 사건이 없습니다",
+    "scrubberLabel": "연대기 사건 스크러버",
+    "scrubberTitle": "{current}/{total} — 드래그하여 사건 이동",
+    "stepCounter": "{current}/{total}"
+  },
+  "status": {
+    "loadingChronicle": "{year}년 연대기 불러오는 중…",
+    "loadErrorTitle": "데이터를 불러올 수 없습니다",
+    "reload": "새로고침",
+    "announceLoading": "{year}년 연대기 불러오는 중",
+    "announceLoaded": "{year}년 연대기 불러옴. {detail}",
+    "announceLoadFailed": "데이터를 불러올 수 없습니다. {message}",
+    "announceUpdateApplying": "새 버전 적용 중 · 캐시 정리 후 새로고침합니다",
+    "announceUpdated": "최신 버전으로 업데이트되었습니다",
+    "announceShareCopied": "링크를 복사했습니다",
+    "announceShared": "공유했습니다",
+    "announceShareUrl": "공유 URL: {url}",
+    "announceAnnouncement": "{month}월, {date}, {headline}, {position}/{total}",
+    "emptyYearTitle": "{year}년 등록된 사건이 없습니다",
+    "emptyYearBody": "아직 해당 연도의 연대기 데이터가 준비되지 않았습니다. 다른 연도를 선택해 주세요."
+  },
+  "a11y": {
+    "shortcutsOn": "TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, Home과 End로 처음·마지막 사건 이동, Space로 자동 재생, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.",
+    "shortcutsOff": "TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, Home과 End로 처음·마지막 사건 이동, Space로 자동 재생을 할 수 있습니다. 단일 키 단축키(G, F)는 꺼져 있습니다."
+  },
+  "focus": {
+    "sectionLabel": "포커스 이슈",
+    "imagePreparing": "이 이슈의 공식 자유 라이선스 사진은 아직 준비되지 않았습니다.",
+    "zoomButtonLabel": "사진 크게 보기",
+    "zoomButtonTitle": "사진 크게 보기 (F)",
+    "zoomButtonText": "크게 보기",
+    "originalLink": "원본",
+    "originalPhotoLink": "원본 사진",
+    "sourcesLabel": "출처",
+    "sourcesPending": "출처 정리 중",
+    "lightboxLabel": "사진 크게 보기",
+    "lightboxCloseLabel": "닫기 (Esc)",
+    "lightboxOriginalPage": "원본 사진 페이지",
+    "sensitiveWarning": "충격적이거나 민감한 사진이 포함되어 있습니다",
+    "sensitiveReveal": "사진 표시하기",
+    "sensitiveHide": "사진 가리기"
+  },
+  "index": {
+    "title": "전체 연대기 인덱스",
+    "totalCount": "전체 {count}건",
+    "searchLabel": "연대기 검색",
+    "searchPlaceholder": "헤드라인·날짜·카테고리 검색",
+    "searchClear": "검색어 지우기",
+    "closeLabel": "닫기 (Esc)",
+    "monthJump": "{month}월 {count}",
+    "categoryLabel": "카테고리",
+    "categoryAll": "전체",
+    "loading": "전체 인덱스 불러오는 중…",
+    "emptyFilter": "조건에 맞는 사건이 없습니다.",
+    "clearFilters": "필터 지우기",
+    "resultSummary": "검색 결과 {count}건",
+    "monthHeading": "{month}월",
+    "monthCount": "{count}건",
+    "footer": "사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)"
+  },
+  "update": {
+    "regionLabel": "앱 업데이트 알림",
+    "updatingBadge": "UPDATE",
+    "updatedBadge": "UPDATED",
+    "availableHeadline": "새 버전이 있습니다",
+    "applying": "새 버전 적용 중 · 캐시 정리 후 새로고침합니다",
+    "updated": "최신 버전으로 업데이트되었습니다",
+    "applyNow": "지금 업데이트",
+    "later": "나중에",
+    "dismissLabel": "업데이트 안내 닫기"
+  },
+  "tour": {
+    "label": "TOTW 사용 안내",
+    "progress": "사용 안내 {step}/{total}",
+    "close": "사용 안내 닫기",
+    "skip": "건너뛰기",
+    "next": "다음",
+    "start": "시작하기",
+    "steps": [
+      {
+        "title": "한 화면에 한 사건씩",
+        "body": "←/→ 방향키, 마우스 휠, 모바일 스와이프로 전 세계 주요 사건을 날짜순으로 넘겨보세요. ↑/↓로 월을 건너뛰고 Home/End로 처음과 끝으로 이동합니다."
+      },
+      {
+        "title": "월별·전체 연대기 탐색",
+        "body": "상단 월 버튼으로 바로 이동하고, G 키나 인덱스 버튼으로 1년 전체 사건을 검색·카테고리 필터와 함께 한눈에 볼 수 있습니다."
+      },
+      {
+        "title": "사진 확대와 자동 재생",
+        "body": "F 키로 사진을 크게 보고, Space로 슬라이드쇼를 시작할 수 있습니다. 상단 버튼으로 단축키(G, F)를 끌 수도 있습니다."
+      }
+    ]
+  },
+  "error": {
+    "boundaryTitle": "화면을 표시하는 중 문제가 발생했습니다",
+    "boundaryUnknown": "알 수 없는 오류가 발생했습니다.",
+    "reload": "새로고침",
+    "report": "문제 제보"
+  }
+}

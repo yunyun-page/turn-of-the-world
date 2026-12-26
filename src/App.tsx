@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TopBar } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { IndexOverlay } from './components/IndexOverlay';
+import { EmptyState } from './components/EmptyState';
+import { OnboardingTour } from './components/OnboardingTour';
 import { UpdateBanner } from './components/UpdateBanner';
 import { LiveAnnouncer } from './components/LiveAnnouncer';
 import { useAppUpdate } from './hooks/useAppUpdate';
@@ -26,6 +28,7 @@ import type { IndexManifestItem, YearNavManifest } from './types/chronicle';
 const EDGE_PREFETCH_RADIUS = 4;
 const SHORTCUTS_PREF_KEY = 'totw-pref:shortcuts-enabled';
 const ISSUE_ANNOUNCE_DEBOUNCE_MS = 200;
+const AUTO_PLAY_INTERVAL_MS = 4000;
 
 function formatIssueAnnouncement(item: StreamItem, index: number, totalCount: number): string {
   return `${item.month}월, ${formatDisplayDate(item.issue.date)}, ${item.issue.headline}, ${index + 1}/${totalCount}`;
@@ -68,6 +71,8 @@ export default function App() {
   const [readyIssueId, setReadyIssueId] = useState<string | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [shareMessage, setShareMessage] = useState<string | null>(null);
   const [shortcutsEnabled, setShortcutsEnabled] = useState<boolean>(readShortcutsEnabled);
   const hasSyncedInitialUrl = useRef(false);
   const isPopStateRef = useRef(false);
@@ -195,8 +200,14 @@ export default function App() {
           });
         })
         .catch((err) => {
-          if (!active || !isBlocking) return;
-          setLoadError(err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.');
+          if (!active) return;
+          const message = err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.';
+          if (isBlocking) {
+            setLoadError(message);
+            return;
+          }
+          // 비차단 프리페치 실패: 사용자 흐름은 유지하되 관측성 로그
+          console.warn(`[totw] prefetch month ${targetMonth} failed: ${message}`);
         });
     };
 
@@ -228,6 +239,28 @@ export default function App() {
       active = false;
     };
   }, [year, nav, totalCount, safeIndex, activeMonth, loadedMonths]);
+
+  // ---- 월 청크 메모리 상한: 활성 월 기준 순환거리 4개월 초과분은 해제(재방문 시 재로드) ----
+  useEffect(() => {
+    const keys = Object.keys(loadedMonths).map(Number);
+    if (keys.length <= 9) return;
+    const keep = new Set<number>();
+    for (const m of keys) {
+      const raw = Math.abs(m - activeMonth);
+      const dist = Math.min(raw, 12 - raw);
+      if (dist <= 4) keep.add(m);
+    }
+    if (keep.size === keys.length) return;
+    setMonthsState((prev) => {
+      if (prev.year !== year) return prev;
+      const next: Partial<Record<number, StreamItem[]>> = {};
+      for (const m of keep) {
+        const chunk = prev.months[m];
+        if (chunk) next[m] = chunk;
+      }
+      return { year, months: next };
+    });
+  }, [loadedMonths, activeMonth, year]);
 
   // ---- IndexOverlay 오픈 시에만 경량 인덱스 매니페스트 온디맨드 로드 ----
   useEffect(() => {
@@ -290,9 +323,32 @@ export default function App() {
     hasNavigatedRef.current = true;
     setInitialLoc(loc);
     setYear(nextYear);
+    setMonthsState({ year: nextYear, months: {} });
+    setIndexState(null);
+    setAutoPlay(false);
     setLightboxOpen(false);
     setIndexOpen(false);
   }, []);
+
+  const handleToggleAutoPlay = useCallback(() => {
+    setAutoPlay((prev) => !prev);
+  }, []);
+
+  const scrubToIndex = useCallback(
+    (index: number) => {
+      goToIndex(index);
+    },
+    [goToIndex],
+  );
+
+  // ---- 자동 재생(슬라이드쇼): 오버레이가 닫혀 있을 때만 4초 간격으로 다음 사건으로 이동 ----
+  useEffect(() => {
+    if (!autoPlay || totalCount <= 1 || indexOpen || lightboxOpen) return;
+    const timer = window.setTimeout(() => {
+      goToIndex(safeIndex + 1);
+    }, AUTO_PLAY_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [autoPlay, totalCount, indexOpen, lightboxOpen, safeIndex, goToIndex]);
 
   // ---- 브라우저 뒤로가기/앞으로가기(popstate) 동기화 ----
   useEffect(() => {
@@ -357,6 +413,53 @@ export default function App() {
     if (activeItem?.issue.image) setLightboxOpen(true);
   }, [activeItem]);
 
+  const shareUrl = useMemo(() => {
+    if (!activeItem || !activeMonthItems || totalCount === 0) return null;
+    try {
+      const monthStr = String(activeItem.month).padStart(2, '0');
+      const seqInMonth = Math.max(
+        1,
+        activeMonthItems.findIndex((it) => it.issue.id === activeItem.issue.id) + 1,
+      );
+      return `https://turn-of-the-world.pages.dev/${year}/${monthStr}/${String(seqInMonth).padStart(2, '0')}`;
+    } catch {
+      return null;
+    }
+  }, [activeItem, activeMonthItems, totalCount, year]);
+
+  // 공유 안내 메시지는 2.5초 후 자동 해제
+  useEffect(() => {
+    if (!shareMessage) return;
+    const timer = window.setTimeout(() => setShareMessage(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [shareMessage]);
+
+  const handleShare = useCallback(() => {
+    if (!shareUrl) return;
+    const title = activeItem
+      ? `${activeItem.month}월 · ${formatDisplayDate(activeItem.issue.date)} — TOTW | Turn of the World`
+      : 'TOTW — Turn of the World';
+    const share = async () => {
+      try {
+        if (typeof navigator.share === 'function') {
+          await navigator.share({ title, url: shareUrl });
+          setShareMessage('공유했습니다');
+          return;
+        }
+      } catch (err) {
+        // 사용자가 공유 시트를 닫은 경우는 조용히 무시
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareMessage('링크를 복사했습니다');
+      } catch {
+        setShareMessage('공유 URL: ' + shareUrl);
+      }
+    };
+    void share();
+  }, [shareUrl, activeItem]);
+
   const toggleLightbox = useCallback(() => {
     if (activeItem?.issue.image) setLightboxOpen((v) => !v);
   }, [activeItem]);
@@ -372,6 +475,7 @@ export default function App() {
   const closeOverlays = useCallback(() => {
     setIndexOpen(false);
     setLightboxOpen(false);
+    setAutoPlay(false);
   }, []);
 
   const handleToggleShortcuts = useCallback(() => {
@@ -423,6 +527,7 @@ export default function App() {
     onToggleIndex: handleToggleIndex,
     onToggleLightbox: toggleLightbox,
     onCloseOverlays: closeOverlays,
+    onToggleAutoPlay: handleToggleAutoPlay,
   });
 
   const isReady = Boolean(nav && totalCount > 0 && activeItem);
@@ -430,7 +535,7 @@ export default function App() {
   return (
     <div
       className="flex min-h-dvh flex-col bg-ink font-sans text-paper"
-      aria-busy={!isReady && !loadError || undefined}
+      aria-busy={(!isReady && !loadError) || undefined}
     >
       <a
         href="#main-content"
@@ -452,10 +557,12 @@ export default function App() {
         reduceMotion={reduceMotion}
       />
 
+      <OnboardingTour />
+
       <p className="sr-only">
         {shortcutsEnabled
-          ? 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.'
-          : 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동을 할 수 있습니다. 단일 키 단축키(G, F)는 꺼져 있습니다.'}
+          ? 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, Home과 End로 처음·마지막 사건 이동, Space로 자동 재생, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.'
+          : 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, Home과 End로 처음·마지막 사건 이동, Space로 자동 재생을 할 수 있습니다. 단일 키 단축키(G, F)는 꺼져 있습니다.'}
       </p>
 
       {isReady ? (
@@ -475,6 +582,12 @@ export default function App() {
           shortcutsEnabled={shortcutsEnabled}
           onToggleShortcuts={handleToggleShortcuts}
           reduceMotion={reduceMotion}
+          autoPlay={autoPlay}
+          onToggleAutoPlay={handleToggleAutoPlay}
+          shareUrl={shareUrl}
+          onShare={handleShare}
+          shareMessage={shareMessage}
+          onScrub={scrubToIndex}
         />
       ) : (
         <header className="shrink-0 border-b border-white/10 bg-ink/95 backdrop-blur-md">
@@ -502,6 +615,8 @@ export default function App() {
               새로고침
             </button>
           </div>
+        ) : nav && totalCount === 0 ? (
+          <EmptyState year={year} />
         ) : !isReady || !activeItem ? (
           <div className="flex flex-1 items-center justify-center p-4">
             <div className="flex flex-col items-center gap-2 text-paper-dim">

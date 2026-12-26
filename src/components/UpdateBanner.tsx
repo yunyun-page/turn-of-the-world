@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { type UpdateStatus } from '../hooks/useAppUpdate';
 import { LocalizedText } from './LocalizedText';
 import { usePresence } from '../hooks/usePresence';
+import { t } from '../lib/i18n';
 
 interface UpdateBannerProps {
   status: UpdateStatus;
@@ -46,7 +47,7 @@ export const UpdateBanner = memo(function UpdateBanner({
   return (
     <div
       role="region"
-      aria-label="앱 업데이트 알림"
+      aria-label={t('update.regionLabel')}
       onAnimationEnd={presence.handleAnimationEnd}
       style={{
         animationDuration: presence.isExiting
@@ -67,7 +68,7 @@ export const UpdateBanner = memo(function UpdateBanner({
           </span>
           <span className="hidden h-3.5 w-px shrink-0 bg-outline-variant sm:block" aria-hidden="true" />
           <span className="min-w-0 truncate text-xs font-medium text-paper sm:text-[13px]">
-            새 버전이 있습니다
+            {t('update.availableHeadline')}
           </span>
           <div className="flex shrink-0 items-center gap-1.5">
             <button
@@ -75,14 +76,14 @@ export const UpdateBanner = memo(function UpdateBanner({
               onClick={onApplyUpdate}
               className="pressable-sm rounded-lg bg-paper px-2.5 py-1 text-xs font-semibold text-ink transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-1 focus-visible:ring-offset-ink"
             >
-              지금 업데이트
+              {t('update.applyNow')}
             </button>
             <button
               type="button"
               onClick={onDeferUpdate}
               className="pressable-sm rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-paper-dim ring-1 ring-outline transition hover:bg-white/10 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-1 focus-visible:ring-offset-ink"
             >
-              나중에
+              {t('update.later')}
             </button>
           </div>
         </>
@@ -94,11 +95,11 @@ export const UpdateBanner = memo(function UpdateBanner({
               style={{ backgroundColor: accentColor }}
               aria-hidden="true"
             />
-            <LocalizedText lang="en">UPDATE</LocalizedText>
+            <LocalizedText lang="en">{t('update.updatingBadge')}</LocalizedText>
           </span>
           <span className="h-3.5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
           <span className="truncate text-xs font-medium text-paper-dim sm:text-[13px]">
-            새 버전 적용 중 · 캐시 정리 후 새로고침합니다
+            {t('update.applying')}
           </span>
         </>
       ) : (
@@ -109,16 +110,16 @@ export const UpdateBanner = memo(function UpdateBanner({
               style={{ backgroundColor: accentColor }}
               aria-hidden="true"
             />
-            <LocalizedText lang="en">UPDATED</LocalizedText>
+            <LocalizedText lang="en">{t('update.updatedBadge')}</LocalizedText>
           </span>
           <span className="h-3.5 w-px shrink-0 bg-outline-variant" aria-hidden="true" />
           <span className="truncate text-xs font-medium text-paper sm:text-[13px]">
-            최신 버전으로 업데이트되었습니다
+            {t('update.updated')}
           </span>
           <button
             type="button"
             onClick={onDismiss}
-            aria-label="업데이트 안내 닫기"
+            aria-label={t('update.dismissLabel')}
             className="pressable-sm -mr-1 ml-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-paper-dim transition hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />

@@ -51,6 +51,9 @@ export function buildChronicleStream(weeks: WeekEntry[], months: MonthMeta[]): S
   raw.sort((a, b) => {
     const byDate = a.issue.date.localeCompare(b.issue.date);
     if (byDate !== 0) return byDate;
+    // 같은 날짜면 기간 이벤트(더 긴 span) 우선, 그다음 id 안정 정렬
+    const spanDiff = eventSpanDays(b.issue.date, b.issue.endDate) - eventSpanDays(a.issue.date, a.issue.endDate);
+    if (spanDiff !== 0) return spanDiff;
     return a.issue.id.localeCompare(b.issue.id);
   });
 
@@ -90,6 +93,27 @@ export function resolveInitialIndex(
 /** "2026-11-15" -> "2026.11.15" */
 export function formatDisplayDate(isoDate: string): string {
   return isoDate.replace(/-/g, '.');
+}
+
+/**
+ * 시작일~종료일 기간 라벨: 같은 해면 "2026.03.01 – 03.14", 아니면 양끝 연도 표기.
+ * endDate가 없거나 date보다 앞서면 date만 표시한다.
+ */
+export function formatDateRange(date: string, endDate?: string): string {
+  if (!endDate || endDate <= date) return formatDisplayDate(date);
+  if (endDate.slice(0, 4) === date.slice(0, 4)) {
+    return `${formatDisplayDate(date)} – ${endDate.slice(5).replace(/-/g, '.')}`;
+  }
+  return `${formatDisplayDate(date)} – ${formatDisplayDate(endDate)}`;
+}
+
+/** 이벤트가 속한 기간의 일수(단일 사건=1, 기간 이벤트=포함 일수) */
+export function eventSpanDays(date: string, endDate?: string): number {
+  if (!endDate || endDate <= date) return 1;
+  const start = Date.parse(`${date}T00:00:00Z`);
+  const end = Date.parse(`${endDate}T00:00:00Z`);
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return 1;
+  return Math.max(1, Math.round((end - start) / 86_400_000) + 1);
 }
 
 /** "2026-11-15" -> "11.15" */
@@ -144,8 +168,10 @@ export function buildYearChronicleAssets(
       id: item.issue.id,
       month: item.month,
       date: item.issue.date,
+      ...(item.issue.endDate ? { endDate: item.issue.endDate } : {}),
       category: item.issue.category,
       ...(item.issue.lang ? { lang: item.issue.lang } : {}),
+      ...(item.issue.sensitive ? { sensitive: true } : {}),
       headline: item.issue.headline,
       ...(item.issue.image
         ? {

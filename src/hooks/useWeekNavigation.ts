@@ -17,6 +17,8 @@ export interface WeekNavigationOptions {
   onToggleIndex: () => void;
   onToggleLightbox: () => void;
   onCloseOverlays: () => void;
+  /** Space 자동 재생(슬라이드쇼) 토글 */
+  onToggleAutoPlay?: () => void;
 }
 
 const WHEEL_DEBOUNCE_MS = 180;
@@ -95,6 +97,18 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
           e.preventDefault();
           jumpMonth(1);
           break;
+        case 'Home': {
+          e.preventDefault();
+          const { totalCount, onIndexChange } = optsRef.current;
+          if (totalCount > 0) onIndexChange(0);
+          break;
+        }
+        case 'End': {
+          e.preventDefault();
+          const { totalCount, onIndexChange } = optsRef.current;
+          if (totalCount > 0) onIndexChange(totalCount - 1);
+          break;
+        }
         case 'g':
         case 'G':
           if (!shortcutsEnabled) break;
@@ -104,6 +118,11 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
         case 'F':
           if (!shortcutsEnabled || current.isIndexOpen) break;
           current.onToggleLightbox();
+          break;
+        case ' ':
+        case 'Spacebar':
+          e.preventDefault();
+          current.onToggleAutoPlay?.();
           break;
         default:
           break;

@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Link2, Maximize2, X } from 'lucide-react';
 import { ModalDialog } from './ModalDialog';
 import { CATEGORY_META } from '../lib/category';
-import { formatDisplayDate } from '../lib/chronicleStream';
+import { formatDateRange } from '../lib/chronicleStream';
 import { buildHeroSrcSet, HERO_IMAGE_SIZES } from '../lib/responsiveImage';
 import { resolveContentLang } from '../lib/lang';
 import type { IssueItem } from '../types/chronicle';
@@ -35,6 +35,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
   const image = issue.image;
   const [imgError, setImgError] = useState(false);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [sensitiveRevealed, setSensitiveRevealed] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const lastReadyIssueIdRef = useRef<string | null>(null);
 
@@ -49,6 +50,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
 
   useEffect(() => {
     setImgError(false);
+    setSensitiveRevealed(false);
   }, [issue.id]);
 
   useEffect(() => {
@@ -69,9 +71,11 @@ export const FocusIssueStage = memo(function FocusIssueStage({
   );
 
   const showImage = Boolean(image && !imgError);
+  const isSensitive = Boolean(issue.sensitive && image);
+  const isSensitiveBlurred = isSensitive && !sensitiveRevealed;
   const isImgLoaded = Boolean(image && loadedSrc === image.src);
   const isLightboxOpen = lightboxOpen && showImage && Boolean(image);
-  const displayDate = formatDisplayDate(issue.date);
+  const displayDate = formatDateRange(issue.date, issue.endDate);
   const imageAltLang = image ? resolveContentLang(image.lang ?? issue.lang, image.alt) : undefined;
   const imageCaptionExplicitLang = image?.lang ?? issue.lang;
 
@@ -135,6 +139,27 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                 className="absolute inset-0 h-full w-full object-cover"
                 draggable={false}
               />
+              {isSensitiveBlurred && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-ink/55 p-4 text-center backdrop-blur-2xl">
+                  <p className="text-xs font-semibold text-paper sm:text-sm">충격적이거나 민감한 사진이 포함되어 있습니다</p>
+                  <button
+                    type="button"
+                    onClick={() => setSensitiveRevealed(true)}
+                    className="pressable-sm rounded-lg bg-paper px-3 py-1.5 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  >
+                    사진 표시하기
+                  </button>
+                </div>
+              )}
+              {isSensitive && sensitiveRevealed && (
+                <button
+                  type="button"
+                  onClick={() => setSensitiveRevealed(false)}
+                  className="absolute right-3 top-3 z-20 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                >
+                  사진 가리기
+                </button>
+              )}
             </div>
           ) : (
             <div className={`block h-full w-full bg-gradient-to-br ${meta.gradient}`}>
@@ -149,7 +174,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   {monthLabel}
                 </span>
                 <span className="max-w-xs text-xs leading-relaxed text-white/65 lg:hidden">
-                  해당 이슈의 공식 자유 라이선스 사진을 준비 중입니다.
+                  이 이슈의 공식 자유 라이선스 사진은 아직 준비되지 않았습니다.
                 </span>
               </div>
             </div>
@@ -307,14 +332,27 @@ export const FocusIssueStage = memo(function FocusIssueStage({
               </button>
             </div>
             <div className="flex min-h-0 flex-1 items-center justify-center px-4">
-              <img
-                src={image.src}
-                alt={image.alt}
-                lang={imageAltLang}
-                className={`max-h-[70dvh] max-w-full object-contain ${reduceMotion ? '' : 'totw-scale-in'}`}
-                onClick={(e) => e.stopPropagation()}
-                draggable={false}
-              />
+              {isSensitive && !sensitiveRevealed ? (
+                <div className="flex max-w-sm flex-col items-center gap-3 rounded-xl bg-white/5 p-6 text-center ring-1 ring-white/15">
+                  <p className="text-sm font-medium text-white">충격적이거나 민감한 사진이 포함되어 있습니다</p>
+                  <button
+                    type="button"
+                    onClick={() => setSensitiveRevealed(true)}
+                    className="rounded-lg bg-paper px-4 py-2 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  >
+                    사진 표시하기
+                  </button>
+                </div>
+              ) : (
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  lang={imageAltLang}
+                  className={`max-h-[70dvh] max-w-full object-contain ${reduceMotion ? '' : 'totw-scale-in'}`}
+                  onClick={(e) => e.stopPropagation()}
+                  draggable={false}
+                />
+              )}
             </div>
             <div className="shrink-0 space-y-1 px-4 pb-5 pt-3 text-center">
               <LocalizedText

@@ -258,7 +258,46 @@ select.totw-select::picker-icon {
   display: none;
 }
 
-/* 가로 스크롤 스트립 스크롤바 숨김 */
+/* 연대기 스크러버(range): 키보드 포커스 링 + 터치 히트 영역 */
+input[type='range'].totw-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border-radius: 9999px;
+}
+input[type='range'].totw-range:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 2px;
+}
+input[type='range'].totw-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.22);
+}
+input[type='range'].totw-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 1px solid rgb(10 10 11 / 0.6);
+}
+input[type='range'].totw-range::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.22);
+}
+input[type='range'].totw-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 1px solid rgb(10 10 11 / 0.6);
+}
+
+/* 가로 스크롤 컨테이너 스크롤바 숨김 */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

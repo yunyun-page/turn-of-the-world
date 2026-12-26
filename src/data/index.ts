@@ -13,6 +13,19 @@ export const YEARS = yearsRaw as YearIndex[];
 const NAV_PROMISES = new Map<number, Promise<YearNavManifest>>();
 const MONTH_PROMISES = new Map<string, Promise<StreamItem[]>>();
 const INDEX_PROMISES = new Map<number, Promise<IndexManifestItem[]>>();
+/** 월 청크 캐시 상한: 오래된 월 청크 프로미스(파싱된 JSON)를 LRU로 해제해 메모리 누적 방지 */
+export const MAX_CACHED_MONTH_CHUNKS = 8;
+
+function touchMonthPromise(key: string, promise: Promise<StreamItem[]>): void {
+  // 재삽입으로 최근 사용 순서 갱신
+  MONTH_PROMISES.delete(key);
+  MONTH_PROMISES.set(key, promise);
+  while (MONTH_PROMISES.size > MAX_CACHED_MONTH_CHUNKS) {
+    const oldestKey = MONTH_PROMISES.keys().next().value;
+    if (oldestKey === undefined) break;
+    MONTH_PROMISES.delete(oldestKey);
+  }
+}
 
 export function resolveSafeYear(year: number): number {
   return YEARS.some((y) => y.year === year) ? year : YEARS[0].year;
@@ -57,7 +70,10 @@ export function loadMonthItems(year: number, month: number): Promise<StreamItem[
   }
   const key = `${safeYear}-${month}`;
   const existing = MONTH_PROMISES.get(key);
-  if (existing) return existing;
+  if (existing) {
+    touchMonthPromise(key, existing);
+    return existing;
+  }
 
   const url = CHRONICLE_ASSET_URLS[safeYear]?.months?.[month];
   if (!url) {
@@ -68,7 +84,7 @@ export function loadMonthItems(year: number, month: number): Promise<StreamItem[
     MONTH_PROMISES.delete(key);
     throw err;
   });
-  MONTH_PROMISES.set(key, promise);
+  touchMonthPromise(key, promise);
   return promise;
 }
 

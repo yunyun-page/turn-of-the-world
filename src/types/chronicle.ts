@@ -29,10 +29,14 @@ export interface IssueItem {
   category: CategoryId;
   lang?: string; // BCP 47 언어 태그 (예: "en", "ko")
   region: string; // 예: "Global", "East Asia", "Europe", "Americas"
-  date: string; // "2026-01-03"
+  date: string; // "2026-01-03" (기간 이벤트면 시작일)
+  /** 기간 이벤트(전쟁·재난·협상 등)의 종료일 "YYYY-MM-DD" (선택, date 이상) */
+  endDate?: string;
   headline: string; // 35자 내외 권장 (line-clamp-2)
   summary: string; // 2~3문장 핵심 요약 (line-clamp-3)
   impactScore?: number; // 절대평가 세계 영향력 점수 (0~100)
+  /** 민감·충격적 사진 포함 여부: true면 경고 배너+가림 해제(옵트인) UI 표시 */
+  sensitive?: boolean;
   image?: IssueImage; // 없으면 타이포 + 카테고리 그라데이션 폴백
   sources: SourceLink[];
 }
@@ -81,8 +85,10 @@ export interface IndexManifestItem {
   id: string;
   month: number;
   date: string;
+  endDate?: string;
   category: CategoryId;
   lang?: string;
+  sensitive?: boolean;
   headline: string;
   image?: {
     src: string;

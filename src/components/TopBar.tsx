@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, Keyboard, LayoutGrid } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Keyboard, LayoutGrid, Play, Pause, Share2 } from 'lucide-react';
 import type { MonthMeta, YearIndex } from '../types/chronicle';
 
 interface TopBarProps {
@@ -18,6 +18,13 @@ interface TopBarProps {
   shortcutsEnabled: boolean;
   onToggleShortcuts: () => void;
   reduceMotion: boolean;
+  autoPlay?: boolean;
+  onToggleAutoPlay?: () => void;
+  shareUrl?: string | null;
+  onShare?: () => void;
+  shareMessage?: string | null;
+  /** 연대기 스크러버: 전체 사건 인덱스로 직접 점프 */
+  onScrub?: (index: number) => void;
 }
 
 export const TopBar = memo(function TopBar({
@@ -36,6 +43,12 @@ export const TopBar = memo(function TopBar({
   shortcutsEnabled,
   onToggleShortcuts,
   reduceMotion,
+  autoPlay = false,
+  onToggleAutoPlay,
+  shareUrl = null,
+  onShare,
+  shareMessage = null,
+  onScrub,
 }: TopBarProps) {
   const canStep = totalCount > 1;
   const activeMonthRef = useRef<HTMLButtonElement | null>(null);
@@ -173,9 +186,44 @@ export const TopBar = memo(function TopBar({
 
           <span className="h-4 w-px shrink-0 bg-outline-variant xl:h-5" aria-hidden="true" />
           {stepper}
+          {onScrub && totalCount > 1 && (
+            <input
+              type="range"
+              min={0}
+              max={totalCount - 1}
+              value={activeIndex}
+              onChange={(e) => onScrub(Number(e.currentTarget.value))}
+              aria-label="연대기 사건 스크러버"
+              title={`${activeIndex + 1}/${totalCount} — 드래그하여 사건 이동`}
+              className="totw-range hidden h-8 w-24 shrink-0 cursor-pointer accent-[#ee5a36] sm:block xl:w-32"
+            />
+          )}
           <span className="h-4 w-px shrink-0 bg-outline-variant xl:h-5" aria-hidden="true" />
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* 자동 재생(슬라이드쇼) 토글 */}
+            {onToggleAutoPlay && (
+              <button
+                type="button"
+                onClick={onToggleAutoPlay}
+                aria-pressed={autoPlay}
+                aria-label={autoPlay ? '자동 재생 일시정지' : '자동 재생 시작'}
+                title={autoPlay ? '자동 재생 일시정지 (Space)' : '자동 재생 (Space)'}
+                disabled={!canStep}
+                className={`pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30 ${
+                  autoPlay
+                    ? 'bg-paper text-ink ring-paper'
+                    : 'bg-panel text-paper ring-outline hover:bg-white/10'
+                }`}
+              >
+                {autoPlay ? (
+                  <Pause className="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+              </button>
+            )}
+
             {/* 단일 키 단축키(G, F) 토글 */}
             <button
               type="button"
@@ -201,6 +249,22 @@ export const TopBar = memo(function TopBar({
                 />
               )}
             </button>
+
+            {/* 현재 사건 공유 */}
+            {onShare && (
+              <button
+                type="button"
+                onClick={onShare}
+                disabled={!shareUrl}
+                aria-label="현재 사건 링크 공유"
+                title={
+                  shareMessage ?? (shareUrl ? '현재 사건 링크 공유' : '공유할 사건이 없습니다')
+                }
+                className="pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg bg-panel px-2 py-1 text-sm font-medium text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            )}
 
             {/* 전체 인덱스 */}
             <button
