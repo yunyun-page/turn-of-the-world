@@ -3,8 +3,10 @@ import { TopBar } from './components/TopBar';
 import { FocusIssueStage } from './components/FocusIssueStage';
 import { IndexOverlay } from './components/IndexOverlay';
 import { UpdateBanner } from './components/UpdateBanner';
+import { LiveAnnouncer } from './components/LiveAnnouncer';
 import { useAppUpdate } from './hooks/useAppUpdate';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { useStatusAnnouncement } from './hooks/useStatusAnnouncement';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
 import { useImagePreload, DEFAULT_PRELOAD_RADIUS } from './hooks/useImagePreload';
 import { YEARS, loadMonthItems, loadYearIndex, loadYearNav } from './data';
@@ -23,6 +25,11 @@ import type { IndexManifestItem, YearNavManifest } from './types/chronicle';
 
 const EDGE_PREFETCH_RADIUS = 4;
 const SHORTCUTS_PREF_KEY = 'totw-pref:shortcuts-enabled';
+const ISSUE_ANNOUNCE_DEBOUNCE_MS = 200;
+
+function formatIssueAnnouncement(item: StreamItem, index: number, totalCount: number): string {
+  return `${item.month}월, ${formatDisplayDate(item.issue.date)}, ${item.issue.headline}, ${index + 1}/${totalCount}`;
+}
 
 function readShortcutsEnabled(): boolean {
   try {
@@ -45,6 +52,7 @@ interface YearIndexState {
 export default function App() {
   const reduceMotion = useReducedMotion();
   const { status: updateStatus, dismissUpdated } = useAppUpdate();
+  const { message: announcement, announce } = useStatusAnnouncement();
   const [initialLoc, setInitialLoc] = useState<InitialLocation>(() => parseLocation(YEARS));
   const [year, setYear] = useState(initialLoc.year);
   const [navState, setNavState] = useState<{ year: number; data: YearNavManifest } | null>(null);
@@ -66,11 +74,21 @@ export default function App() {
   const hasNavigatedRef = useRef(false);
   const pendingLocRef = useRef<InitialLocation | null>(initialLoc);
 
+  // ---- 앱 업데이트 상태 알림을 공유 LiveAnnouncer로 조율 ----
+  useEffect(() => {
+    if (updateStatus === 'updating') {
+      announce('새 버전 적용 중 · 캐시 정리 후 새로고침합니다');
+    } else if (updateStatus === 'updated') {
+      announce('최신 버전으로 업데이트되었습니다');
+    }
+  }, [updateStatus, announce]);
+
   // ---- 연도별 네비게이션 매니페스트 + 초기 활성 월 청크 원자적 로드 ----
   useEffect(() => {
     let active = true;
     setLoadError(null);
     setIndexError(null);
+    announce(`${year}년 연대기 불러오는 중`);
 
     loadYearNav(year)
       .then(async (navData) => {
@@ -100,16 +118,25 @@ export default function App() {
             },
           };
         });
+
+        const announcedItem = initialItems.find((it) => it.index === resolved.index);
+        if (announcedItem) {
+          announce(
+            `${year}년 연대기 불러옴. ${formatIssueAnnouncement(announcedItem, resolved.index, navData.totalCount)}`,
+          );
+        }
       })
       .catch((err) => {
         if (!active) return;
-        setLoadError(err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.');
+        const message = err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.';
+        setLoadError(message);
+        announce(`데이터를 불러올 수 없습니다. ${message}`);
       });
 
     return () => {
       active = false;
     };
-  }, [year]);
+  }, [year, announce]);
 
   const nav = navState?.year === year ? navState.data : null;
   const loadedMonths = useMemo(
@@ -228,14 +255,27 @@ export default function App() {
   }, [indexOpen, year, indexState]);
 
   const goToIndex = useCallback(
-    (next: number) => {
+    (next: number, options?: { immediateAnnounce?: boolean }) => {
       if (totalCount === 0) return;
       hasNavigatedRef.current = true;
       const wrapped = ((next % totalCount) + totalCount) % totalCount;
       setActiveIndex(wrapped);
       setLightboxOpen(false);
+      const targetItem = itemsByIndex.get(wrapped);
+      if (targetItem) {
+        announce(formatIssueAnnouncement(targetItem, wrapped, totalCount), {
+          debounceMs: options?.immediateAnnounce ? 0 : ISSUE_ANNOUNCE_DEBOUNCE_MS,
+        });
+      }
     },
-    [totalCount],
+    [totalCount, itemsByIndex, announce],
+  );
+
+  const handleSelectMonth = useCallback(
+    (monthStartIndex: number) => {
+      goToIndex(monthStartIndex, { immediateAnnounce: true });
+    },
+    [goToIndex],
   );
 
   const handleStep = useCallback(
@@ -266,14 +306,19 @@ export default function App() {
         pendingLocRef.current = loc;
         setYear(loc.year);
       } else if (nav && nav.totalCount > 0) {
-        setActiveIndex(resolveInitialIndexFromNav(nav, loc).index);
+        const nextIdx = resolveInitialIndexFromNav(nav, loc).index;
+        setActiveIndex(nextIdx);
+        const targetItem = itemsByIndex.get(nextIdx);
+        if (targetItem) {
+          announce(formatIssueAnnouncement(targetItem, nextIdx, nav.totalCount));
+        }
       } else {
         pendingLocRef.current = loc;
       }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [year, nav]);
+  }, [year, nav, itemsByIndex, announce]);
 
   // ---- URL, canonical, title 동기화 (`/{year}/{MM}/{NN}`) ----
   useEffect(() => {
@@ -340,7 +385,7 @@ export default function App() {
 
   const handleSelectIndexFromOverlay = useCallback(
     (idx: number) => {
-      goToIndex(idx);
+      goToIndex(idx, { immediateAnnounce: true });
       setIndexOpen(false);
     },
     [goToIndex],
@@ -371,41 +416,24 @@ export default function App() {
     onCloseOverlays: closeOverlays,
   });
 
-  if (loadError) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink p-6 text-center text-paper">
-        <h1 className="font-display text-2xl font-bold">데이터를 불러올 수 없습니다</h1>
-        <p className="max-w-md text-sm text-paper-dim">{loadError}</p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-        >
-          새로고침
-        </button>
-      </div>
-    );
-  }
-
-  if (!nav || totalCount === 0) {
-    return (
-      <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper" aria-busy="true">
-        <header className="shrink-0 border-b border-white/10 bg-ink">
-          <div className="totw-header-row1 h-12 sm:h-14" />
-          <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
-        </header>
-        <main className="flex min-h-0 flex-1 items-center justify-center p-4">
-          <div className="flex flex-col items-center gap-2 text-paper-dim">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
-            <span className="font-mono text-xs">{year}년 연대기 불러오는 중…</span>
-          </div>
-        </main>
-      </div>
-    );
-  }
+  const isReady = Boolean(nav && totalCount > 0 && activeItem);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper">
+    <div
+      className="flex h-full flex-col overflow-hidden bg-ink font-sans text-paper"
+      aria-busy={!isReady && !loadError || undefined}
+    >
+      <a
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-paper focus:ring-offset-2 focus:ring-offset-ink"
+      >
+        본문으로 건너뛰기
+      </a>
+
       <UpdateBanner
         status={updateStatus}
         accentColor={monthAccent}
@@ -419,26 +447,58 @@ export default function App() {
           : 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동을 할 수 있습니다. 단일 키 단축키(G, F)는 꺼져 있습니다.'}
       </p>
 
-      <TopBar
-        years={YEARS}
-        year={year}
-        months={months}
-        activeMonth={activeMonth}
-        monthStartIndices={monthStartIndices}
-        activeIndex={safeIndex}
-        totalCount={totalCount}
-        onYearChange={handleYearChange}
-        onSelectMonth={goToIndex}
-        onStep={handleStep}
-        indexOpen={indexOpen}
-        onToggleIndex={() => setIndexOpen((v) => !v)}
-        shortcutsEnabled={shortcutsEnabled}
-        onToggleShortcuts={handleToggleShortcuts}
-        reduceMotion={reduceMotion}
-      />
+      {isReady ? (
+        <TopBar
+          years={YEARS}
+          year={year}
+          months={months}
+          activeMonth={activeMonth}
+          monthStartIndices={monthStartIndices}
+          activeIndex={safeIndex}
+          totalCount={totalCount}
+          onYearChange={handleYearChange}
+          onSelectMonth={handleSelectMonth}
+          onStep={handleStep}
+          indexOpen={indexOpen}
+          onToggleIndex={() => setIndexOpen((v) => !v)}
+          shortcutsEnabled={shortcutsEnabled}
+          onToggleShortcuts={handleToggleShortcuts}
+          reduceMotion={reduceMotion}
+        />
+      ) : (
+        <header className="shrink-0 border-b border-white/10 bg-ink">
+          <div className="totw-header-row1 h-11 sm:h-12 xl:h-14" />
+          <div className="totw-header-row2 h-10 border-t border-white/[0.07] sm:h-11 xl:hidden" />
+        </header>
+      )}
 
-      <main className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-3">
-        {activeItem ? (
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 focus:outline-none sm:p-3"
+      >
+        <LiveAnnouncer message={announcement} />
+
+        {loadError ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+            <h1 className="font-display text-2xl font-bold">데이터를 불러올 수 없습니다</h1>
+            <p className="max-w-md text-sm text-paper-dim">{loadError}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              새로고침
+            </button>
+          </div>
+        ) : !isReady || !activeItem ? (
+          <div className="flex flex-1 items-center justify-center p-4">
+            <div className="flex flex-col items-center gap-2 text-paper-dim">
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
+              <span className="font-mono text-xs">{year}년 연대기 불러오는 중…</span>
+            </div>
+          </div>
+        ) : (
           <FocusIssueStage
             issue={activeItem.issue}
             monthLabel={`${activeMonth}월`}
@@ -450,30 +510,25 @@ export default function App() {
             onHeroReady={handleHeroReady}
             reduceMotion={reduceMotion}
           />
-        ) : (
-          <div className="flex min-h-0 flex-1 items-center justify-center rounded-2xl bg-panel ring-1 ring-white/10">
-            <div className="flex flex-col items-center gap-2 text-paper-dim">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
-              <span className="font-mono text-xs">{activeMonth}월 사건 불러오는 중…</span>
-            </div>
-          </div>
         )}
       </main>
 
-      <IndexOverlay
-        open={indexOpen}
-        items={indexItems}
-        loading={indexLoading}
-        error={indexError}
-        totalCount={totalCount}
-        monthCounts={nav.monthCounts}
-        months={months}
-        activeId={activeItem?.issue.id ?? null}
-        activeMonth={activeMonth}
-        onSelectIndex={handleSelectIndexFromOverlay}
-        onClose={handleCloseIndex}
-        reduceMotion={reduceMotion}
-      />
+      {isReady && nav && (
+        <IndexOverlay
+          open={indexOpen}
+          items={indexItems}
+          loading={indexLoading}
+          error={indexError}
+          totalCount={totalCount}
+          monthCounts={nav.monthCounts}
+          months={months}
+          activeId={activeItem?.issue.id ?? null}
+          activeMonth={activeMonth}
+          onSelectIndex={handleSelectIndexFromOverlay}
+          onClose={handleCloseIndex}
+          reduceMotion={reduceMotion}
+        />
+      )}
     </div>
   );
 }

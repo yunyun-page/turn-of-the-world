@@ -41,8 +41,8 @@ export function UpdateBanner({
 
   return (
     <div
-      role="status"
-      aria-live="polite"
+      role="region"
+      aria-label="앱 업데이트 알림"
       onAnimationEnd={presence.handleAnimationEnd}
       style={{
         animationDuration: presence.isExiting
