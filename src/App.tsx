@@ -6,7 +6,7 @@ import { UpdateBanner } from './components/UpdateBanner';
 import { useAppUpdate } from './hooks/useAppUpdate';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useWeekNavigation } from './hooks/useWeekNavigation';
-import { useImagePreload } from './hooks/useImagePreload';
+import { useImagePreload, DEFAULT_PRELOAD_RADIUS } from './hooks/useImagePreload';
 import { YEARS, loadMonthItems, loadYearIndex, loadYearNav } from './data';
 import {
   findAdjacentMonth,
@@ -48,6 +48,7 @@ export default function App() {
   const [indexError, setIndexError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [readyIssueId, setReadyIssueId] = useState<string | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const hasSyncedInitialUrl = useRef(false);
@@ -55,7 +56,7 @@ export default function App() {
   const hasNavigatedRef = useRef(false);
   const pendingLocRef = useRef<InitialLocation | null>(initialLoc);
 
-  // ---- 연도별 네비게이션 매니페스트 + 초기 활성 월 청크 로드 ----
+  // ---- 연도별 네비게이션 매니페스트 + 초기 활성 월 청크 원자적 로드 ----
   useEffect(() => {
     let active = true;
     setLoadError(null);
@@ -64,7 +65,6 @@ export default function App() {
     loadYearNav(year)
       .then(async (navData) => {
         if (!active) return;
-
         const loc = pendingLocRef.current ?? {
           year,
           month: null,
@@ -130,6 +130,10 @@ export default function App() {
 
   const activeMonthItems = loadedMonths[activeMonth];
   const activeItem = itemsByIndex.get(safeIndex);
+  const activeIssueId = activeItem?.issue.id ?? null;
+  const activeIssueIdRef = useRef<string | null>(activeIssueId);
+  activeIssueIdRef.current = activeIssueId;
+  const isHeroReady = Boolean(activeIssueId && readyIssueId === activeIssueId);
 
   // ---- 활성 월 온디맨드 로드 + 경계 4건 이내 인접 월 백그라운드 프리페치 ----
   useEffect(() => {
@@ -253,6 +257,8 @@ export default function App() {
         setYear(loc.year);
       } else if (nav && nav.totalCount > 0) {
         setActiveIndex(resolveInitialIndexFromNav(nav, loc).index);
+      } else {
+        pendingLocRef.current = loc;
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -300,8 +306,17 @@ export default function App() {
     setLightboxOpen(false);
   }, []);
 
-  // ---- 전후 4건 이미지 프리로드 ----
-  useImagePreload(itemsByIndex, totalCount, safeIndex, 4);
+  const handleHeroReady = useCallback((issueId: string) => {
+    if (issueId === activeIssueIdRef.current) {
+      setReadyIssueId(issueId);
+    }
+  }, []);
+
+  // ---- 히어로 준비 이후 유휴 시간 전후 2건 이미지 프리로드 ----
+  useImagePreload(itemsByIndex, totalCount, safeIndex, {
+    heroReady: isHeroReady,
+    radius: DEFAULT_PRELOAD_RADIUS,
+  });
 
   // ---- 휠·키보드·스와이프 통합 ----
   useWeekNavigation({
@@ -388,6 +403,7 @@ export default function App() {
             monthAccent={monthAccent}
             lightboxOpen={lightboxOpen}
             onCloseLightbox={() => setLightboxOpen(false)}
+            onHeroReady={handleHeroReady}
             reduceMotion={reduceMotion}
           />
         ) : (

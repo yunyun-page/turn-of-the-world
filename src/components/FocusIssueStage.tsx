@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Link2, X } from 'lucide-react';
 import { usePresence } from '../hooks/usePresence';
 import { CATEGORY_META } from '../lib/category';
@@ -15,6 +15,7 @@ interface FocusIssueStageProps {
   monthAccent: string;
   lightboxOpen: boolean;
   onCloseLightbox: () => void;
+  onHeroReady?: (issueId: string) => void;
   reduceMotion: boolean;
 }
 
@@ -25,17 +26,46 @@ export function FocusIssueStage({
   monthAccent,
   lightboxOpen,
   onCloseLightbox,
+  onHeroReady,
   reduceMotion,
 }: FocusIssueStageProps) {
   const meta = CATEGORY_META[issue.category];
   const image = issue.image;
   const [imgError, setImgError] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
+  const lastReadyIssueIdRef = useRef<string | null>(null);
+
+  const notifyHeroReady = useCallback(
+    (issueId: string) => {
+      if (lastReadyIssueIdRef.current === issueId) return;
+      lastReadyIssueIdRef.current = issueId;
+      onHeroReady?.(issueId);
+    },
+    [onHeroReady],
+  );
 
   useEffect(() => {
     setImgError(false);
   }, [issue.id]);
+
+  useEffect(() => {
+    if (!image) {
+      notifyHeroReady(issue.id);
+    }
+  }, [image, issue.id, notifyHeroReady]);
+
+  const handleHeroImgRef = useCallback(
+    (el: HTMLImageElement | null) => {
+      if (!el || !image) return;
+      if (el.complete && el.naturalWidth > 0) {
+        setLoadedSrc(image.src);
+        notifyHeroReady(issue.id);
+      }
+    },
+    [image, issue.id, notifyHeroReady],
+  );
 
   useEffect(() => {
     if (lightboxOpen) {
@@ -48,6 +78,7 @@ export function FocusIssueStage({
   }, [lightboxOpen]);
 
   const showImage = Boolean(image && !imgError);
+  const isImgLoaded = Boolean(image && loadedSrc === image.src);
   const displayDate = formatDisplayDate(issue.date);
   const imageAltLang = image ? resolveContentLang(image.lang ?? issue.lang, image.alt) : undefined;
   const imageCaptionExplicitLang = image?.lang ?? issue.lang;
@@ -86,7 +117,7 @@ export function FocusIssueStage({
           <div className="totw-focus-media relative h-[48%] shrink-0 overflow-hidden sm:h-[52%] lg:absolute lg:inset-0 lg:h-auto">
             {showImage && image ? (
               <div className="relative h-full w-full">
-                {image.blurDataUrl && (
+                {image.blurDataUrl && !isImgLoaded && (
                   <img
                     src={image.blurDataUrl}
                     alt=""
@@ -96,6 +127,7 @@ export function FocusIssueStage({
                   />
                 )}
                 <img
+                  ref={handleHeroImgRef}
                   src={image.src}
                   srcSet={buildHeroSrcSet(image.src)}
                   sizes={HERO_IMAGE_SIZES}
@@ -103,7 +135,14 @@ export function FocusIssueStage({
                   lang={imageAltLang}
                   decoding="async"
                   fetchPriority="high"
-                  onError={() => setImgError(true)}
+                  onLoad={() => {
+                    setLoadedSrc(image.src);
+                    notifyHeroReady(issue.id);
+                  }}
+                  onError={() => {
+                    setImgError(true);
+                    notifyHeroReady(issue.id);
+                  }}
                   className="absolute inset-0 h-full w-full object-cover"
                   draggable={false}
                 />
