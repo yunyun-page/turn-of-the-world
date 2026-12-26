@@ -45,3 +45,9 @@
 - Radiooooo: country+decade 선택 음악 탐색(timeline+worldmap) — TOTW 연도×지역 2차원 필터 UI 레퍼런스(Track B 카테고리×지역 탐색).
 - Historypin: date slider+Street View overlay(awesome 카피) — 사진+지도 오버레이.
 - Omniatlas: free+Patreon(maps of history 비교: "Free; supported through Patreon") — TOTW 수익 모델(무료+Patreon/후원) 벤치마크 1종.
+
+## 4. Histropedia(Histropedia Ltd, ©2026) — 보조 심층(직접 webfetch 2026-12-26)
+- 상태: **활동 중**("© 2026 Histropedia Ltd"), Timeline of Everything **rebuilding ground-up "Coming Soon"**+교육 파일럿(무료 early access) 운영 — 정체가 아니라 재구축 중.
+- **HistropediaJS** = "The JavaScript library behind every Histropedia timeline. Give it your dates and it draws them — zoomable, filterable and fast enough for a whole collection. It is the same engine museums, universities and libraries already run in public." 실사용: Museo del Prado 전체 소장품 bicentenary 타임라인, University of Edinburgh Vote100, National Library of Wales Dictionary of Welsh Biography 4,000+ lives **powered by Wikidata**.
+- **라이선스(축5 결정적)**: js.histropedia.com/licence.html **Non-Commercial Licence Agreement** 전량 확인 — free non-commercial only(직·간접 revenue 없을 때), **"Not permitted to be incorporated into another application for distribution"**, 수정 시 Histropedia가 수정 재사용 가능, 상업 사용=별도 문의. TOTW(공개 배포 서비스) 차용 시 **라이선스 호환 불가/협상 필요** → 코드 차용 대상에서 제외, 패턴(zoomable/filterable timeline engine for collections)만 참고(02 §2-3 보조 유지 사유 보강).
+- 교육 파일럿 구조: 무료+이메일 only+honest feedback+언제든 탈퇴 — TOTW 피드백 채널(C7) 벤치 1종.

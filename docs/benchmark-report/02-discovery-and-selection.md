@@ -23,7 +23,7 @@
 | Tiki-Toki(`tiki-toki.com`) | 공식 사이트 webfetch: 3D timelines·이미지/비디오 임베드·공유·컬러/카테고리·임베드; 가격 Silver $25.00/mo(공식), Bronze 학생 $7.50/mo; Preceden 라운드업: free 1타임라인, 유료 $9.50/mo~ | B |
 | ChronoFlo(`chronoflotimeline.com`) | Preceden 라운드업: free 1타임라인 50이벤트, Bronze $10/mo(5타임라인 500이벤트), Silver $29.50/mo(25타임라인 1000이벤트/타임라인); 2020 Alex Kearns(Tiki-Toki 창작자) 론칭 | B |
 | Preceden(`preceden.com`) | 공식 라운드업 자체: free try, paid $10/mo billed annually; 이미지·기간·드래그앤드롭·PDF/PNG/PPT/CSV/Excel export | B |
-| Sutori(`sutori.com`) | gitnux 2026: "Sutori is the strongest overall pick for Visual Timeline Software 2026, with Tiki-Toki and Preceden rounding out top 3" (세부 가격·기능 미확인→서브에이전트 조사중) | B(교육 스토리텔링) |
+| Sutori(`sutori.com`) | Gitnux 2026-12-20 갱신본 #3 Best value(종합 8.6/10, 전판 1→3위 하락, 공동자금 리뷰 공시): narrative timeline pages·event cards media/interactive checkpoints·zoomable axis·date-range filtering·CSV import·PNG/PDF/SVG export(03b §4) | B(교육 스토리텔링) |
 | TimeToast(`timetoast.com`) | Preceden 라운드업: free unlimited public, paid $5.99/mo~; 2008 론칭 | B |
 | Time.Graphics(`time.graphics`) | Preceden 라운드업: free public 18이벤트, premium $4.90/day~$97.90/yr; JSON/XML/Excel/docX/PNG export | B |
 | Aeon Timeline(`aeontimeline.com`) | Preceden 라운드업: free 14일 트라이얼, one-time $64.99; 이미지 불가 | B(작가용) |
@@ -97,6 +97,7 @@
 - Aeon Timeline, Office Timeline, TrialLine, SmartDraw, iSpring, LucidChart, Creately, Venngage, Vizzlo, RFFlow, Edraw: 프로젝트 관리/법률/프레젠테이션 도메인으로 TOTW(연대기 탐색)와 문제 정의 상이+데스크톱/PPT 중심(Preceden 라운드업 기준). TOTW의 논스크롤 풀스크린 연속 탐색과 무관.
 - TimeToast/Time.Graphics/TimePath/Markwhen/Teachnology: 교육용 단순 생성기, 이벤트 6~50건 상한·임베드 중심으로 대용량 연대기(208건+)·키보드 연속 탐색 벤치마킹 가치 낮음.
 - HyperHistory Online(3000년 세계사 타임라인·지도 wikidocs 소개만 확인, 실측 불가): 미확인 다수로 제외.
+- **HistropediaJS**: zoomable/filterable collection-grade engine으로 기술 완성도 높으나 라이선스가 **Non-Commercial(Licence Agreement 3.2 "shall not incorporate the Software into any other application for distribution")**로 공개 배포 서비스인 TOTW와 호환 불가 → 코드 차용 제외, 패턴만 보조 참고(03d §4).
 - kdhillon/openhistory, FayezBast/chronoatlas, garyo/deep-time-timeline, Chronas, GeaCron: 스타/활성도 실측 저조(1~9 stars) 또는 대형 지도 중심으로 코어 연대기 스트림 UX 벤치마킹 가치 낮음. Omniatlas는 무료+Patreon 모델 참고용 보조 유지.
 - owid/owid-grapher, plotly.js: 차트 시각화 플랫폼으로 TOTW 사진 에디토리얼+스트림 탐색과 도메인 상이(데이터 파이프라인만 참고).
 - vercel/swr, pmndrs/zustand: TOTW는 빌드타임 정적 JSON+props drilling 구조라 도입 사유 없음(Phase 3에서 상태 관리 안티패턴 비교용 보조 참고).

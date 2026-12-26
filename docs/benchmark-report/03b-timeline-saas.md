@@ -35,5 +35,9 @@
 - 공식: free to try, paid $10/mo billed annually; images on timeline OK; date ranges OK; drag and drop OK; export PDF/PNG/PPT/CSV/Excel. layers 기능(고객 인용: "features that I needed such as layers or templates").
 - TOTW 대조: layers=같은 시간축 복수 행 시각화 — TOTW 단일 스트림에 레이어 개념 없음(Track C 후보).
 
-## 4. Sutori — 미확인(서브에이전트 결과 대기)
-- gitnux 2026 "strongest overall pick for Visual Timeline Software 2026" 스니펫만 확인. 가격/기능 실측 전까지 미확인.
+## 4. Sutori — Gitnux 2026 실측(보완)
+- Gitnux "Top 10 Best Visual Timeline Software of 2026"(2026-07-17 게시·2026-12-20 갱신, 직접 webfetch) #3 Best value, 종합 8.6/10(Features 8.6/Ease 8.6/Value 8.6). **주의: Gitnux는 "co-funded by several of the vendors assessed" 공시 페이지(commissioned research)** — 벤더 공동 자금 리뷰이므로 수치 인용 시 출처 한계 명시.
+- 실측 기능: narrative timeline pages(이벤트 카드에 text/media/interactive checkpoints 내장, "Formative questions attached" 교육 시나리오); zoomable timeline axis+date-range filtering+layout controls; exports PNG/PDF/SVG; milestone CSV import/bootstrap; publishing-ready sharing permissions+content edits collaboration.
+- Cons(인용): milestone dependency mapping/critical path limited; automation·API surface not high-throughput ingestion; multi-project aggregation·resource overlays not focus; RBAC·audit logging depth not enterprise-tailored.
+- 순위 변동: Sutori 1→3위(-2), TimelineJS 5→10위(-5)(같은 페이지) — 타임라인 OSS 평가 하락 추이 1차.
+- 가격: 미확인(공식 페이지 webfetch 무응답; Gitnux 미기재).
