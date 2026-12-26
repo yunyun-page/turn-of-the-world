@@ -50,7 +50,7 @@ export function TopBar({
     <div className="relative shrink-0">
       <select
         aria-label="연도 선택"
-        className="totw-select min-h-8 rounded-lg bg-white/5 pl-2.5 pr-6 py-1 font-mono text-xs font-semibold text-paper ring-1 ring-white/10 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:pl-3 sm:pr-7 sm:text-sm"
+        className="totw-select min-h-8 rounded-lg bg-panel pl-2.5 pr-6 py-1 font-mono text-xs font-semibold text-paper ring-1 ring-outline transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:pl-3 sm:pr-7 sm:text-sm"
         value={year}
         onChange={(e) => {
           onYearChange(Number(e.target.value));
@@ -179,7 +179,7 @@ export function TopBar({
           className={`pressable pressable-sm inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
             indexOpen
               ? 'bg-paper text-ink ring-paper'
-              : 'bg-white/5 text-paper ring-white/10 hover:bg-white/10'
+              : 'bg-panel text-paper ring-outline hover:bg-white/10'
           }`}
         >
           <LayoutGrid className="h-4 w-4" aria-hidden="true" />

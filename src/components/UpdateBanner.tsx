@@ -49,7 +49,7 @@ export function UpdateBanner({
           ? `${exitMs}ms`
           : `${reduceMotion ? 80 : 200}ms`,
       }}
-      className={`fixed left-1/2 top-[96px] z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5 overflow-hidden rounded-xl bg-ink/88 px-3.5 py-2.5 text-paper shadow-2xl backdrop-blur-md ring-1 ring-white/15 xl:top-[68px] ${animClass}`}
+      className={`fixed left-1/2 top-[96px] z-50 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2.5 overflow-hidden rounded-xl bg-ink/88 px-3.5 py-2.5 text-paper shadow-2xl backdrop-blur-md ring-1 ring-outline xl:top-[68px] ${animClass}`}
     >
       {activeStatus === 'updating' ? (
         <>
@@ -65,7 +65,7 @@ export function UpdateBanner({
           <span className="truncate text-xs font-medium text-paper-dim sm:text-[13px]">
             새 버전 적용 중 · 캐시 정리 후 새로고침합니다
           </span>
-          <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/5" aria-hidden="true">
+          <div className="absolute inset-x-0 bottom-0 h-[2px] bg-outline-variant" aria-hidden="true">
             <div
               className={`h-full origin-left ${reduceMotion ? '' : 'totw-progress-bar'}`}
               style={{

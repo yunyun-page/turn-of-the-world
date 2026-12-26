@@ -31,7 +31,7 @@ const IndexIssueCard = memo(function IndexIssueCard({
       onClick={() => onSelectIndex(item.index)}
       aria-current={isActive ? 'true' : undefined}
       className={`pressable-sm group flex items-stretch gap-3 overflow-hidden rounded-xl bg-panel p-2.5 text-left ring-1 transition hover:bg-raised-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
-        isActive ? 'ring-2 ring-[#ee5a36]' : 'ring-white/10 hover:ring-white/25'
+        isActive ? 'ring-2 ring-[#ee5a36]' : 'ring-outline-variant hover:ring-outline'
       }`}
     >
       <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-panel-2 ring-1 ring-outline-variant">
@@ -230,7 +230,7 @@ export const IndexOverlay = memo(function IndexOverlay({
                       : 'text-paper-dim hover:bg-white/10 hover:text-paper'
                   }`}
                 >
-                  {m.month}월 <span className="font-mono opacity-70">{count}</span>
+                  {m.month}월 <span className="font-mono">{count}</span>
                 </button>
               );
             })}
@@ -271,7 +271,7 @@ export const IndexOverlay = memo(function IndexOverlay({
                           <LocalizedText as="span" lang="en" className="text-xs text-paper-dim">
                             {m.title}
                           </LocalizedText>
-                          <span className="hidden text-xs text-paper-dim/70 sm:inline">
+                          <span className="hidden text-xs text-paper-dim sm:inline">
                             · {m.themeLine}
                           </span>
                         </div>
