@@ -15,6 +15,7 @@ export interface SourceLink {
 export interface IssueImage {
   src: string; // "/images/2026/w01-01.webp"
   blurDataUrl?: string; // 전환 시 깜빡임 방지용 저해상도 데이터
+  lang?: string; // BCP 47 언어 태그 (예: "en", "ko")
   alt: string;
   caption: string; // 사진 장면 1줄 설명
   credit: string; // 촬영자 / 기관명
@@ -26,6 +27,7 @@ export interface IssueItem {
   id: string; // "2026-w01-01"
   priority: 'lead' | 'sub'; // 주차 진입 시 기본 포커스 여부
   category: CategoryId;
+  lang?: string; // BCP 47 언어 태그 (예: "en", "ko")
   region: string; // 예: "Global", "East Asia", "Europe", "Americas"
   date: string; // "2026-01-03"
   headline: string; // 35자 내외 권장 (line-clamp-2)

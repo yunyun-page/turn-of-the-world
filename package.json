@@ -7,7 +7,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "verify-data": "tsx scripts/verify-data.ts",
-    "test:unit": "tsx --test scripts/verify-data.test.ts",
+    "test:unit": "tsx --tsconfig tsconfig.json --test scripts/verify-data.test.ts tests/*.test.tsx",
     "test:collector": "tsx --test scripts/collect-images.test.ts",
     "test": "npm run typecheck && npm run verify-data && npm run test:unit && npm run test:collector",
     "build:bundle": "vite build",

@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getPrimaryLangSubtag, hasHangul, isValidBcp47 } from '../src/lib/lang';
 import type { MonthMeta, WeekEntry, YearIndex } from '../src/types/chronicle';
 import { getImageVariantSrc, IMAGE_VARIANT_WIDTHS, type ImageVariantWidth } from '../src/lib/responsiveImage';
 import { isValidIssueId, validateBlurDataUrl, validateImageSrc } from './lib/validation';
@@ -71,6 +72,16 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
         check(!seenIds.has(issue.id), `[${year}] duplicate issue id: ${issue.id}`);
         seenIds.add(issue.id);
         check(VALID_CATEGORIES.has(issue.category), `[${year}] invalid category ${issue.category} in ${issue.id}`);
+        check(
+          typeof issue.lang === 'string' && isValidBcp47(issue.lang),
+          `[${year}] invalid or missing BCP 47 lang "${issue.lang ?? ''}" in ${issue.id}`,
+        );
+        if (typeof issue.lang === 'string' && isValidBcp47(issue.lang) && getPrimaryLangSubtag(issue.lang) === 'ko') {
+          check(
+            hasHangul(`${issue.headline} ${issue.summary}`),
+            `[${year}] lang="ko" mismatch (no Hangul characters found) in ${issue.id}`,
+          );
+        }
         check(!issue.headline.includes('이슈 슬롯'), `[${year}] internal placeholder copy in ${issue.id}`);
         check(!issue.summary.includes('Phase 4 수집 파이프라인'), `[${year}] internal Phase 4 copy in ${issue.id}`);
 
@@ -110,6 +121,16 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
           }
 
           check(!/\bNC\b|\bND\b|-NC|-ND/i.test(img.license), `[${year}] disallowed license in ${issue.id}: ${img.license}`);
+          check(
+            typeof img.lang === 'string' && isValidBcp47(img.lang),
+            `[${year}] invalid or missing BCP 47 image.lang "${img.lang ?? ''}" in ${issue.id}`,
+          );
+          if (typeof img.lang === 'string' && isValidBcp47(img.lang) && getPrimaryLangSubtag(img.lang) === 'ko') {
+            check(
+              hasHangul(`${img.alt} ${img.caption}`),
+              `[${year}] image.lang="ko" mismatch (no Hangul characters found) in ${issue.id}`,
+            );
+          }
           for (const k of ['alt', 'caption', 'credit', 'license', 'sourceUrl'] as const) {
             check(Boolean(img[k]?.trim()), `[${year}] missing image.${k} in ${issue.id}`);
           }
