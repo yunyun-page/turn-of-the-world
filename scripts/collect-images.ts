@@ -15,6 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IssueImage, IssueItem, WeekEntry } from '../src/types/chronicle';
 import { isValidIssueId, resolveSafeImageOutputPath } from './lib/validation';
+import { IMAGE_FULL_WIDTH, IMAGE_VARIANT_WIDTHS } from '../src/lib/responsiveImage';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -808,15 +809,21 @@ export async function collectImages(options: CollectImagesOptions): Promise<Coll
       const buf = await readResponseBytesWithLimit(res, MAX_DOWNLOAD_BYTES);
       if (buf.length < MIN_DOWNLOAD_BYTES) throw new Error(`too small (${buf.length}B)`);
 
-      const [webp, blurBuf] = await Promise.all([
+      const [webp, blurBuf, ...variantBufs] = await Promise.all([
         sharp(buf)
-          .resize({ width: 1280, withoutEnlargement: true })
+          .resize({ width: IMAGE_FULL_WIDTH, withoutEnlargement: true })
           .webp({ quality: 74 })
           .toBuffer(),
         sharp(buf)
           .resize({ width: 24, height: 24, fit: 'cover' })
           .jpeg({ quality: 35 })
           .toBuffer(),
+        ...IMAGE_VARIANT_WIDTHS.map((width) =>
+          sharp(buf)
+            .resize({ width, withoutEnlargement: true })
+            .webp({ quality: 74 })
+            .toBuffer(),
+        ),
       ]);
 
       if (aborted) {
@@ -826,6 +833,10 @@ export async function collectImages(options: CollectImagesOptions): Promise<Coll
 
       const fileName = `${issue.id}.webp`;
       const outputPath = resolveSafeImageOutputPath(imagesDir, issue.id);
+      const variantOutputs = IMAGE_VARIANT_WIDTHS.map((width, idx) => ({
+        path: resolveSafeImageOutputPath(imagesDir, `${issue.id}-${width}w`),
+        buf: variantBufs[idx],
+      }));
       const image: IssueImage = {
         src: `/images/${year}/${fileName}`,
         blurDataUrl: `data:image/jpeg;base64,${blurBuf.toString('base64')}`,
@@ -838,6 +849,9 @@ export async function collectImages(options: CollectImagesOptions): Promise<Coll
       // Write file and mutate issue.image synchronously back-to-back so a
       // shutdown flush never leaves an orphaned .webp on disk.
       writeFileSync(outputPath, webp);
+      for (const variant of variantOutputs) {
+        writeFileSync(variant.path, variant.buf);
+      }
       issue.image = image;
       attached += 1;
       dirtyCount += 1;

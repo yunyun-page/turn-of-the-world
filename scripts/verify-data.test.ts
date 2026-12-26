@@ -49,6 +49,8 @@ function createMinimalFixture(dir: string): void {
   }
   writeFileSync(join(dir, 'package.json'), '{"name":"fixture"}');
   writeFileSync(join(dir, 'public', 'images', '2026', '2026-w01-01.webp'), 'RIFF-fake-webp-bytes');
+  writeFileSync(join(dir, 'public', 'images', '2026', '2026-w01-01-240w.webp'), 'RIFF-fake-webp-bytes-240w');
+  writeFileSync(join(dir, 'public', 'images', '2026', '2026-w01-01-640w.webp'), 'RIFF-fake-webp-bytes-640w');
   writeFileSync(join(dir, 'src', 'data', 'years.json'), JSON.stringify([{ year: 2026, weeks: 1 }]));
   writeFileSync(
     join(dir, 'src', 'data', '2026', 'months.json'),

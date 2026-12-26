@@ -8,16 +8,22 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { MonthMeta, WeekEntry, YearIndex } from '../src/types/chronicle';
+import { getImageVariantSrc, IMAGE_VARIANT_WIDTHS, type ImageVariantWidth } from '../src/lib/responsiveImage';
 import { isValidIssueId, validateBlurDataUrl, validateImageSrc } from './lib/validation';
 
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VALID_CATEGORIES = new Set(['world', 'tech', 'economy', 'climate', 'culture', 'sports']);
 const MAX_IMAGE_BYTES = 300_000;
+const MAX_VARIANT_BYTES: Record<ImageVariantWidth, number> = {
+  240: 40_000,
+  640: 200_000,
+};
 
 export interface VerifyDataResult {
   errors: string[];
   yearCount: number;
   uniqueImageCount: number;
+  variantCount: number;
 }
 
 export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
@@ -37,6 +43,7 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
   check(Array.isArray(years) && years.length > 0, 'years.json must be a non-empty array');
 
   const referencedImages = new Set<string>();
+  const expectedVariants = new Map<string, ImageVariantWidth>();
   const srcCount = new Map<string, number>();
   for (const { year, weeks: expectedWeeks } of years) {
     const monthsPath = join(root, 'src', 'data', String(year), 'months.json');
@@ -84,6 +91,15 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
           } else {
             referencedImages.add(srcResult.relPath);
             srcCount.set(srcResult.relPath, (srcCount.get(srcResult.relPath) ?? 0) + 1);
+
+            for (const width of IMAGE_VARIANT_WIDTHS) {
+              const variantSrc = getImageVariantSrc(img.src, width);
+              const variantRel = variantSrc.replace(/^\//, '');
+              const variantDiskPath = join(root, 'public', variantRel);
+              check(variantRel !== srcResult.relPath, `[${year}] invalid ${width}w variant path for ${issue.id}: ${img.src}`);
+              check(existsSync(variantDiskPath), `[${year}] missing ${width}w variant file for ${issue.id}: ${variantSrc}`);
+              expectedVariants.set(variantRel, width);
+            }
           }
 
           if (img.blurDataUrl !== undefined) {
@@ -107,23 +123,47 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
       }
     }
 
-    // 3. 이미지 파일 크기 / 고아 파일 / 중복 해시 검사
+    // 3. 이미지 파일 크기 / 반응형 변형 / 고아 파일 / 중복 해시 검사
     const imgDir = join(root, 'public', 'images', String(year));
     if (existsSync(imgDir)) {
-      const byHash = new Map<string, string[]>();
+      const byHashBase = new Map<string, string[]>();
+      const byHashVariant = new Map<ImageVariantWidth, Map<string, string[]>>(
+        IMAGE_VARIANT_WIDTHS.map((w) => [w, new Map<string, string[]>()]),
+      );
       for (const file of readdirSync(imgDir).filter((f) => f.endsWith('.webp')).sort()) {
         const rel = `images/${year}/${file}`;
-        check(referencedImages.has(rel), `Orphaned image file: public/${rel}`);
+        const variantWidth = expectedVariants.get(rel);
+        const isBase = referencedImages.has(rel);
+        check(isBase || variantWidth !== undefined, `Orphaned image file: public/${rel}`);
         const full = join(imgDir, file);
         const size = statSync(full).size;
-        check(size <= MAX_IMAGE_BYTES, `Image exceeds ${MAX_IMAGE_BYTES}B: public/${rel} (${size}B)`);
+        check(size > 0, `Empty image file: public/${rel}`);
         const h = createHash('sha256').update(readFileSync(full)).digest('hex');
-        const list = byHash.get(h) ?? [];
-        list.push(rel);
-        byHash.set(h, list);
+
+        if (variantWidth !== undefined) {
+          const maxBytes = MAX_VARIANT_BYTES[variantWidth];
+          check(
+            size <= maxBytes,
+            `Variant image (${variantWidth}w) exceeds ${maxBytes}B: public/${rel} (${size}B)`,
+          );
+          const tierMap = byHashVariant.get(variantWidth)!;
+          const list = tierMap.get(h) ?? [];
+          list.push(rel);
+          tierMap.set(h, list);
+        } else {
+          check(size <= MAX_IMAGE_BYTES, `Image exceeds ${MAX_IMAGE_BYTES}B: public/${rel} (${size}B)`);
+          const list = byHashBase.get(h) ?? [];
+          list.push(rel);
+          byHashBase.set(h, list);
+        }
       }
-      for (const [, list] of byHash) {
+      for (const [, list] of byHashBase) {
         check(list.length === 1, `Duplicate image files detected: ${list.join(', ')}`);
+      }
+      for (const [width, tierMap] of byHashVariant) {
+        for (const [, list] of tierMap) {
+          check(list.length === 1, `Duplicate ${width}w variant image files detected: ${list.join(', ')}`);
+        }
       }
     }
   }
@@ -134,17 +174,18 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
   }
 
   // 5. 외부 폰트 스타일시트 비동기 로딩 및 CDN SRI/CORS 검증 (index.html 및 빌드 시 dist/index.html)
-  if (existsSync(join(rootDir, 'index.html'))) {
-    verifyHtmlExternalStylesheets(rootDir, 'index.html', errors, check);
+  if (existsSync(join(root, 'index.html'))) {
+    verifyHtmlExternalStylesheets(root, 'index.html', errors, check);
   }
-  if (existsSync(join(rootDir, 'dist', 'index.html'))) {
-    verifyHtmlExternalStylesheets(rootDir, 'dist/index.html', errors, check);
+  if (existsSync(join(root, 'dist', 'index.html'))) {
+    verifyHtmlExternalStylesheets(root, 'dist/index.html', errors, check);
   }
 
   return {
     errors,
     yearCount: years.length,
     uniqueImageCount: referencedImages.size,
+    variantCount: expectedVariants.size,
   };
 }
 
@@ -259,5 +300,7 @@ if (isMain) {
     for (const e of result.errors) console.error(`  - ${e}`);
     process.exit(1);
   }
-  console.log(`verify-data PASSED (${result.yearCount} year(s), ${result.uniqueImageCount} unique image(s))`);
+  console.log(
+    `verify-data PASSED (${result.yearCount} year(s), ${result.uniqueImageCount} unique image(s), ${result.variantCount} responsive variant(s))`,
+  );
 }
