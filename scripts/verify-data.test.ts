@@ -47,7 +47,7 @@ function createMinimalFixture(dir: string): void {
   ]) {
     writeFileSync(join(dir, rel), 'fixture');
   }
-  writeFileSync(join(dir, 'package.json'), '{"name":"fixture"}');
+  writeFileSync(join(dir, 'package.json'), '{"name":"fixture","type":"module"}');
   writeFileSync(join(dir, 'public', 'images', '2026', '2026-w01-01.webp'), 'RIFF-fake-webp-bytes');
   writeFileSync(join(dir, 'public', 'images', '2026', '2026-w01-01-240w.webp'), 'RIFF-fake-webp-bytes-240w');
   writeFileSync(join(dir, 'public', 'images', '2026', '2026-w01-01-640w.webp'), 'RIFF-fake-webp-bytes-640w');
@@ -340,10 +340,13 @@ describe('verifyData integration', () => {
     withTempDir((dir) => {
       createMinimalFixture(dir);
       cpSync(join(REPO_ROOT, 'scripts'), join(dir, 'scripts'), { recursive: true });
+      cpSync(join(REPO_ROOT, 'src', 'lib'), join(dir, 'src', 'lib'), { recursive: true });
+      cpSync(join(REPO_ROOT, 'src', 'types'), join(dir, 'src', 'types'), { recursive: true });
       appendIssueToFixture(dir, {
         id: '../../canary-traversal',
         priority: 'sub',
         category: 'world',
+        lang: 'en',
         region: 'Global',
         date: '2026-01-02',
         headline: 'CLI traversal test',
@@ -351,11 +354,14 @@ describe('verifyData integration', () => {
         sources: [{ publisher: 'Reuters', title: 'Test', url: 'https://www.reuters.com/test' }],
       });
 
-      const tsxBin = join(REPO_ROOT, 'node_modules', '.bin', 'tsx');
+      const tsxCli = join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+      const childEnv = { ...process.env };
+      delete childEnv.TSX_TSCONFIG_PATH;
       let failed = false;
       try {
-        execFileSync(tsxBin, [join(dir, 'scripts', 'verify-data.ts')], {
+        execFileSync(process.execPath, [tsxCli, join(dir, 'scripts', 'verify-data.ts')], {
           cwd: dir,
+          env: childEnv,
           encoding: 'utf8',
           stdio: 'pipe',
         });
