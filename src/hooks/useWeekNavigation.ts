@@ -9,6 +9,10 @@ export interface WeekNavigationOptions {
   monthStartIndices: number[];
   /** 인덱스 오버레이·라이트박스 등 모달이 열려 있으면 휠/스와이프/전역 단축키를 막는다 */
   isOverlayOpen: boolean;
+  /** 인덱스 오버레이 열림 여부 (열려 있을 때 F 라이트박스 단축키 차단) */
+  isIndexOpen?: boolean;
+  /** 단일 키 단축키(G, F) 활성화 여부 (기본값 true) */
+  shortcutsEnabled?: boolean;
   onIndexChange: (index: number) => void;
   onToggleIndex: () => void;
   onToggleLightbox: () => void;
@@ -65,8 +69,11 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
         current.onCloseOverlays();
         return;
       }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       if (current.isOverlayOpen) return;
       if (isInteractiveTarget(e.target)) return;
+
+      const shortcutsEnabled = current.shortcutsEnabled ?? true;
 
       switch (e.key) {
         case 'ArrowLeft':
@@ -87,10 +94,12 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
           break;
         case 'g':
         case 'G':
+          if (!shortcutsEnabled) break;
           current.onToggleIndex();
           break;
         case 'f':
         case 'F':
+          if (!shortcutsEnabled || current.isIndexOpen) break;
           current.onToggleLightbox();
           break;
         default:

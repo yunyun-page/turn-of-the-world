@@ -22,6 +22,15 @@ import {
 import type { IndexManifestItem, YearNavManifest } from './types/chronicle';
 
 const EDGE_PREFETCH_RADIUS = 4;
+const SHORTCUTS_PREF_KEY = 'totw-pref:shortcuts-enabled';
+
+function readShortcutsEnabled(): boolean {
+  try {
+    return window.localStorage.getItem(SHORTCUTS_PREF_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
 
 interface YearMonthsState {
   year: number;
@@ -51,6 +60,7 @@ export default function App() {
   const [readyIssueId, setReadyIssueId] = useState<string | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [shortcutsEnabled, setShortcutsEnabled] = useState<boolean>(readShortcutsEnabled);
   const hasSyncedInitialUrl = useRef(false);
   const isPopStateRef = useRef(false);
   const hasNavigatedRef = useRef(false);
@@ -310,6 +320,18 @@ export default function App() {
     setLightboxOpen(false);
   }, []);
 
+  const handleToggleShortcuts = useCallback(() => {
+    setShortcutsEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SHORTCUTS_PREF_KEY, String(next));
+      } catch {
+        // localStorage 제한 환경 무시
+      }
+      return next;
+    });
+  }, []);
+
   const handleHeroReady = useCallback((issueId: string) => {
     if (issueId === activeIssueIdRef.current) {
       setReadyIssueId(issueId);
@@ -341,6 +363,8 @@ export default function App() {
     month: activeMonth,
     monthStartIndices,
     isOverlayOpen: indexOpen || lightboxOpen || !activeItem,
+    isIndexOpen: indexOpen,
+    shortcutsEnabled,
     onIndexChange: goToIndex,
     onToggleIndex: () => setIndexOpen((v) => !v),
     onToggleLightbox: toggleLightbox,
@@ -390,8 +414,9 @@ export default function App() {
       />
 
       <p className="sr-only">
-        TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동,
-        G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.
+        {shortcutsEnabled
+          ? 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.'
+          : 'TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동을 할 수 있습니다. 단일 키 단축키(G, F)는 꺼져 있습니다.'}
       </p>
 
       <TopBar
@@ -407,6 +432,8 @@ export default function App() {
         onStep={handleStep}
         indexOpen={indexOpen}
         onToggleIndex={() => setIndexOpen((v) => !v)}
+        shortcutsEnabled={shortcutsEnabled}
+        onToggleShortcuts={handleToggleShortcuts}
         reduceMotion={reduceMotion}
       />
 

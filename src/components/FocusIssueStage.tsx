@@ -74,10 +74,6 @@ export function FocusIssueStage({
   const displayDate = formatDisplayDate(issue.date);
   const imageAltLang = image ? resolveContentLang(image.lang ?? issue.lang, image.alt) : undefined;
   const imageCaptionExplicitLang = image?.lang ?? issue.lang;
-  const lightboxVisible = Boolean(lightboxOpen && showImage && image);
-  const lightboxExitMs = reduceMotion ? 60 : 120;
-  const lightboxPresence = usePresence(lightboxVisible, lightboxExitMs);
-
   return (
     <section
       aria-label="포커스 이슈"
