@@ -28,16 +28,16 @@ function parseMonth(isoDate: string, fallback: number): number {
 
 /**
  * 주차 배열을 날짜순 단일 연속 스트림으로 평탄화한다.
- * 실제 뉴스가 있는 경우 placeholder(`-slot-`) 항목은 제외한다.
+ * `-slot-` placeholder 항목은 실제 데이터 유무와 무관하게 스트림에서 제외한다.
+ * (데이터가 아직 없는 연도는 totalCount=0으로 비워 두고 EmptyState로 안내)
  */
 export function buildChronicleStream(weeks: WeekEntry[], months: MonthMeta[]): StreamItem[] {
   const themeByMonth = new Map(months.map((m) => [m.month, m.themeLine]));
   const raw: Omit<StreamItem, 'index'>[] = [];
-  const hasReal = weeks.some((w) => w.issues.some((i) => !i.id.includes('-slot-')));
 
   for (const w of weeks) {
     for (const issue of w.issues) {
-      if (hasReal && issue.id.includes('-slot-')) continue;
+      if (issue.id.includes('-slot-')) continue;
       const month = parseMonth(issue.date, w.month);
       raw.push({
         issue,
@@ -58,36 +58,6 @@ export function buildChronicleStream(weeks: WeekEntry[], months: MonthMeta[]): S
   });
 
   return raw.map((item, index) => ({ ...item, index }));
-}
-
-export interface InitialLocation {
-  year: number;
-  month: number | null;
-  seqInMonth: number | null;
-  legacyWeek: number | null;
-}
-
-export function resolveInitialIndex(
-  items: StreamItem[],
-  loc: InitialLocation,
-  now: Date = new Date(),
-): number {
-  if (items.length === 0) return 0;
-  if (loc.legacyWeek !== null) {
-    const idx = items.findIndex((it) => it.week === loc.legacyWeek);
-    if (idx >= 0) return idx;
-  }
-  if (loc.month !== null) {
-    const monthItems = items.filter((it) => it.month === loc.month);
-    if (monthItems.length > 0) {
-      const pos = Math.min(monthItems.length - 1, Math.max(0, (loc.seqInMonth ?? 1) - 1));
-      return monthItems[pos].index;
-    }
-  }
-  // 기본 진입: 현재 월 첫 사건(또는 마지막 사건)
-  const currentMonth = now.getMonth() + 1;
-  const monthIdx = items.findIndex((it) => it.month === currentMonth);
-  return monthIdx >= 0 ? monthIdx : items.length - 1;
 }
 
 /** "2026-11-15" -> "2026.11.15" */

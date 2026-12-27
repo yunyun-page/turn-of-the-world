@@ -61,13 +61,7 @@ export function useStatusAnnouncement() {
     [cancelPending, commitMessage],
   );
 
-  const clear = useCallback(() => {
-    cancelPending();
-    lastMessageRef.current = '';
-    setMessage('');
-  }, [cancelPending]);
-
   useEffect(() => cancelPending, [cancelPending]);
 
-  return { message, announce, clear };
+  return { message, announce };
 }

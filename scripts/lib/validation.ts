@@ -13,6 +13,42 @@ export const MAX_ISSUE_ID_LENGTH = 64;
 export const BLUR_DATA_URL_PATTERN = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 export const MAX_BLUR_DATA_URL_LENGTH = 4096;
 
+/** 기간 이벤트(endDate)의 최대 허용 기간(일) */
+export const MAX_EVENT_SPAN_DAYS = 366;
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isValidIsoDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !ISO_DATE_PATTERN.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+/**
+ * 이슈 시작일(date)과 선택적 종료일(endDate)의 형식·순서·기간을 검증한다.
+ * - date/endDate 모두 실제 존재하는 YYYY-MM-DD 날짜여야 한다.
+ * - endDate가 있으면 date 이상이어야 하고 기간은 MAX_EVENT_SPAN_DAYS 이하여야 한다.
+ */
+export function validateIssueDateRange(date: unknown, endDate: unknown): ValidationResult {
+  if (!isValidIsoDate(date)) {
+    return { ok: false, reason: `date must be a valid YYYY-MM-DD date (got ${JSON.stringify(date)})` };
+  }
+  if (endDate === undefined) return { ok: true };
+  if (!isValidIsoDate(endDate)) {
+    return { ok: false, reason: `endDate must be a valid YYYY-MM-DD date (got ${JSON.stringify(endDate)})` };
+  }
+  if (endDate < date) {
+    return { ok: false, reason: `endDate ${endDate} is earlier than date ${date}` };
+  }
+  const start = Date.parse(`${date}T00:00:00Z`);
+  const end = Date.parse(`${endDate}T00:00:00Z`);
+  const spanDays = Math.round((end - start) / 86_400_000) + 1;
+  if (spanDays > MAX_EVENT_SPAN_DAYS) {
+    return { ok: false, reason: `event span ${spanDays} days exceeds ${MAX_EVENT_SPAN_DAYS} days` };
+  }
+  return { ok: true };
+}
+
 export function isValidIssueId(id: unknown): id is string {
   return (
     typeof id === 'string' &&
@@ -22,7 +58,7 @@ export function isValidIssueId(id: unknown): id is string {
   );
 }
 
-export type ValidationResult<T = Record<string, never>> =
+export type ValidationResult<T = object> =
   | ({ ok: true } & T)
   | { ok: false; reason: string };
 

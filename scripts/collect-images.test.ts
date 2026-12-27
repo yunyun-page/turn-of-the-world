@@ -80,6 +80,13 @@ describe('CLI parsing and URL allowlist', () => {
       weekTo: 14,
       concurrency: 8,
     });
+    assert.deepEqual(parseCliArgs(['--weeks', '7']), {
+      year: 2026,
+      force: false,
+      weekFrom: 7,
+      weekTo: 7,
+      concurrency: 4,
+    });
     assert.throws(() => parseCliArgs(['--concurrency', '0']), /Invalid --concurrency/);
     assert.throws(() => parseCliArgs(['1999']), /Invalid year/);
   });
@@ -198,6 +205,48 @@ describe('SSRF, manual redirect validation, and streaming size limit', () => {
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
+  });
+
+  it('returns null when NASA search or collection JSON is malformed', async () => {
+    const baseOptions = {
+      pacer: new HostPacer({ minIntervalsMs: {} }),
+      retryBaseMs: 1,
+      post429SleepMs: 1,
+      warn: () => {},
+    };
+
+    const badSearch = createCollectorContext({
+      ...baseOptions,
+      fetchFn: async () => new Response('not json', { status: 200 }),
+    });
+    assert.equal(await searchNasa('Mars', badSearch), null);
+
+    const badCollection = createCollectorContext({
+      ...baseOptions,
+      fetchFn: async (input) => {
+        const url = String(input);
+        if (url.startsWith('https://images-api.nasa.gov/search')) {
+          return new Response(
+            JSON.stringify({
+              collection: {
+                items: [
+                  {
+                    href: 'https://images-assets.nasa.gov/image/X/collection.json',
+                    data: [{ nasa_id: 'X', title: 'X' }],
+                  },
+                ],
+              },
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          );
+        }
+        if (url === 'https://images-assets.nasa.gov/image/X/collection.json') {
+          return new Response('not json', { status: 200 });
+        }
+        throw new Error(`unexpected fetch to ${url}`);
+      },
+    });
+    assert.equal(await searchNasa('Mars', badCollection), null);
   });
 
   it('follows allowlisted relative/absolute redirects, enforces hop limit, and preserves 429/5xx retries across hops', async () => {
@@ -645,14 +694,14 @@ describe('Concurrency, in-flight promise caches, atomic reservation, and throttl
   });
 });
 
-describe('205-issue benchmark and mid-flight interruption safety', () => {
-  it('benchmarks all 205 non-slot issues from 2026/weeks.json with 0ms cache-hit sleep and >=3x speedup', async () => {
+describe('non-slot issue benchmark and mid-flight interruption safety', () => {
+  it('benchmarks all non-slot issues from 2026/weeks.json with 0ms cache-hit sleep and >=2x speedup', async () => {
     const png = await getTestPng();
     const rawWeeks = JSON.parse(
       readFileSync(join(root, 'src', 'data', '2026', 'weeks.json'), 'utf8'),
     ) as WeekEntry[];
 
-    // Strip existing images to simulate a full collection run over all 205 non-slot issues
+    // Strip existing images to simulate a full collection run over all non-slot issues
     const weeks: WeekEntry[] = structuredClone(rawWeeks);
     let nonSlotCount = 0;
     const uniqueWikiPhrases = new Set<string>();
@@ -669,7 +718,7 @@ describe('205-issue benchmark and mid-flight interruption safety', () => {
         }
       }
     }
-    assert.equal(nonSlotCount, 205);
+    assert.ok(nonSlotCount >= 205, `expected at least 205 non-slot issues, got ${nonSlotCount}`);
 
     const tmpDir = mkdtempSync(join(tmpdir(), 'totw-bench-'));
     const weeksPath = join(tmpDir, 'weeks.json');
@@ -677,7 +726,7 @@ describe('205-issue benchmark and mid-flight interruption safety', () => {
 
     try {
       // Scale factor 1/50th of real pacing (10ms wiki, 14ms commons, 10ms nasa, 4ms RTT = 200ms real RTT)
-      // so the full 205-issue benchmark runs in ~2-3s while faithfully reflecting mixed Wikipedia + Commons runs.
+      // so the full non-slot benchmark runs in ~2-3s while faithfully reflecting mixed Wikipedia + Commons runs.
       const SCALE = 50;
       const wikiInterval = 500 / SCALE; // 10ms
       const commonsInterval = 700 / SCALE; // 14ms
@@ -805,7 +854,7 @@ describe('205-issue benchmark and mid-flight interruption safety', () => {
         (wikiNetworkCalls + commonsNetworkCalls + downloadCalls) * networkRttMs;
       const speedup = serialBaselineMs / concurrentMs;
 
-      assert.equal(result.attempted, 205);
+      assert.equal(result.attempted, nonSlotCount);
       assert.ok(result.attached >= 200, `expected >=200 attached, got ${result.attached}`);
       assert.ok(
         wikiNetworkCalls < totalWikiLookups,

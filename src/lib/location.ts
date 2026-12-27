@@ -1,10 +1,28 @@
-import type { YearIndex, YearNavManifest } from '../types/chronicle';
+import type { CategoryId, YearIndex, YearNavManifest } from '../types/chronicle';
+import { isCategoryId } from './category';
+
+export const SITE_ORIGIN = 'https://turn-of-the-world.pages.dev';
 
 export interface InitialLocation {
   year: number;
   month: number | null;
   seqInMonth: number | null;
   legacyWeek: number | null;
+}
+
+/** URL 쿼리(`?cat=world`)에서 카테고리 필터를 읽는다. */
+export function parseCategoryFilter(): CategoryId | null {
+  try {
+    const raw = new URLSearchParams(window.location.search).get('cat');
+    return isCategoryId(raw) ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 경로 + 선택적 카테고리 쿼리 문자열 */
+export function buildRouteUrl(path: string, category: CategoryId | null): string {
+  return category ? `${path}?cat=${category}` : path;
 }
 
 /**
@@ -16,6 +34,14 @@ export function parseLocation(years: YearIndex[]): InitialLocation {
   const fallbackYear = years[0]?.year ?? 2026;
   try {
     const pathname = window.location.pathname;
+    // 빈 연도(데이터 준비 중) 라우트: `/{year}`
+    const yearOnlyMatch = pathname.match(/^\/(\d{4})\/?$/);
+    if (yearOnlyMatch) {
+      const yearNum = Number(yearOnlyMatch[1]);
+      const year = years.some((y) => y.year === yearNum) ? yearNum : fallbackYear;
+      return { year, month: null, seqInMonth: null, legacyWeek: null };
+    }
+
     const monthMatch = pathname.match(/^\/(\d{4})\/(\d{1,2})(?:\/(\d{1,3}))?\/?$/);
     if (monthMatch) {
       const yearNum = Number(monthMatch[1]);
@@ -57,6 +83,7 @@ export function resolvePrefetchMonth(loc: InitialLocation): number | null {
 export function resolveInitialIndexFromNav(
   nav: YearNavManifest,
   loc: InitialLocation,
+  now: Date = new Date(),
 ): { index: number; month: number } {
   if (nav.totalCount <= 0) return { index: 0, month: 1 };
 
@@ -79,7 +106,7 @@ export function resolveInitialIndexFromNav(
   }
 
   // 기본 진입: 현재 월 첫 사건(또는 마지막 사건)
-  const currentMonth = new Date().getMonth() + 1;
+  const currentMonth = now.getMonth() + 1;
   const currentStart = nav.monthStartIndices[currentMonth - 1] ?? -1;
   if (currentStart >= 0) {
     return { index: currentStart, month: currentMonth };

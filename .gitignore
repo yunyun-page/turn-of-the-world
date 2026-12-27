@@ -9,3 +9,7 @@ dist/
 .stitch/after-refactor-*
 .stitch/refactor-brief.md
 /refactor-brief.md
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

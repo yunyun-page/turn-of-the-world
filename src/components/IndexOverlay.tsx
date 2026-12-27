@@ -16,7 +16,8 @@ import { CATEGORY_META, CATEGORY_ORDER } from '../lib/category';
 import { formatDateRange, formatShortDate } from '../lib/chronicleStream';
 import { buildThumbnailSrcSet, getImageVariantSrc, THUMBNAIL_IMAGE_SIZES } from '../lib/responsiveImage';
 import { resolveContentLang } from '../lib/lang';
-import type { IndexManifestItem, MonthMeta } from '../types/chronicle';
+import { t } from '../lib/i18n';
+import type { CategoryId, IndexManifestItem, MonthMeta } from '../types/chronicle';
 import { LocalizedText } from './LocalizedText';
 
 function highlightMatch(text: string, query: string): ReactNode {
@@ -256,18 +257,18 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
           <div className="flex h-full items-center justify-center p-6">
             <div className="flex flex-col items-center gap-2 text-paper-dim">
               <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
-              <span className="font-mono text-xs">전체 인덱스 불러오는 중…</span>
+              <span className="font-mono text-xs">{t('index.loading')}</span>
             </div>
           </div>
         ) : filterActive && filteredCount === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-sm text-paper-dim">
-            <p>조건에 맞는 사건이 없습니다.</p>
+            <p>{t('index.emptyFilter')}</p>
             <button
               type="button"
               onClick={onClearFilters}
               className="rounded-lg bg-panel px-3 py-1.5 text-xs font-medium text-paper ring-1 ring-outline hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
             >
-              필터 지우기
+              {t('index.clearFilters')}
             </button>
           </div>
         ) : (
@@ -275,9 +276,11 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
             {filterActive && (
               <p className="mb-4 font-mono text-xs text-paper-dim" role="status">
                 {activeCategory
-                  ? `${CATEGORY_META[activeCategory as keyof typeof CATEGORY_META]?.label ?? ''} · `
-                  : ''}
-                검색 결과 {filteredCount}건
+                  ? t('index.resultSummaryWithCategory', {
+                      category: CATEGORY_META[activeCategory as keyof typeof CATEGORY_META]?.label ?? '',
+                      count: filteredCount,
+                    })
+                  : t('index.resultSummary', { count: filteredCount })}
               </p>
             )}
             <div
@@ -303,7 +306,7 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
                         <div className="flex items-baseline justify-between border-b border-outline-variant pb-2">
                           <div className="flex items-baseline gap-2">
                             <h3 className="font-display text-lg font-bold text-paper">
-                              {row.month.month}월
+                              {t('index.monthHeading', { month: row.month.month })}
                             </h3>
                             <LocalizedText as="span" lang="en" className="text-xs text-paper-dim">
                               {row.month.title}
@@ -325,7 +328,10 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
                                   return (
                                     <span
                                       key={category}
-                                      title={`${CATEGORY_META[category].label} ${n}`}
+                                      title={t('index.categoryCountTitle', {
+                                        category: CATEGORY_META[category].label,
+                                        count: n,
+                                      })}
                                       className="h-1.5 rounded-full"
                                       style={{
                                         width: `${Math.max(6, Math.min(28, n * 3))}px`,
@@ -336,7 +342,7 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
                                 })}
                               </span>
                             )}
-                            {row.count}건
+                            {t('index.monthCount', { count: row.count })}
                           </span>
                         </div>
                       </section>
@@ -379,6 +385,8 @@ interface IndexOverlayProps {
   months: MonthMeta[];
   activeId: string | null;
   activeMonth: number;
+  categoryFilter?: CategoryId | null;
+  onCategoryFilterChange?: (category: CategoryId | null) => void;
   onSelectIndex: (index: number) => void;
   onClose: () => void;
   reduceMotion: boolean;
@@ -394,6 +402,8 @@ function IndexOverlayComponent({
   months,
   activeId,
   activeMonth,
+  categoryFilter,
+  onCategoryFilterChange,
   onSelectIndex,
   onClose,
   reduceMotion,
@@ -401,7 +411,12 @@ function IndexOverlayComponent({
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<VirtualIndexListHandle | null>(null);
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [localCategory, setLocalCategory] = useState<CategoryId | null>(null);
+  const activeCategory = categoryFilter !== undefined ? categoryFilter : localCategory;
+  const setActiveCategory = (category: CategoryId | null) => {
+    if (onCategoryFilterChange) onCategoryFilterChange(category);
+    if (categoryFilter === undefined) setLocalCategory(category);
+  };
   const [gridColumns, setGridColumns] = useState<number>(computeGridColumns);
   const deferredQuery = useDeferredValue(query);
   const normalizedQuery = deferredQuery.trim().toLowerCase();
@@ -409,7 +424,7 @@ function IndexOverlayComponent({
   useEffect(() => {
     if (!open) {
       setQuery('');
-      setActiveCategory(null);
+      setLocalCategory(null);
     }
   }, [open]);
 
@@ -463,21 +478,21 @@ function IndexOverlayComponent({
     <ModalDialog
       open={open}
       onClose={onClose}
-      ariaLabel="전체 연대기 인덱스"
+      ariaLabel={t('index.title')}
       reduceMotion={reduceMotion}
       initialFocusRef={closeBtnRef}
       className="flex flex-col bg-ink/98 backdrop-blur-md"
     >
       <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4">
         <div className="flex min-w-0 items-baseline gap-2">
-          <h2 className="font-display text-base font-bold text-paper">전체 연대기 인덱스</h2>
+          <h2 className="font-display text-base font-bold text-paper">{t('index.title')}</h2>
           <span className="hidden truncate font-mono text-xs text-paper-dim sm:inline">
-            전체 {totalCount ?? items.length}건
+            {t('index.totalCount', { count: totalCount ?? items.length })}
           </span>
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
           <label className="relative flex min-w-0 max-w-xs flex-1 items-center">
-            <span className="sr-only">연대기 검색</span>
+            <span className="sr-only">{t('index.searchLabel')}</span>
             <Search
               className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-paper-dim"
               aria-hidden="true"
@@ -486,14 +501,14 @@ function IndexOverlayComponent({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="헤드라인·날짜·카테고리 검색"
+              placeholder={t('index.searchPlaceholder')}
               className="min-h-8 w-full rounded-lg bg-panel py-1 pl-8 pr-7 text-xs text-paper ring-1 ring-outline transition placeholder:text-paper-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                aria-label="검색어 지우기"
+                aria-label={t('index.searchClear')}
                 className="absolute right-1.5 rounded-full p-1 text-paper-dim hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
               >
                 <X className="h-3 w-3" aria-hidden="true" />
@@ -504,7 +519,7 @@ function IndexOverlayComponent({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="닫기 (Esc)"
+            aria-label={t('index.closeLabel')}
             className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-paper hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -526,6 +541,7 @@ function IndexOverlayComponent({
               key={m.month}
               type="button"
               disabled={count === 0}
+              aria-label={t('nav.monthJumpLabel', { month: m.month })}
               onClick={() => listRef.current?.jumpToMonth(m.month)}
               className={`shrink-0 rounded-full px-3 py-1 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30 ${
                 isCurrent
@@ -533,7 +549,7 @@ function IndexOverlayComponent({
                   : 'text-paper-dim hover:bg-white/10 hover:text-paper'
               }`}
             >
-              {m.month}월 <span className="font-mono">{count}</span>
+              {t('nav.monthShort', { month: m.month })} <span className="font-mono">{count}</span>
             </button>
           );
         })}
@@ -541,7 +557,9 @@ function IndexOverlayComponent({
 
       {/* 카테고리 필터 칩 */}
       <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5">
-        <span className="mr-1 shrink-0 text-[11px] font-medium text-paper-dim">카테고리</span>
+        <span className="mr-1 shrink-0 text-[11px] font-medium text-paper-dim">
+          {t('index.categoryLabel')}
+        </span>
         <button
           type="button"
           onClick={() => setActiveCategory(null)}
@@ -552,7 +570,7 @@ function IndexOverlayComponent({
               : 'text-paper-dim hover:bg-white/10 hover:text-paper'
           }`}
         >
-          전체
+          {t('index.categoryAll')}
         </button>
         {CATEGORY_ORDER.map((category) => {
           const meta = CATEGORY_META[category];
@@ -602,7 +620,7 @@ function IndexOverlayComponent({
       />
 
       <div className="shrink-0 border-t border-white/10 px-4 py-2 text-center text-[11px] text-paper-dim">
-        사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)
+        {t('index.footer')}
       </div>
     </ModalDialog>
   );
@@ -620,6 +638,8 @@ export const IndexOverlay = memo(IndexOverlayComponent, (prev, next) => {
     prev.months === next.months &&
     prev.activeId === next.activeId &&
     prev.activeMonth === next.activeMonth &&
+    prev.categoryFilter === next.categoryFilter &&
+    prev.onCategoryFilterChange === next.onCategoryFilterChange &&
     prev.onSelectIndex === next.onSelectIndex &&
     prev.onClose === next.onClose &&
     prev.reduceMotion === next.reduceMotion

@@ -6,6 +6,7 @@ import {
   resolvePrefetchMonth,
   type InitialLocation,
 } from '../lib/location';
+import { reportClientError } from '../lib/observability';
 import yearsRaw from './years.json';
 
 export const YEARS = yearsRaw as YearIndex[];
@@ -119,7 +120,9 @@ export function prefetchInitialChronicle(loc: InitialLocation): void {
   const targetMonth = resolvePrefetchMonth(loc);
 
   if (targetMonth !== null) {
-    void loadMonthItems(safeYear, targetMonth).catch(() => {});
+    void loadMonthItems(safeYear, targetMonth).catch((err) => {
+      reportClientError(`initial month ${targetMonth} prefetch failed`, err);
+    });
   }
 
   void navPromise
@@ -130,5 +133,7 @@ export function prefetchInitialChronicle(loc: InitialLocation): void {
       }
       return undefined;
     })
-    .catch(() => {});
+    .catch((err) => {
+      reportClientError('initial nav prefetch failed', err);
+    });
 }

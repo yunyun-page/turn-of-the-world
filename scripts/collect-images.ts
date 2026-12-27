@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import type { IssueImage, IssueItem, WeekEntry } from '../src/types/chronicle';
 import { isValidIssueId, resolveSafeImageOutputPath } from './lib/validation';
 import { IMAGE_FULL_WIDTH, IMAGE_VARIANT_WIDTHS } from '../src/lib/responsiveImage';
+import { detectContentLang } from '../src/lib/lang';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -72,6 +73,10 @@ export function parseCliArgs(args: string[]): CliOptions {
         const [a, b] = val.split('-').map(Number);
         weekFrom = a;
         weekTo = b;
+      } else if (val && /^\d+$/.test(val)) {
+        const week = Number(val);
+        weekFrom = week;
+        weekTo = week;
       }
     } else if (arg === '--concurrency' || arg.startsWith('--concurrency=')) {
       const val = arg.startsWith('--concurrency=') ? arg.slice('--concurrency='.length) : args[++i];
@@ -607,7 +612,12 @@ export async function searchNasa(
     return null;
   }
   if (!res.ok) return null;
-  const json = (await res.json()) as any;
+  let json: any;
+  try {
+    json = await res.json();
+  } catch {
+    return null;
+  }
   const items: any[] = json?.collection?.items ?? [];
   for (const item of items) {
     const href = item?.href;
@@ -622,7 +632,14 @@ export async function searchNasa(
       continue;
     }
     if (!colRes.ok) continue;
-    const links: string[] = await colRes.json();
+    let rawLinks: unknown;
+    try {
+      rawLinks = await colRes.json();
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(rawLinks)) continue;
+    const links = rawLinks.filter((u): u is string => typeof u === 'string');
     const jpg = links.find((u) => /\.jpe?g$/i.test(u) && !/thumb|small|~small/i.test(u)) ?? links[0];
     if (!jpg) continue;
     return {
@@ -781,7 +798,13 @@ export async function collectImages(options: CollectImagesOptions): Promise<Coll
     if (aborted) return;
     attempted += 1;
 
-    const candidate = await selectAndReserveCandidate(issue, ctx);
+    let candidate: CommonsCandidate | null;
+    try {
+      candidate = await selectAndReserveCandidate(issue, ctx);
+    } catch (err) {
+      log(`skip(error) ${issue.id}: ${err instanceof Error ? err.message : err}`);
+      return;
+    }
     if (!candidate) {
       log(`skip(no image) ${issue.id} "${issue.headline.slice(0, 50)}"`);
       return;
@@ -837,11 +860,13 @@ export async function collectImages(options: CollectImagesOptions): Promise<Coll
         path: resolveSafeImageOutputPath(imagesDir, `${issue.id}-${width}w`),
         buf: variantBufs[idx],
       }));
+      const caption = candidate.caption || issue.headline;
       const image: IssueImage = {
         src: `/images/${year}/${fileName}`,
         blurDataUrl: `data:image/jpeg;base64,${blurBuf.toString('base64')}`,
+        lang: detectContentLang(`${caption} ${issue.headline}`) ?? issue.lang ?? 'en',
         alt: issue.headline,
-        caption: candidate.caption || issue.headline,
+        caption,
         credit: candidate.credit,
         license: candidate.license,
         sourceUrl: candidate.sourceUrl,

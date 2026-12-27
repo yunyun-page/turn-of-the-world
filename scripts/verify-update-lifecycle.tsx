@@ -167,7 +167,7 @@ const { IndexOverlay } = await import('../src/components/IndexOverlay');
 const { buildChronicleStream } = await import('../src/lib/chronicleStream');
 import type { IndexManifestItem, MonthMeta, WeekEntry, YearIndex } from '../src/types/chronicle';
 
-const TEST_YEARS: YearIndex[] = [{ year: 2026, subtitle: '2026', totalIssues: 2 }];
+const TEST_YEARS: YearIndex[] = [{ year: 2026, weeks: 52 }];
 
 interface FetchRecord {
   url: string;
@@ -187,12 +187,12 @@ function resetEnv() {
 async function mountComponent(element: React.ReactElement): Promise<{ container: HTMLDivElement; root: Root; unmount: () => Promise<void> }> {
   const container = happyWindow.document.createElement('div');
   happyWindow.document.body.appendChild(container);
-  const root = createRoot(container);
+  const root = createRoot(container as unknown as Element);
   await act(async () => {
     root.render(element);
   });
   return {
-    container,
+    container: container as unknown as HTMLDivElement,
     root,
     unmount: async () => {
       await act(async () => {
@@ -494,7 +494,7 @@ async function testMemoizedChildBoundaries() {
   function wrapMemoForCounting<P extends object>(
     memoComp: unknown,
     name: keyof typeof counts,
-  ): React.MemoExoticComponent<React.ComponentType<P>> {
+  ) {
     const m = memoComp as { type: React.FC<P>; compare?: (prev: P, next: P) => boolean };
     const Inner: React.FC<P> = (props) => {
       counts[name] += 1;
@@ -510,6 +510,7 @@ async function testMemoizedChildBoundaries() {
 
   const months: MonthMeta[] = Array.from({ length: 12 }, (_, idx) => ({
     month: idx + 1,
+    season: 'winter',
     title: `${idx + 1}월`,
     themeLine: `${idx + 1}월 테마`,
     accentColor: idx === 0 ? '#ee5a36' : '#3b82f6',
@@ -518,11 +519,13 @@ async function testMemoizedChildBoundaries() {
   const weeks: WeekEntry[] = [
     {
       week: 1,
-      startDate: '2026-01-01',
-      endDate: '2026-01-07',
+      code: 'W01',
+      month: 1,
+      dateRange: '2026.01.01 – 01.07',
       issues: [
         {
           id: '2026-01-01-a',
+          priority: 'lead',
           date: '2026-01-01',
           category: 'world',
           region: 'Global',
@@ -540,6 +543,7 @@ async function testMemoizedChildBoundaries() {
         },
         {
           id: '2026-01-03-b',
+          priority: 'sub',
           date: '2026-01-03',
           category: 'tech',
           region: 'Global',
@@ -619,6 +623,7 @@ async function testMemoizedChildBoundaries() {
 
     const handleStep = useCallback((delta: number) => goToIndex(activeIndex + delta), [goToIndex, activeIndex]);
     const handleYearChange = useCallback(() => {}, []);
+    const noop = useCallback(() => {}, []);
     const handleToggleIndex = useCallback(() => setIndexOpen((v) => !v), []);
     const handleCloseIndex = useCallback(() => setIndexOpen(false), []);
     const handleCloseLightbox = useCallback(() => setLightboxOpen(false), []);
@@ -652,6 +657,8 @@ async function testMemoizedChildBoundaries() {
           onStep={handleStep}
           indexOpen={indexOpen}
           onToggleIndex={handleToggleIndex}
+          shortcutsEnabled={true}
+          onToggleShortcuts={noop}
           reduceMotion={true}
         />
         <TrackedFocusIssueStage

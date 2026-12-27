@@ -104,11 +104,14 @@ function chronicleChunksPlugin(command: string): Plugin {
     },
     configureServer(server) {
       const dataDir = join(ROOT_DIR, 'src', 'data');
-      server.watcher.on('change', (changedPath) => {
+      const invalidateBundle = (changedPath: string) => {
         if (changedPath.startsWith(dataDir)) {
           cached = null;
         }
-      });
+      };
+      server.watcher.on('change', invalidateBundle);
+      server.watcher.on('add', invalidateBundle);
+      server.watcher.on('unlink', invalidateBundle);
 
       server.middlewares.use((req, res, next) => {
         const reqPath = ((req as { url?: string }).url ?? '').split('?')[0];

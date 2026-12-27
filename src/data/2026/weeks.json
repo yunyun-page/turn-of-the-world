@@ -7699,6 +7699,156 @@
           "license": "Public domain",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_President_Ferdinand_R._Marcos,_Jr_(cropped2).jpg"
         }
+      },
+      {
+        "id": "2026-w52-02",
+        "priority": "sub",
+        "category": "tech",
+        "lang": "en",
+        "region": "Americas",
+        "date": "2026-12-22",
+        "headline": "SpaceX's Starship completes first fully recovered superheavy mission",
+        "summary": "SpaceX lands Starship Flight 16 at the Boca Chica spaceport in Texas, successfully catching the booster with the launch tower and marking the first fully recovered superheavy rocket mission.",
+        "sources": [
+          {
+            "publisher": "Space.com",
+            "title": "Space.com",
+            "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt"
+          },
+          {
+            "publisher": "Wikipedia",
+            "title": "Current events — December 22, 2026",
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_22"
+          }
+        ],
+        "image": {
+          "src": "/images/2026/2026-w52-02.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAIBBAP/xAAiEAACAgIBAwUAAAAAAAAAAAABAgADBBEhEhOBFCMxQWH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAAL/xAAXEQEBAQEAAAAAAAAAAAAAAAABABEh/9oADAMBAAIRAxEAPwD2E562uN7jYK9eufqdNY63C71uTVQotym5JRxo74kuWjvbTExjEcjaUe6tw3p2OvMurKaqywnGft2HbqR8+YiZTaFDKbrVZ/bx7kX9BMRETkPb/9k=",
+          "lang": "en",
+          "alt": "SpaceX's Starship completes first fully recovered superheavy mission",
+          "caption": "SpaceX Starship ignition during its launch on IFT-5.",
+          "credit": "Steve Jurvetson",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SpaceX_Starship_ignition_during_IFT-5.jpg"
+        }
+      },
+      {
+        "id": "2026-w52-03",
+        "priority": "sub",
+        "category": "sports",
+        "lang": "en",
+        "region": "Americas",
+        "date": "2026-12-22",
+        "headline": "NBA approves Las Vegas expansion franchise for 2029–30 season",
+        "summary": "The National Basketball Association approves an expansion team in Las Vegas, Nevada, to an ownership group led by Nancy Walton Laurie and her husband Bill, with play to begin in the 2029–30 season.",
+        "sources": [
+          {
+            "publisher": "AFP",
+            "title": "AFP",
+            "url": "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029"
+          },
+          {
+            "publisher": "Wikipedia",
+            "title": "Current events — December 22, 2026",
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_22"
+          }
+        ],
+        "image": {
+          "src": "/images/2026/2026-w52-03.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAQBAgMG/8QAIRABAQABBAICAwAAAAAAAAAAAQIAAxEhMQQSE0FRcYH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABcRAQEBAQAAAAAAAAAAAAAAAAEAERL/2gAMAwEAAhEDEQA/APKZ3jw9azckP3QZ0+KSa9tPn8rtlRZ7MNJQb5K1BR6vg6sVRLNyPFFHP87xl01NyMtq/W2MOmeSgfIpKF74zeNdLaO02xjKSkbMazponcuMYwydv//Z",
+          "alt": "NBA approves Las Vegas expansion franchise for 2029–30 season",
+          "caption": "Four-segment panorama of the Cosmopolitan , Bellagio , and Caesars Palace (left to right) from the Las Vegas Strip , across from the Bellagio fountains.",
+          "credit": "King of Hearts",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellagio_Las_Vegas_December_2013_panorama.jpg",
+          "lang": "en"
+        }
+      },
+      {
+        "id": "2026-w52-04",
+        "priority": "sub",
+        "category": "economy",
+        "lang": "en",
+        "region": "Global",
+        "date": "2026-12-23",
+        "headline": "China and U.S. extend trade truce for six months",
+        "summary": "U.S. president Donald Trump announces that China and the United States have agreed to extend their trade truce under the Busan Agreement for six months, maintaining existing tariff rates until July 10, 2027.",
+        "sources": [
+          {
+            "publisher": "AFP",
+            "title": "AFP",
+            "url": "https://www.afp.com/en/us-says-china-trade-truce-extended-until-july-10"
+          },
+          {
+            "publisher": "Wikipedia",
+            "title": "Current events — December 23, 2026",
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23"
+          }
+        ],
+        "image": {
+          "src": "/images/2026/2026-w52-04.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAUBAwQG/8QAJRAAAgEDAgYDAQAAAAAAAAAAAQIRAAMEEyEFBhIxUWEiMtGR/8QAFwEBAQEBAAAAAAAAAAAAAAAAAgMAAf/EABkRAAMBAQEAAAAAAAAAAAAAAAABAhExkf/aAAwDAQACEQMRAD8A6Mq5pcJEGG0tv4K8swdrsl37ner2f1vh2W+umsMvffb8qXp9KLfncu1TLzDr0s8v5E2Li3Wk9QCz7B/KVwYpawbKofuytHoUru4Fw+lbF4IzqRkZLXJ7ooget/NYPLt3SYC8vxebasJkeCaUpYgzdLjNlzl8BFa1fdHUR1QCY8UpStgdbP/Z",
+          "lang": "en",
+          "alt": "China and U.S. extend trade truce for six months",
+          "caption": "U.S. and Chinese officials continue discussions on the trade relationship between the two countries.",
+          "credit": "Tia Dufour, White House",
+          "license": "Public domain",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:US-China_7th_discussion_on_trading_issue.jpg"
+        }
+      },
+      {
+        "id": "2026-w52-05",
+        "priority": "sub",
+        "category": "climate",
+        "lang": "en",
+        "region": "Africa",
+        "date": "2026-12-24",
+        "headline": "Floods across Kinshasa kill at least 115 people",
+        "summary": "The death toll from significant flooding in recent days across Kinshasa, Democratic Republic of the Congo, rises to 115 people killed, with 12 others reported missing.",
+        "sources": [
+          {
+            "publisher": "Xinhua",
+            "title": "Xinhua",
+            "url": "https://english.news.cn/20261225/7b6a9830586d4c10b451ffe880f4228c/c.html"
+          },
+          {
+            "publisher": "Wikipedia",
+            "title": "Current events — December 24, 2026",
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+          }
+        ],
+        "image": {
+          "src": "/images/2026/2026-w52-05.webp",
+          "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCAAYABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAIFBgME/8QAIxAAAgIBAwMFAAAAAAAAAAAAAQIAESEDBBIFQYETFWFxkf/EABYBAQEBAAAAAAAAAAAAAAAAAAACAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwC79S1OD9QjisgL5mf9w3Iqyov4kjv9wEux+SmRf807EGJnj1HXo5UeIhkeRAGalOAMmT1dUKGQqCCKyIiStwLJwPEnz2iIgf/Z",
+          "lang": "en",
+          "alt": "Floods across Kinshasa kill at least 115 people",
+          "caption": "Kinshasa skyline seen from the Kempinski Hotel, 2019.",
+          "credit": "Garcia-Pavilion",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vue_Kinshasa.jpg"
+        }
+      },
+      {
+        "id": "2026-w52-06",
+        "priority": "sub",
+        "category": "world",
+        "lang": "en",
+        "region": "Africa",
+        "date": "2026-12-24",
+        "headline": "Libya reopens Tripoli International Airport after 12 years",
+        "summary": "Libya reopens Tripoli International Airport to commercial aviation, 12 years after fighting during the country's civil war severely damaged the facility. Prime Minister Abdul Hamid Dbeibeh also announces construction of a second airport terminal.",
+        "sources": [
+          {
+            "publisher": "DW",
+            "title": "DW",
+            "url": "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705"
+          },
+          {
+            "publisher": "Wikipedia",
+            "title": "Current events — December 24, 2026",
+            "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+          }
+        ]
       }
     ]
   },

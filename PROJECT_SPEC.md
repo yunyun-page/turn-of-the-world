@@ -1,8 +1,9 @@
 # PROJECT_SPEC.md — TOTW (Turn of the World)
 
-> **부제**: 세상의 한 주를 한 화면에 (`World events, week by week`)\
+> **부제**: 세상의 한 해를 한 화면씩 (`Turn of the World — interactive world chronicle`)\
 > **레포 / 패키지명**: `turn-of-the-world`\
-> **목적**: 특정 연도에 종속되지 않고, 전 세계 주요 사건을 **12개월 / 1주(W01\~W53)** 단위로 사진과 함께 넘겨보는 **완전 논스크롤(`100dvh`) 인터랙티브 연대기 웹 앱**.
+> **목적**: 특정 연도에 종속되지 않고, 전 세계 주요 사건을 **1월~12월 날짜순 단일 연속 스트림**으로 사진과 함께 한 화면에 하나씩 넘겨보는 인터랙티브 연대기 웹 앱.\
+> **최종 갱신**: 2026-12-27 (구버전 주차/벤토/타임라인 독 설계는 현재 구현 기준으로 대체됨)
 
 ---
 
@@ -10,29 +11,25 @@
 
 | 항목 | 명세 |
 | --- | --- |
-| 데스크톱 헤더 | `[TOTW]` 모노그램 배지 + `Turn of the World` + 연도 선택기 (`2026 ▾`) |
-| 모바일 헤더 / 파비콘 | `[TOTW]` 모노그램 + 연도 (`2026`) |
-| 메타 타이틀 | `TOTW — Turn of the World \| Weekly World Chronicle` |
-| URL 구조 | `/{year}/w{01..53}` (예: `/2026/w52`, `/2027/w01`). 정적 배포 환경에서는 해시/쿼리(`?y=2026&w=52`)로 대체 가능 |
+| 데스크톱/모바일 헤더 | `favicon.svg` 로고 + `Turn of the World` + 연도 선택기 + 카테고리 필터 + 연도 소개 버튼 |
+| 문서 타이틀 | `{month}월 · {YYYY.MM.DD} — TOTW \| Turn of the World` (빈 연도: `{year}년 연대기 준비 중 — TOTW \| Turn of the World`) |
+| Canonical | `https://turn-of-the-world.pages.dev/{year}/{MM}/{NN}` (필터 쿼리는 canonical에 포함하지 않음) |
+| 신규 라우트 | `/{year}/{MM}/{NN}` = 해당 월 `NN`번째 사건 (1-based). 카테고리 필터는 `?cat={category}` |
+| 빈 연도 라우트 | `/{year}` (예: `/2027`) — 데이터가 없는 연도는 `EmptyState` 표시, 연도 선택기는 유지 |
+| 레거시 호환 | `/{year}/w{NN}`, `?y={year}&w={NN}` → 첫 사건 기준 canonical 경로로 `replaceState` 치환 |
 
-> `TOTW`는 스포츠/게임 분야에서 *Team of the Week* 약자로 자주 쓰이므로, 데스크톱 헤더·OG 이미지·메타 설명에는 항상 `Turn of the World` 풀네임을 함께 표기한다.
+> `TOTW`는 *Team of the Week* 약자로도 쓰이므로 헤더·OG 이미지·메타 설명에 항상 `Turn of the World` 풀네임을 병기한다.
 
 ---
 
-## 2. 핵심 UX 원칙 (Zero Scroll / Fixed Viewport)
+## 2. 핵심 UX 원칙
 
-1. **페이지 스크롤 제로**: 어떤 뷰포트(모바일/태블릿/데스크톱)에서도 `html, body, #root`에 스크롤바가 생기면 안 된다.
-2. **멀티 이슈 벤토 레이아웃**: 한 주에 여러 주요 사건(`issues[]`, 주당 2\~4건 권장)을 한 화면에 동시에 배치하고, 클릭으로 포커스 이슈를 교체한다.
-3. **이중 축 탐색**: \*\*연도 → 12개월(계절/테마) → 주(W01\~W53)\*\*를 끊김 없이 넘나든다.
-4. **미디어 우선**: 사진이 화면의 중심이며, 모든 사진은 캡션·촬영자/출처·라이선스·원문 링크를 함께 표시한다.
-
-### 논스크롤 CSS 가드레일 (필수)
-
-* 루트 잠금: `html, body, #root { height: 100dvh; width: 100vw; overflow: hidden; }`
-* Header(`h-14`)와 Bottom Dock(`h-20`)에는 `shrink-0` 적용.
-* Main Stage와 내부 좌/우 Flex·Grid 래퍼에는 반드시 `flex-1 min-h-0 overflow-hidden` 적용.
-* 텍스트 클램프 강제: 헤드라인 `line-clamp-2`, 요약 `line-clamp-3`, 캡션 `truncate`.
-* 이미지 비율 고정: 모든 `<img>`는 부모 컨테이너를 채우는 `w-full h-full object-cover` (고정 `px` 높이 금지).
+1. **한 화면에 한 사건(Focus Stage)**: 한 사건의 대표 사진·날짜·카테고리·지역·헤드라인·요약·출처·사진 라이선스를 한 화면에 배치한다. 서브 이슈 벤토 그리드·별도 타임라인 독·주차 고정 페이지는 사용하지 않는다.
+2. **날짜순 연속 스트림**: 주차 경계 없이 연도 전체 사건이 날짜 오름차순(같은 날짜면 기간 이벤트 우선, 그다음 id) 단일 스트림으로 이어진다. 이동은 순환(wrap)한다.
+3. **미디어 우선 + 출처 투명성**: 사진이 중심이며 캡션·촬영자/기관·라이선스·원본 링크를 함께 표시한다. 이미지가 없으면 카테고리 그라데이션 타이포 폴백을 사용한다.
+4. **2차원 탐색**: ① 연도 → 월 → 사건 (TopBar 월 스트립·스크러버·방향키) ② 카테고리 필터(`?cat=`) ③ 전체 인덱스 검색·필터(`G`).
+5. **에디토리얼 레이어**: 연도 인트로 서사, 월별 테마 클러스터(해당 월 첫 사건으로 점프), 데이터/사진/서체 크레딧을 연도 소개 모달에서 제공한다.
+6. **접근성·복원력**: WCAG 2.2 AA(스킵 링크, 라이브 알리미, 단일 키 단축키 토글, 네이티브 `<dialog>` 포커스 트랩, `prefers-reduced-motion`), 에러 경계, 청크 실패 시 업데이트/새로고침 경로.
 
 ---
 
@@ -40,75 +37,70 @@
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
-│ TopBar (h-14, shrink-0)                                                 │
-│ [TOTW] Turn of the World  [2026 ▾]      [카테고리 필터] [자동재생] [그리드]│
+│ TopBar (shrink-0, 반응형 1~2행)                                          │
+│ 1행: [로고] Turn of the World  [연도 ▾] [카테고리 ▾] [연도 소개 ⓘ]        │
+│ 2행: [1월][2월]…[12월]  [◀ 194/210 ▶] [스크러버 단위|range]              │
+│      [자동재생] [단축키 G/F] [공유] [전체 인덱스]                         │
 ├─────────────────────────────────────────────────────────────────────────┤
-│ Main Stage (flex-1, min-h-0, overflow-hidden)                           │
-│                                                                         │
-│  ┌────────────────────────────────────┐ ┌────────────────────────────┐  │
-│  │ Focus Issue Stage (lg:col-span-7)  │ │ Sub Issues (lg:col-span-5) │  │
-│  │ - 풀블리드 대표 사진 (클릭 시 확대)  │ │ ┌────────────────────────┐ │  │
-│  │ - 하단 그라데이션: 캡션·출처·라이선스│ │ │ 이슈 2 (썸네일+제목)   │ │  │
-│  │ - 날짜·지역·카테고리 배지           │ │ ├────────────────────────┤ │  │
-│  │ - 헤드라인 (line-clamp-2)          │ │ │ 이슈 3 (썸네일+제목)   │ │  │
-│  │ - 2~3줄 요약 (line-clamp-3)        │ │ ├────────────────────────┤ │  │
-│  │ - 원문 출처 링크 (sources[])        │ │ │ 이슈 4 (썸네일+제목)   │ │  │
-│  └────────────────────────────────────┘ └────────────────────────────┘  │
-│  * 서브 이슈 4개 초과 시 우측 패널 내부 페이지네이션 (< 1/2 >), 스크롤 금지 │
+│ Main Stage (flex-1, min-h-0)                                            │
+│  FocusIssueStage (section aria-label="포커스 이슈")                      │
+│  - 날짜 스탬프(기간 이벤트는 범위 라벨) + 월 테마                          │
+│  - 대표 사진(모바일 16:10/최대 45dvh, 데스크톱 풀블리드 배경)              │
+│    · 민감 사진은 경고 배너 + "사진 표시하기" 옵트인 블러                   │
+│  - 카테고리·지역 배지 / 헤드라인(h1) / 요약                               │
+│  - 출처 링크 칩 + 사진 캡션·저작자·라이선스·원본 링크                      │
+│  - 라이트박스 모달(사진 클릭/F, Esc·백드롭 닫기)                          │
 ├─────────────────────────────────────────────────────────────────────────┤
-│ TimelineDock (h-20, shrink-0)                                           │
-│ [1월] [2월] [3월] ... [12월]                                            │
-│ W01 ──────────●─────────────────────────────────────────────────── W53 │
-│ (슬라이더 호버 시 해당 주차 날짜 + 대표 헤드라인 툴팁 프리뷰)              │
+│ 모달/오버레이 레이어 (네이티브 <dialog>, top layer)                       │
+│  - IndexOverlay: 검색 + 카테고리 칩 + 월 스트립 + 가상화 카드 그리드       │
+│  - YearIntro: 연도 서사 + 월별 테마 클러스터 + 크레딧                     │
+│  - Lightbox: 원본 비율 사진 + 캡션·라이선스                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│ 고정 레이어: UpdateBanner(사용자 시작), OnboardingTour(최초 1회)          │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 모바일 (`< lg`) 대응
-
-* 카드를 세로로 쌓지 않는다.
-* 상단에 \*\*이슈 선택 탭 칩(`1` · `2` · `3` · `4`)\*\*을 두고, 현재 포커스된 1건의 사진(상단 약 52%) + 요약 카드(하단 약 48%)를 `100dvh` 안에 맞춘다.
-* 좌우 스와이프는 **이전 주 ↔ 다음 주** 이동으로 동작한다.
+- 데스크톱(`lg+`)은 사진 풀블리드 위 하단 스크림 텍스트, 모바일(`<lg`)은 상단 미디어 + 하단 패널 구조다.
+- 레이아웃은 `min-h-dvh` 플렉스 컬럼 기반이며 모달 내부만 자체 스크롤(`thin-scroll`)을 허용한다.
 
 ---
 
-## 4. 권장 기술 스택 & 디렉터리 구조
+## 4. 기술 스택 & 디렉터리 구조
 
-* **프레임워크**: Vite + React + TypeScript (다년도 정적 데이터 배포 최적화)
-* **스타일링 / 애니메이션**: Tailwind CSS v4, Framer Motion (`AnimatePresence`, `layoutId`), Lucide React
-* **이미지 최적화**: `sharp` (로컬 WebP 변환 + `blurDataUrl` 생성)
-* **상태 관리**: Zustand 또는 React `useState` + URL 동기화
+- **프레임워크**: Vite 6 + React 19 + TypeScript 5.8
+- **스타일링**: Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React 아이콘
+- **애니메이션**: CSS 전환/키프레임 + 네이티브 `<dialog>` (framer-motion 미사용)
+- **가상화**: `@tanstack/react-virtual` (IndexOverlay 전용)
+- **이미지 처리**: `sharp` (수집 스크립트에서 WebP 1280px + 240w/640w + blurDataUrl 생성)
+- **상태 관리**: React `useState`/커스텀 훅 + URL 동기화 (외부 스토어 없음)
+- **테스트**: Node 내장 test runner(`tsx --test`) + `happy-dom`, Playwright(`@playwright/test`)
 
 ```text
 turn-of-the-world/
+├─ .github/workflows/            # build.yml(PR: test+build+E2E), deploy.yml(main: test+build+배포)
+├─ e2e/                          # Playwright 스펙 (navigation, overlays, category, intro-year, onboarding)
+├─ playwright.config.ts          # E2E 설정 (preview 웹서버 자동 기동)
 ├─ public/
-│  └─ images/
-│     └─ 2026/                    # w01-01.webp, w01-02.webp ... (연도별 분리)
+│  ├─ _headers, robots.txt, sitemap.xml, og-image.png, favicon.svg
+│  └─ images/{year}/{id}.webp, {id}-240w.webp, {id}-640w.webp
 ├─ scripts/
-│  ├─ generate-calendar.ts        # 연도별 52/53주(월~일) 날짜 범위 자동 생성
-│  ├─ collect-events.ts           # Wikipedia Current events / Guardian API 수집 초안
-│  ├─ collect-images.ts           # Wikimedia Commons(imageinfo) / NASA API 수집 초안
-│  └─ optimize-images.ts          # sharp로 1600px WebP 리사이징 + LQIP 생성
+│  ├─ verify-data.ts             # 데이터·이미지·자산 무결성 검증
+│  ├─ verify-build.ts            # 파생 청크 예산/누출 검증
+│  ├─ verify-chunks.ts, verify-bundle.ts
+│  ├─ verify-update-lifecycle.tsx
+│  ├─ collect-events.ts          # Wikipedia Current events → weeks.json 이슈 초안 (--weeks 지원)
+│  ├─ collect-images.ts          # Wikimedia Commons / NASA → sharp WebP + 변형 + lang
+│  ├─ generate-calendar.ts, generate-sitemap.ts, optimize-images.ts
+│  └─ lib/validation.ts          # ID/경로/blurDataUrl/날짜 범위 검증 헬퍼
 ├─ src/
-│  ├─ data/
-│  │  ├─ years.json               # 지원 연도 목록 ([2026] → 추후 2025, 2027 추가)
-│  │  └─ 2026/
-│  │     ├─ months.json           # 12개월 계절 테마·포인트 컬러·챕터명
-│  │     └─ weeks.json            # 53주 멀티 이슈 데이터
-│  ├─ types/
-│  │  └─ chronicle.ts             # YearIndex, MonthMeta, WeekEntry, IssueItem
-│  ├─ hooks/
-│  │  ├─ useWeekNavigation.ts     # 휠·키보드·스와이프·자동재생 통합 훅
-│  │  └─ useImagePreload.ts       # 현재 주차 기준 전후 2주 이미지 선로딩
-│  ├─ components/
-│  │  ├─ TopBar.tsx
-│  │  ├─ FocusIssueStage.tsx      # 좌측 포커스 이슈 + 라이트박스 모달
-│  │  ├─ SubIssuesGrid.tsx        # 우측 벤토 그리드 + 미니 페이지네이션
-│  │  ├─ TimelineDock.tsx         # 하단 12개월 점프 + 53주 스크러버
-│  │  └─ IndexOverlay.tsx         # 전체 주차 썸네일 그리드 오버레이 (단축키 G)
-│  ├─ App.tsx
-│  └─ main.tsx
-├─ PROJECT_SPEC.md
-└─ package.json
+│  ├─ main.tsx                   # 루트 마운트 + 프리마운트 프리페치
+│  ├─ App.tsx                    # 상태·라우팅·모달 통합 (훅 조합)
+│  ├─ components/                # TopBar, FocusIssueStage, IndexOverlay, YearIntro, EmptyState, ErrorBoundary, UpdateBanner, OnboardingTour, LiveAnnouncer, ModalDialog, LocalizedText
+│  ├─ hooks/                     # useChronicleData, useUrlSync, useShare, useAutoPlay, useWeekNavigation, useImagePreload, useAppUpdate, useStatusAnnouncement, useReducedMotion, usePresence
+│  ├─ lib/                       # chronicleStream, streamFilter, location, responsiveImage, lang, category, i18n(+i18n/ko.json), observability, fonts
+│  ├─ data/                      # years.json, {year}/weeks.json, {year}/months.json, intros.ts
+│  └─ types/chronicle.ts
+└─ tests/                        # 단위 테스트 (*.test.ts(x))
 ```
 
 ---
@@ -116,59 +108,73 @@ turn-of-the-world/
 ## 5. 데이터 스키마 (`src/types/chronicle.ts`)
 
 ```ts
-export type CategoryId =
-  | 'world'     // 국제·외교
-  | 'tech'      // 과학·기술·AI
-  | 'economy'   // 경제·시장
-  | 'climate'   // 기후·재난
-  | 'culture'   // 문화·엔터
-  | 'sports';   // 스포츠
+export type CategoryId = 'world' | 'tech' | 'economy' | 'climate' | 'culture' | 'sports';
 
 export interface SourceLink {
-  publisher: string;   // 예: "Reuters", "AP", "BBC", "The Guardian"
+  publisher: string;
   title: string;
-  url: string;
+  url: string; // HTTPS 필수
 }
 
 export interface IssueImage {
-  src: string;              // "/images/2026/w01-01.webp"
-  blurDataUrl?: string;     // 전환 시 깜빡임 방지용 저해상도 데이터
+  src: string;              // "/images/{year}/{id}.webp"
+  blurDataUrl?: string;     // base64 JPEG data URI (≤4096자)
+  lang?: string;            // BCP 47 (검증 필수, 예: "en", "ko")
   alt: string;
-  caption: string;          // 사진 장면 1줄 설명
-  credit: string;           // 촬영자 / 기관명
-  license: string;          // 예: "CC BY-SA 4.0", "Public Domain"
-  sourceUrl: string;        // 원본 파일 페이지 URL
+  caption: string;
+  credit: string;
+  license: string;          // NC/ND 금지
+  sourceUrl: string;        // HTTPS 필수
 }
 
 export interface IssueItem {
-  id: string;               // "2026-w01-01"
-  priority: 'lead' | 'sub'; // 주차 진입 시 기본 포커스 여부
+  id: string;               // "{year}-w{NN}-{NN}" (슬롯은 "-slot-" 포함)
+  priority: 'lead' | 'sub'; // 각 주차 issues에 lead 정확히 1개(또는 0개)
   category: CategoryId;
-  region: string;           // 예: "Global", "East Asia", "Europe", "Americas"
-  date: string;             // "2026-01-03"
-  headline: string;         // 35자 내외 권장 (line-clamp-2)
-  summary: string;          // 2~3문장 핵심 요약 (line-clamp-3)
-  image?: IssueImage;       // 없으면 타이포 + 카테고리 그라데이션 폴백
+  lang?: string;            // BCP 47 (검증 필수)
+  region: string;
+  date: string;             // "YYYY-MM-DD" (해당 연도와 일치)
+  endDate?: string;         // 기간 이벤트 종료일 "YYYY-MM-DD" (date 이상, 최대 366일)
+  headline: string;
+  summary: string;
+  impactScore?: number;     // 0~100 절대평가 영향력 점수
+  sensitive?: boolean;      // 민감·충격 사진 경고+옵트인 블러
+  image?: IssueImage;
   sources: SourceLink[];
 }
 
 export interface WeekEntry {
-  week: number;             // 1 ~ 53
-  code: string;             // "W01" ~ "W53"
-  month: number;            // 1 ~ 12 (과반수 요일이 속한 대표 월)
-  dateRange: string;        // "2026.01.01 – 01.04"
-  weekTheme?: string;       // 그 주를 묶는 한 줄 키워드 (선택)
-  issues: IssueItem[];      // 주당 1~5개 이슈
+  week: number;             // 1~53
+  code: string;             // "W01"~"W53"
+  month: number;            // 1~12
+  dateRange: string;
+  weekTheme?: string;
+  issues: IssueItem[];
 }
 
 export interface MonthMeta {
-  month: number;            // 1 ~ 12
+  month: number;            // 1~12
   season: 'winter' | 'spring' | 'summer' | 'autumn';
-  accentColor: string;      // HEX 포인트 컬러
-  title: string;            // 예: "January"
-  themeLine: string;        // 한 줄 요약
+  accentColor: string;      // HEX
+  title: string;
+  themeLine: string;        // 월별 테마 한 줄
 }
+
+export interface YearIndex { year: number; weeks: 52 | 53; } // years.json
 ```
+
+빌드 시 파생되는 경량 매니페스트:
+
+- `YearNavManifest`: `months`, `totalCount`, `monthStartIndices[12]`, `monthCounts[12]`, `weekToMonth`, `weekToIndex`
+- `IndexManifestItem`: `index`, `id`, `month`, `date`, `endDate?`, `category`, `lang?`, `sensitive?`, `headline`, `image?{src,alt,lang?}`
+- `StreamItem`: `{ issue, index, month, week, monthTheme? }` (월별 청크 항목)
+
+**스트림 규칙** (`src/lib/chronicleStream.ts`)
+
+- `-slot-` id를 포함한 플레이스홀더는 데이터 유무와 무관하게 항상 스트림·인덱스·사이트맵에서 제외한다.
+- 정렬: `date` 오름차순 → 기간 이벤트(`eventSpanDays`) 내림차순 → `id` 오름차순.
+- `formatDateRange(date, endDate)`는 같은 해면 `2026.03.01 – 03.14`, 다른 해면 양끝 연도 표기.
+- `resolveInitialIndexFromNav`가 레거시 주차 → 월/순번 → 현재 월 첫 사건 순으로 초기 인덱스를 결정한다.
 
 ---
 
@@ -176,54 +182,104 @@ export interface MonthMeta {
 
 | 입력 | 동작 |
 | --- | --- |
-| 마우스 휠 / 트랙패드 스크롤 | 이전 주 ↔ 다음 주 이동 (`250ms` 디바운스 적용) |
-| `←` / `→` | 이전 주 ↔ 다음 주 이동 (이동 시 해당 주의 `lead` 이슈 자동 포커스) |
-| `↑` / `↓` | 이전 달 ↔ 다음 달의 첫 주차로 점프 |
-| 숫자 키 `1` \~ `4` | 현재 주 내 해당 순서의 이슈로 포커스 즉시 전환 |
-| `Space` | 자동 재생 시작 / 일시정지 (주차 자동 전환) |
-| `G` | 전체 53주 인덱스 그리드 오버레이 토글 |
-| `F` | 현재 포커스 사진 전체 화면 라이트박스 토글 |
-| `Esc` | 열린 모달 / 오버레이 닫기 |
+| 마우스 휠 / 트랙패드 | 이전 사건 ↔ 다음 사건 (180ms 디바운스, 문서 스크롤 여유가 있으면 네이티브 스크롤 우선, 경계 350ms 쿨다운) |
+| 모바일 좌우 스와이프 | 이전 사건 ↔ 다음 사건 (수평 50px 이상) |
+| `←` / `→` | 이전 사건 ↔ 다음 사건 (순환, 필터 적용 시 필터된 뷰 기준) |
+| `↑` / `↓` | 이전 달 ↔ 다음 달의 첫 사건으로 점프 (비어 있는 월 건너뜀, 연도 순환) |
+| `Home` / `End` | 연도 첫 사건 / 마지막 사건으로 점프 |
+| `Space` | 자동 재생(4초 간격 슬라이드쇼) 시작 / 일시정지 (오버레이 열림 시 일시정지) |
+| `G` | 전체 연대기 인덱스 오버레이 토글 (단축키 토글 시 비활성) |
+| `F` | 사진 라이트박스 토글 (인덱스 오버레이 열림·이미지 없음·단축키 비활성 시 무시) |
+| `Esc` | 열린 오버레이·모달·라이트박스 닫기 + 자동 재생 정지 |
+| 연도 선택기 | 연도 전환 (필터는 유지, 해당 연도 데이터 없으면 빈 상태) |
+| 카테고리 선택기 | 스트림 필터 적용/해제, `?cat=` 동기화, 가장 가까운 매치로 이동 |
+| 연도 소개 버튼 | 연도 인트로·월별 테마·크레딧 모달, 테마 선택 시 해당 월 첫 사건으로 이동 |
+| 인덱스 검색/카테고리 칩 | 실시간 검색(헤드라인·날짜·카테고리 라벨) + 카테고리 필터(스트림과 공유) |
+| 스크러버 단위(사건/주/월) | range 입력으로 뷰 공간의 사건/주 첫 사건/월 첫 사건으로 점프 |
+
+- 단일 키 단축키(`G`, `F`)는 `totw-pref:shortcuts-enabled`(localStorage)로 토글하며 기본값은 켜짐이다.
+- 온보딩 투어는 최초 방문 시 3단계로 표시되고 `totw-pref:onboarding-seen`에 기억한다.
+- 입력 요소(`input`/`select`/`textarea`/contentEditable)에 포커스가 있거나 `Ctrl`/`Meta`/`Alt`/IME 조합 중에는 전역 단축키가 동작하지 않는다.
 
 ---
 
-## 7. 데이터 & 사진 확보 전략 (저작권·안정성 우선)
+## 7. URL & 상태 동기화
+
+- **URL 동기화**(`useUrlSync`): 현재 사건의 `/{year}/{MM}/{NN}`과 `?cat=`을 `history.pushState`로 반영, 초기 진입/레거시/`popstate` 보정은 `replaceState`. canonical과 문서 타이틀도 갱신한다.
+- **초기 로드**(`useChronicleData`): `loadYearNav` + 활성 월 청크를 원자적으로 로드. 월 청크는 온디맨드 로드하고 월 경계 4건 이내에서 인접 월을 백그라운드 프리페치(실패 시 1회 재시도 + `reportClientError` 로그). 로드된 월 청크는 활성 월 기준 순환거리 4개월 초과 시 LRU 해제(최대 9개 유지).
+- **인덱스 매니페스트**: IndexOverlay 오픈 또는 카테고리 필터 활성 시에만 온디맨드 로드. 실패 시 필터를 해제하고 전체 스트림으로 폴백한다.
+- **카테고리 필터 뷰**(`src/lib/streamFilter.ts`): 필터에 매칭되는 실제 스트림 인덱스 목록을 뷰 공간으로 압축하고, 뷰 기준 `monthStartIndices`/`monthCounts`/`weekStartIndices`를 계산한다. 네비게이션·TopBar·연도 인트로·인덱스 선택은 뷰 인덱스를 사용하고 실제 인덱스로 매핑한다. 필터 적용 직후 현재 사건이 필터 밖이면 가장 가까운 매치로 이동하며, 로딩/보정이 끝난 뒤 URL을 한 번만 갱신해 히스토리 중복을 막는다.
+- **popstate**: 뒤로가기/앞으로가기 시 연도·월/순번·`?cat=`을 다시 파싱해 상태를 복원한다.
+- **빈 연도**: `nav.totalCount === 0`이면 `/{year}`로 유지하고 TopBar(연도/카테고리/인트로) + `EmptyState`를 표시한다.
+- **공유**(`useShare`): Web Share API → 클립보드 복사 → URL 표시 폴백, 2.5초 안내 메시지.
+- **관측성**(`src/lib/observability.ts`): `reportClientError(scope, error)`는 `console.warn('[totw] scope: ...')`로 통일 로깅, `retryAsync`는 비차단 프리페치 재시도용.
+
+---
+
+## 8. 빌드 파이프라인 & 파생 에셋
+
+- `vite.config.ts` 플러그인 `totw-chronicle-chunks`가 `src/data/years.json`의 각 연도에 대해 빌드 타임에 파생 JSON을 생성하고 `virtual:chronicle-assets`로 URL 맵을 노출한다.
+  - `assets/chronicle-{year}-nav-{hash8}.json` (경량 네비게이션 매니페스트)
+  - `assets/chronicle-{year}-index-{hash8}.json` (IndexOverlay/필터용 인덱스: `summary`/`sources`/`blurDataUrl` 미포함)
+  - `assets/chronicle-{year}-m{MM}-{hash8}.json` (월별 사전 정렬 스트림 청크)
+- **빌드 예산 검증**(`verify-build.ts`): nav < 3KB, 월 청크 < 40KB, 최대 콜드 로드(nav+최대 월) < 40KB, `-slot-` 문자열 누출 금지, 인덱스에 `summary`/`sources`/`blurDataUrl` 미포함.
+- **번들 검증**: `verify-chunks.ts`(청크 크기/의존성), `verify-bundle.ts`(초기 청크에 framer-motion/vendor-motion 미포함).
+- **정적 배포 설정**(`public/_headers`): CSP `script-src 'self'`(폰트/CSS CDN만 예외), `/index.html` `no-store`, `/version.json` `no-cache, must-revalidate`, `/assets/*` immutable.
+
+---
+
+## 9. i18n & 접근성
+
+- **i18n** (`src/lib/i18n.ts`): `src/lib/i18n/ko.json` 단일 로케일 레지스트리(추가 시 `REGISTRY` 자동 등록 구조). `t(key, params)`는 중첩 키 조회 → `{param}` 보간 → 로케일/기본(ko) 폴백 → 키 문자열 폴백. `tList(key)`는 `tour.steps` 같은 배열 메시지용. `CATEGORY_META` 라벨, 타이틀, aria-label, 알림 문구까지 모든 UI 문자열이 이 경로를 사용한다.
+- **언어 태그**: 콘텐츠가 한국어가 아닌 경우(`lang` BCP 47) `LocalizedText`가 해당 요소에 `lang` 속성을 부여한다. `detectContentLang`으로 스크립트 기반 추론도 지원한다.
+- **접근성**: 스킵 링크(`#main-content`), 단일 `LiveAnnouncer`(polite, 상태 메시지 디바운스), 모달 `<dialog>.showModal()`의 inert/포커스 복원, 라이트박스/인덱스/인트로 `aria-label`, 민감 사진 경고·옵트인 표시, `prefers-reduced-motion` 시 전환 시간 단축.
+
+---
+
+## 10. 데이터 & 사진 확보 전략 (저작권·안정성 우선)
 
 프론트엔드에서 외부 뉴스 API를 직접 호출하지 않고, `scripts/`로 빌드 타임에 정적 JSON과 로컬 WebP를 생성한다.
 
 ### 정보(뉴스) 소스
 
-* **Wikipedia `Portal:Current events`** (`January 2026` \~ `December 2026`): 날짜·분야별 세계 사건과 통신사 링크가 이미 구조화되어 있어 1차 후보 추출에 최적.
-* **The Guardian Open Platform API**: 비상업적 개발자 키 무료(초당 1회 / 하루 500회). 기사 텍스트 검색 및 메타데이터 검증용으로 적합. (이미지는 Commercial 요금제 필요)
-* **원문 연결 원칙**: 본문에는 2\~3문장 자체 요약만 두고, 상세 기사는 `sources[].url` 아웃링크로 연결한다.
+- **Wikipedia `Portal:Current events`**: `scripts/collect-events.ts`가 월별 위키텍스트를 파싱해 이슈 초안을 생성한다(`--weeks N` 또는 `--weeks N-M`으로 주차 범위 필터 가능, 수집 이슈에 `lang: 'en'` 부여). 날짜순 정렬·카테고리 분류 후 사람이 검수해 `weeks.json`에 반영한다.
+- **원문 연결 원칙**: 본문에는 2~3문장 자체 요약만 두고 상세 기사는 `sources[].url`(HTTPS) 아웃링크로 연결한다.
 
 ### 사진 소스
 
-* **Wikimedia Commons (`API:Imageinfo`)**: CC BY, CC BY-SA, CC0, Public Domain 등 자유 라이선스 자료만 수집. `-NC` / `-ND` 라이선스 및 핫링크 지양. API 응답의 저작자·라이선스·원본 URL을 `image.credit`, `image.license`, `image.sourceUrl`에 자동 저장.
-* **NASA Image and Video Library API (`https://images-api.nasa.gov`)**: 우주·기후·지구관측 이슈용 퍼블릭 도메인 이미지 소스. (참고: 레거시 APOD/Earth/Mars Rover API 대신 신규 엔드포인트 및 `images-api.nasa.gov` 사용)
-* **금지 사항**: 언론사 `og:image` 무단 스크래핑·재배포 금지. 라이선스가 불명확한 이슈는 `image`를 비우고 폴백 카드로 표시한다.
+- **Wikimedia Commons / NASA Image Library**: `scripts/collect-images.ts`가 자유 라이선스(CC BY, CC BY-SA, CC0, Public Domain)만 수집하고 `sharp`로 1280px WebP 본체 + 240w/640w 변형 + 24x24 JPEG `blurDataUrl`을 생성한다. `image.lang`은 `detectContentLang(caption + headline)`로 채운다.
+- **금지 사항**: 언론사 `og:image` 무단 스크래핑·재배포, `-NC`/`-ND` 라이선스. 라이선스가 불명확한 이슈는 `image`를 비우고 폴백 카드로 표시한다.
+
+### `verify-data.ts` 검증 항목
+
+- 필수 정적 자산, `years.json`·연도별 `months.json`(12개)·`weeks.json`(주차 수 일치), 주차 코드 중복, 주차별 lead 정확히 1개(이슈가 있는 주), 이슈 id 형식/중복
+- 카테고리 유효성, `issue.lang` BCP 47 필수 + `ko`일 때 한글 포함, 이미지 `lang` BCP 47 필수 + `ko`일 때 한글 포함
+- `issue.date`/`endDate` 형식·실존 날짜·`endDate >= date`·최대 366일, `issue.date` 연도와 데이터 연도 일치
+- 금지 내부 문구(`이슈 슬롯`, `Phase 4 수집 파이프라인`), 출처 URL HTTPS/유효성
+- 이미지 경로 안전성(`/images/{year}/` 하위 canonical `.webp`), 본체 ≤300KB, 240w ≤40KB, 640w ≤200KB, 변형 파일 존재, `blurDataUrl` JPEG data URI, 라이선스 NC/ND 금지, 고아/중복(해시)/재사용 이미지 금지
+- `index.html`/`dist/index.html` 외부 폰트 비동기 로드·`<noscript>` 폴백·cdn.jsdelivr.net SRI/CORS
 
 ---
 
-## 8. 구현 단계 & 코딩 에이전트 지시 프롬프트
+## 11. 검증·테스트 전략
 
-### 구현 체크리스트
+| 계층 | 명령어 | 내용 |
+| --- | --- | --- |
+| 타입 | `npm run typecheck` | `tsc --noEmit` |
+| 데이터 | `npm run verify-data` | 위 §10 검증 (실데이터 + 테스트 픽스처) |
+| 단위 | `npm run test:unit` | `scripts/verify-data.test.ts`(ID/경로/blur/날짜 범위/통합 픽스처/CLI 종료코드), `tests/weekNavigation.test.tsx`(키보드·휠·스와이프·오버레이 가드), `tests/lang.test.tsx`(BCP 47·`lang` 속성 SSR), `tests/heroPreload.test.ts`(프리로드 순서/동시성/캐시), `tests/streamFilter.test.ts`(필터 뷰 매니페스트), `tests/location.test.ts`(라우트/`?cat=`/레거시), `tests/i18n.test.ts` |
+| 콜렉터 | `npm run test:collector` | 이미지 수집 병렬화/경로 안전성 (실시간 벤치마크는 `npm run test:collector:bench`로 분리) |
+| 라이프사이클 | `npm run verify-update-lifecycle` | 업데이트 배너 상태 전이 (`happy-dom`) |
+| 빌드 | `npm run build:bundle` | `vite build` + 청크/번들/빌드 예산 검증 |
+| E2E | `npm run test:e2e` | Playwright: 딥링크·URL/타이틀/캐노니컬, ←/→/↑/↓/Home/End, Space 자동재생, 레거시 URL, 스크러버 단위, 라이트박스/인덱스 검색·이동, 단축키 토글, 카테고리 필터(`?cat=`·뒤로가기), 연도 인트로, 2027 빈 연도, 온보딩 투어 |
 
-* **Phase 1 (기반)**: Vite + React + TS + Tailwind + Framer Motion 세팅, `src/types/chronicle.ts`, `scripts/generate-calendar.ts`로 `2026/weeks.json` 스켈레톤(53주) 생성.
-* **Phase 2 (고정 화면 레이아웃)**: `TopBar`, `FocusIssueStage`, `SubIssuesGrid`, `TimelineDock` 구현 및 모든 뷰포트에서 스크롤바 `0px` 검증.
-* **Phase 3 (인터랙션 & 성능)**: `useWeekNavigation`, `useImagePreload`, URL 동기화, `IndexOverlay`(G), 라이트박스(F), `prefers-reduced-motion` 대응.
-* **Phase 4 (수집 스크립트 & 다년도)**: `years.json` 기반 연도 전환 UI, Wikimedia Commons / Wikipedia Current events 수집 스크립트 및 `sharp` WebP 최적화 파이프라인 추가.
+- `npm test` = typecheck + verify-data + test:unit + test:collector + verify-update-lifecycle.
+- CI: `build.yml`(PR) = `npm ci` → `npm test` → `npm run build:bundle` → Playwright 브라우저 캐시 복원 → `npx playwright install --with-deps chromium`(캐시 미스 시) / `npx playwright install-deps chromium`(캐시 히트 시) → `npx playwright test`. `deploy.yml`(main push) = `npm ci` → `npm test` → `npm run build:bundle` → Cloudflare Pages 배포. 문서만 변경된 PR/push는 `paths-ignore`로 건너뜁니다.
 
-### 코딩 에이전트 복붙용 시작 프롬프트
+---
 
-```text
-루트의 PROJECT_SPEC.md를 읽고, 그 명세대로 "TOTW — Turn of the World" 웹 앱의 Phase 1~3을 구현해줘.
+## 12. 구현 현황 (2026-12-27 기준)
 
-반드시 지켜야 할 핵심 제약:
-1. 어떤 화면 크기에서도 페이지 스크롤이 생기면 안 됨 (html, body, #root 모두 h-dvh w-screen overflow-hidden, 내부 flex/grid 래퍼에 min-h-0 overflow-hidden).
-2. 한 주(WeekEntry)는 여러 개의 이슈(issues: IssueItem[])를 가지며, 데스크톱에서는 좌측 7열 포커스 이슈 + 우측 5열 서브 이슈 벤토 그리드(클릭 시 포커스 스왑, 4개 초과 시 내부 페이지네이션)로 표시.
-3. 연도를 고정하지 않는 구조(src/data/{year}/weeks.json, months.json, years.json)로 작성하고, scripts/generate-calendar.ts로 2026년 53주(W01~W53, 월~일) 날짜 범위를 정확히 계산해 생성.
-4. 실제 2026년 뉴스나 사진 URL을 임의로 지어내지 말고, 검증 전 슬롯은 image 없는 폴백 카드(카테고리 그라데이션 + 타이포그래피)로 깔끔하게 표시.
-5. 키보드(ArrowLeft/Right 주 이동, ArrowUp/Down 월 이동, 1~4 이슈 포커스, Space 자동 재생, G 전체 오버레이, F 사진 확대, Esc 닫기)와 마우스 휠(250ms 디바운스), 모바일 스와이프를 모두 구현.
-6. 전후 2주 이미지를 미리 불러오는 useImagePreload 훅과 prefers-reduced-motion 처리를 포함.
-```
+- **콘텐츠**: 2026년 실제 사건 210건(1~12월, W52 6건 백필 포함). 2026 W53은 Wikipedia Current events 원천 페이지가 아직 없어 `-slot-` 3건만 남아 있으며 스트림·사이트맵에서 제외된다. 2027년은 슬롯 156건만 존재해 `years.json`에 노출하되 `/{year}` 빈 상태로 안내하고 스트림·사이트맵에서는 제외한다. 무이미지 이슈 1건(2026-w52-06, 폴백 카드).
+- **완료된 고도화**: Home/End·Space 자동재생·민감 경고·공유·온보딩 투어·IndexOverlay 가상화·에러 경계·i18n 분리·관측성/재시도·IndexOverlay 검색/카테고리 필터·스트림 카테고리 필터(`?cat=`)·연도 인트로/테마/크레딧·스크러버 단위(사건/주/월)·기간 이벤트(`endDate`) 모델+검증·상태 훅 분리(`useChronicleData`/`useUrlSync`/`useShare`/`useAutoPlay`)·Playwright E2E.
+- **후속 후보**: W53 원천 데이터 확보 시 슬롯 교체, 2027 실제 사건 백필, 기간 이벤트 실데이터에 `endDate` 적용, 다국어 로케일(`en.json`) 추가 시 `REGISTRY` 확장.

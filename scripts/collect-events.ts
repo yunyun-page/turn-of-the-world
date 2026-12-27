@@ -9,8 +9,9 @@
  *   상세는 sources[] 아웃링크로 연결한다. 마지막 원본으로 Wikipedia 일별 페이지 링크를 포함한다.
  * - 개수 상한 없이 절대평가 점수(impactScore >= --threshold)를 통과한 주요 사건만 선별한다.
  * - 이미 슬롯이 아닌 이슈가 있는 주는 건너뛴다 (--force 로 덮어쓸 수 있다).
+ * - `--weeks 52` / `--weeks 51-53` 으로 특정 주차만 갱신할 수 있다.
  *
- * Usage: npx tsx scripts/collect-events.ts [year] [--threshold 55] [--force] [--dry-run]
+ * Usage: npx tsx scripts/collect-events.ts [year] [--threshold 55] [--weeks 52] [--force] [--dry-run]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -19,14 +20,38 @@ import type { CategoryId, IssueItem, SourceLink, WeekEntry } from '../src/types/
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const thresholdArg =
-  args.find((a) => a.startsWith('--threshold='))?.split('=')[1] ??
-  (args.includes('--threshold') ? args[args.indexOf('--threshold') + 1] : undefined);
+function readOption(name: string): string | undefined {
+  const eq = args.find((a) => a.startsWith(`--${name}=`));
+  if (eq) return eq.slice(name.length + 3);
+  const idx = args.indexOf(`--${name}`);
+  return idx >= 0 ? args[idx + 1] : undefined;
+}
+const thresholdArg = readOption('threshold');
+const weeksArg = readOption('weeks');
 const IMPACT_THRESHOLD = thresholdArg ? Math.max(0, Math.min(100, Number(thresholdArg))) : 55;
-const year = Number(args.find((a) => !a.startsWith('--') && a !== thresholdArg) ?? 2026);
+let WEEK_FROM = 1;
+let WEEK_TO = Number.MAX_SAFE_INTEGER;
+if (weeksArg) {
+  const match = weeksArg.match(/^(\d+)(?:-(\d+))?$/);
+  if (!match) {
+    console.error(`Invalid --weeks value: ${weeksArg} (expected N or N-M)`);
+    process.exit(1);
+  }
+  WEEK_FROM = Number(match[1]);
+  WEEK_TO = match[2] ? Number(match[2]) : WEEK_FROM;
+}
+const valueArgs = new Set([thresholdArg, weeksArg].filter((v): v is string => Boolean(v)));
+const year = Number(args.find((a) => !a.startsWith('--') && !valueArgs.has(a)) ?? 2026);
 const FORCE = args.includes('--force');
 const DRY = args.includes('--dry-run');
-if (!Number.isInteger(year) || year < 2000 || year > 2100 || Number.isNaN(IMPACT_THRESHOLD)) {
+if (
+  !Number.isInteger(year) ||
+  year < 2000 ||
+  year > 2100 ||
+  Number.isNaN(IMPACT_THRESHOLD) ||
+  WEEK_FROM < 1 ||
+  WEEK_TO < WEEK_FROM
+) {
   console.error(`Invalid arguments: ${args.join(' ')}`);
   process.exit(1);
 }
@@ -308,6 +333,7 @@ function toIssue(ev: ParsedEvent, weekNum: number, slot: number, priority: 'lead
     id: `${year}-w${String(weekNum).padStart(2, '0')}-${String(slot).padStart(2, '0')}`,
     priority,
     category: ev.category,
+    lang: 'en',
     region: ev.region,
     date: ev.date,
     headline,
@@ -378,6 +404,7 @@ async function main() {
   let filled = 0;
   let totalSelected = 0;
   for (const weekEntry of weeks) {
+    if (weekEntry.week < WEEK_FROM || weekEntry.week > WEEK_TO) continue;
     const hasReal = weekEntry.issues.some((i) => !i.id.includes('-slot-'));
     if (hasReal && !FORCE) continue;
     const candidates = byWeek.get(weekEntry.week) ?? [];
@@ -404,8 +431,8 @@ async function main() {
     totalSelected += selected.length;
   }
 
-  console.log(`Filled ${filled} weeks, ${totalSelected} issues (threshold=${IMPACT_THRESHOLD}, uncapped, ${DRY ? 'dry-run' : `writing ${weeksPath}`})`);
-  for (const w of weeks.slice(0, 3)) {
+  console.log(`Filled ${filled} weeks, ${totalSelected} issues (threshold=${IMPACT_THRESHOLD}, uncapped, weeks=${WEEK_FROM}-${WEEK_TO === Number.MAX_SAFE_INTEGER ? 'end' : WEEK_TO}, ${DRY ? 'dry-run' : `writing ${weeksPath}`})`);
+  for (const w of weeks.filter((x) => x.week >= WEEK_FROM && x.week <= WEEK_TO).slice(0, 5)) {
     console.log(` ${w.code} ${w.dateRange}: ${w.issues.map((i) => i.headline.slice(0, 40)).join(' | ')}`);
   }
   if (!DRY) writeFileSync(weeksPath, `${JSON.stringify(weeks, null, 2)}\n`);

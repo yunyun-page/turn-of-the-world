@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { FocusIssueStage } from '../src/components/FocusIssueStage';
 import { IndexOverlay } from '../src/components/IndexOverlay';
@@ -255,6 +254,8 @@ test('UpdateBanner sets lang="en" on UPDATE and UPDATED badges while keeping Kor
     <UpdateBanner
       status="updating"
       accentColor="#38bdf8"
+      onApplyUpdate={() => {}}
+      onDeferUpdate={() => {}}
       onDismiss={() => {}}
       reduceMotion={true}
     />,
@@ -266,6 +267,8 @@ test('UpdateBanner sets lang="en" on UPDATE and UPDATED badges while keeping Kor
     <UpdateBanner
       status="updated"
       accentColor="#38bdf8"
+      onApplyUpdate={() => {}}
+      onDeferUpdate={() => {}}
       onDismiss={() => {}}
       reduceMotion={true}
     />,
