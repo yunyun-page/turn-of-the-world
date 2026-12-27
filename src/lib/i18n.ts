@@ -16,8 +16,7 @@ const REGISTRY: Record<string, LocaleMessages> = {
   ko: ko as LocaleMessages,
 };
 
-/** 빌드에 포함된 로케일(현재 한국어 단일, en.json 추가 시 자동 등록) */
-export const SUPPORTED_LOCALES = Object.keys(REGISTRY);
+/** 문서 기본 로케일 */
 export const DEFAULT_LOCALE = DOCUMENT_LANG;
 
 function lookup(messages: LocaleMessages, key: string): unknown {
@@ -71,9 +70,4 @@ export function tList(
     if (Array.isArray(value)) return value as Array<{ title: string; body: string }>;
   }
   return [];
-}
-
-/** 테스트/확장용 로케일 등록 */
-export function registerLocale(locale: string, messages: LocaleMessages): void {
-  REGISTRY[locale] = messages;
 }

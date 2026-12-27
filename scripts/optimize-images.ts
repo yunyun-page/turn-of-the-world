@@ -51,7 +51,7 @@ function isUpToDate(sourcePath: string, targetPath: string): boolean {
 }
 
 async function main() {
-  let sharp: typeof import('sharp');
+  let sharp: typeof import('sharp').default;
   try {
     sharp = (await import('sharp')).default;
   } catch {

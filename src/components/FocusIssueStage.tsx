@@ -5,6 +5,7 @@ import { CATEGORY_META } from '../lib/category';
 import { formatDateRange } from '../lib/chronicleStream';
 import { buildHeroSrcSet, HERO_IMAGE_SIZES } from '../lib/responsiveImage';
 import { resolveContentLang } from '../lib/lang';
+import { t } from '../lib/i18n';
 import type { IssueItem } from '../types/chronicle';
 import { LocalizedText } from './LocalizedText';
 
@@ -81,7 +82,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
 
   return (
     <section
-      aria-label="포커스 이슈"
+      aria-label={t('focus.sectionLabel')}
       className="relative flex min-h-0 flex-1 flex-col overflow-x-clip rounded-2xl bg-panel ring-1 ring-outline-variant"
     >
       <div
@@ -141,13 +142,13 @@ export const FocusIssueStage = memo(function FocusIssueStage({
               />
               {isSensitiveBlurred && (
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-ink/55 p-4 text-center backdrop-blur-2xl">
-                  <p className="text-xs font-semibold text-paper sm:text-sm">충격적이거나 민감한 사진이 포함되어 있습니다</p>
+                  <p className="text-xs font-semibold text-paper sm:text-sm">{t('focus.sensitiveWarning')}</p>
                   <button
                     type="button"
                     onClick={() => setSensitiveRevealed(true)}
                     className="pressable-sm rounded-lg bg-paper px-3 py-1.5 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                   >
-                    사진 표시하기
+                    {t('focus.sensitiveReveal')}
                   </button>
                 </div>
               )}
@@ -157,7 +158,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   onClick={() => setSensitiveRevealed(false)}
                   className="absolute right-3 top-3 z-20 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
                 >
-                  사진 가리기
+                  {t('focus.sensitiveHide')}
                 </button>
               )}
             </div>
@@ -174,7 +175,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   {monthLabel}
                 </span>
                 <span className="max-w-xs text-xs leading-relaxed text-white/65 lg:hidden">
-                  이 이슈의 공식 자유 라이선스 사진은 아직 준비되지 않았습니다.
+                  {t('focus.imagePreparing')}
                 </span>
               </div>
             </div>
@@ -244,12 +245,12 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   onClick={onOpenLightbox}
                   aria-haspopup="dialog"
                   aria-expanded={isLightboxOpen}
-                  aria-label="사진 크게 보기"
-                  title="사진 크게 보기 (F)"
+                  aria-label={t('focus.zoomButtonLabel')}
+                  title={t('focus.zoomButtonTitle')}
                   className="pressable-sm inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-paper ring-1 ring-outline transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
                 >
                   <Maximize2 className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>크게 보기</span>
+                  <span>{t('focus.zoomButtonText')}</span>
                 </button>
                 <a
                   href={image.sourceUrl}
@@ -257,7 +258,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   rel="noreferrer noopener"
                   className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-paper-dim underline underline-offset-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:hidden"
                 >
-                  원본 <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  {t('focus.originalLink')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             )}
@@ -267,7 +268,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                 <>
                   <span className="hidden shrink-0 items-center gap-1 text-xs font-medium text-paper-dim lg:inline-flex">
                     <Link2 className="h-3 w-3" aria-hidden="true" />
-                    출처
+                    {t('focus.sourcesLabel')}
                   </span>
                   <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
                     {issue.sources.map((source) => (
@@ -287,7 +288,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                 </>
               ) : (
                 <span className="min-w-0 break-words text-xs text-paper-dim">
-                  출처 정리 중
+                  {t('focus.sourcesPending')}
                 </span>
               )}
               {showImage && image && (
@@ -297,7 +298,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   rel="noreferrer noopener"
                   className="ml-auto hidden min-h-7 shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:inline-flex"
                 >
-                  원본 사진 <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  {t('focus.originalPhotoLink')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -309,7 +310,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
       <ModalDialog
         open={isLightboxOpen}
         onClose={onCloseLightbox}
-        ariaLabel="사진 크게 보기"
+        ariaLabel={t('focus.lightboxLabel')}
         reduceMotion={reduceMotion}
         initialFocusRef={closeBtnRef}
         className="flex flex-col bg-black/92 backdrop-blur-sm"
@@ -325,7 +326,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                 ref={closeBtnRef}
                 type="button"
                 onClick={onCloseLightbox}
-                aria-label="닫기 (Esc)"
+                aria-label={t('focus.lightboxCloseLabel')}
                 className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -334,13 +335,13 @@ export const FocusIssueStage = memo(function FocusIssueStage({
             <div className="flex min-h-0 flex-1 items-center justify-center px-4">
               {isSensitive && !sensitiveRevealed ? (
                 <div className="flex max-w-sm flex-col items-center gap-3 rounded-xl bg-white/5 p-6 text-center ring-1 ring-white/15">
-                  <p className="text-sm font-medium text-white">충격적이거나 민감한 사진이 포함되어 있습니다</p>
+                  <p className="text-sm font-medium text-white">{t('focus.sensitiveWarning')}</p>
                   <button
                     type="button"
                     onClick={() => setSensitiveRevealed(true)}
                     className="rounded-lg bg-paper px-4 py-2 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                   >
-                    사진 표시하기
+                    {t('focus.sensitiveReveal')}
                   </button>
                 </div>
               ) : (
@@ -374,7 +375,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   className="rounded underline underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  원본 사진 페이지
+                  {t('focus.lightboxOriginalPage')}
                 </a>
               </p>
             </div>

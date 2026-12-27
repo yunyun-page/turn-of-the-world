@@ -33,17 +33,15 @@ function dispatchKey(key: string, init: Record<string, unknown> = {}): KeyboardE
 
 function dispatchWheel(deltaY: number, target?: EventTarget): WheelEvent {
   const ev = new win.WheelEvent('wheel', { deltaY, bubbles: true, cancelable: true });
-  const t = target ?? win.document.body;
   if (target) {
     Object.defineProperty(ev, 'target', { value: target, configurable: true });
   }
   // window 리스너로 전달
   win.dispatchEvent(ev);
-  void t;
   return ev as unknown as WheelEvent;
 }
 
-function makeTouchEvent(type: string, x: number, y: number): Event {
+function makeTouchEvent(type: string, x: number, y: number): InstanceType<typeof win.Event> {
   const ev = new win.Event(type, { bubbles: true, cancelable: true });
   if (type === 'touchstart') {
     Object.defineProperty(ev, 'touches', { value: [{ clientX: x, clientY: y }], configurable: true });
@@ -53,7 +51,7 @@ function makeTouchEvent(type: string, x: number, y: number): Event {
       configurable: true,
     });
   }
-  return ev as unknown as Event;
+  return ev;
 }
 
 interface HarnessResult {
@@ -274,7 +272,7 @@ test('Interactive form targets do not trigger keyboard shortcuts', async () => {
   document.body.appendChild(input);
   await act(async () => {
     const ev = new win.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
-    input.dispatchEvent(ev);
+    input.dispatchEvent(ev as unknown as Event);
   });
   assert.equal(h.calls.length, 0, 'keyboard events originating from inputs must be ignored');
   input.remove();

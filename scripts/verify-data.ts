@@ -8,12 +8,18 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getPrimaryLangSubtag, hasHangul, isValidBcp47 } from '../src/lib/lang';
+import { isCategoryId } from '../src/lib/category';
 import type { MonthMeta, WeekEntry, YearIndex } from '../src/types/chronicle';
 import { getImageVariantSrc, IMAGE_VARIANT_WIDTHS, type ImageVariantWidth } from '../src/lib/responsiveImage';
-import { isValidIssueId, validateBlurDataUrl, validateImageSrc } from './lib/validation';
+import {
+  isValidIssueId,
+  isValidIsoDate,
+  validateBlurDataUrl,
+  validateImageSrc,
+  validateIssueDateRange,
+} from './lib/validation';
 
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const VALID_CATEGORIES = new Set(['world', 'tech', 'economy', 'climate', 'culture', 'sports']);
 const MAX_IMAGE_BYTES = 300_000;
 const MAX_VARIANT_BYTES: Record<ImageVariantWidth, number> = {
   240: 40_000,
@@ -71,7 +77,7 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
         check(isValidIssueId(issue.id), `[${year}] invalid issue id format: ${String(issue.id)}`);
         check(!seenIds.has(issue.id), `[${year}] duplicate issue id: ${issue.id}`);
         seenIds.add(issue.id);
-        check(VALID_CATEGORIES.has(issue.category), `[${year}] invalid category ${issue.category} in ${issue.id}`);
+        check(isCategoryId(issue.category), `[${year}] invalid category ${issue.category} in ${issue.id}`);
         check(
           typeof issue.lang === 'string' && isValidBcp47(issue.lang),
           `[${year}] invalid or missing BCP 47 lang "${issue.lang ?? ''}" in ${issue.id}`,
@@ -80,6 +86,17 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
           check(
             hasHangul(`${issue.headline} ${issue.summary}`),
             `[${year}] lang="ko" mismatch (no Hangul characters found) in ${issue.id}`,
+          );
+        }
+        const dateRangeResult = validateIssueDateRange(issue.date, issue.endDate);
+        check(
+          dateRangeResult.ok,
+          `[${year}] invalid date/endDate in ${issue.id}: ${dateRangeResult.ok ? '' : dateRangeResult.reason}`,
+        );
+        if (isValidIsoDate(issue.date)) {
+          check(
+            issue.date.slice(0, 4) === String(year),
+            `[${year}] issue.date year mismatch in ${issue.id}: ${issue.date}`,
           );
         }
         check(!issue.headline.includes('이슈 슬롯'), `[${year}] internal placeholder copy in ${issue.id}`);
@@ -147,10 +164,12 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
     // 3. 이미지 파일 크기 / 반응형 변형 / 고아 파일 / 중복 해시 검사
     const imgDir = join(root, 'public', 'images', String(year));
     if (existsSync(imgDir)) {
-      const byHashBase = new Map<string, string[]>();
-      const byHashVariant = new Map<ImageVariantWidth, Map<string, string[]>>(
-        IMAGE_VARIANT_WIDTHS.map((w) => [w, new Map<string, string[]>()]),
-      );
+      const entries: Array<{
+        rel: string;
+        full: string;
+        size: number;
+        variantWidth?: ImageVariantWidth;
+      }> = [];
       for (const file of readdirSync(imgDir).filter((f) => f.endsWith('.webp')).sort()) {
         const rel = `images/${year}/${file}`;
         const variantWidth = expectedVariants.get(rel);
@@ -159,31 +178,39 @@ export function verifyData(root: string = DEFAULT_ROOT): VerifyDataResult {
         const full = join(imgDir, file);
         const size = statSync(full).size;
         check(size > 0, `Empty image file: public/${rel}`);
-        const h = createHash('sha256').update(readFileSync(full)).digest('hex');
-
         if (variantWidth !== undefined) {
           const maxBytes = MAX_VARIANT_BYTES[variantWidth];
           check(
             size <= maxBytes,
             `Variant image (${variantWidth}w) exceeds ${maxBytes}B: public/${rel} (${size}B)`,
           );
-          const tierMap = byHashVariant.get(variantWidth)!;
-          const list = tierMap.get(h) ?? [];
-          list.push(rel);
-          tierMap.set(h, list);
         } else {
           check(size <= MAX_IMAGE_BYTES, `Image exceeds ${MAX_IMAGE_BYTES}B: public/${rel} (${size}B)`);
-          const list = byHashBase.get(h) ?? [];
-          list.push(rel);
-          byHashBase.set(h, list);
         }
+        entries.push({ rel, full, size, variantWidth });
       }
-      for (const [, list] of byHashBase) {
-        check(list.length === 1, `Duplicate image files detected: ${list.join(', ')}`);
+
+      // 동일 내용 파일은 크기가 같으므로, 같은 크기 그룹만 해시해 중복을 검사한다.
+      const bySizeTier = new Map<string, typeof entries>();
+      for (const entry of entries) {
+        const key = `${entry.variantWidth ?? 'base'}:${entry.size}`;
+        const group = bySizeTier.get(key) ?? [];
+        group.push(entry);
+        bySizeTier.set(key, group);
       }
-      for (const [width, tierMap] of byHashVariant) {
-        for (const [, list] of tierMap) {
-          check(list.length === 1, `Duplicate ${width}w variant image files detected: ${list.join(', ')}`);
+      for (const [, group] of bySizeTier) {
+        if (group.length < 2) continue;
+        const byHash = new Map<string, string[]>();
+        for (const entry of group) {
+          const h = createHash('sha256').update(readFileSync(entry.full)).digest('hex');
+          const list = byHash.get(h) ?? [];
+          list.push(entry.rel);
+          byHash.set(h, list);
+        }
+        const variantWidth = group[0].variantWidth;
+        const label = variantWidth !== undefined ? `${variantWidth}w variant image` : 'image';
+        for (const [, list] of byHash) {
+          check(list.length === 1, `Duplicate ${label} files detected: ${list.join(', ')}`);
         }
       }
     }

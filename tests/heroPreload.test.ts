@@ -7,10 +7,11 @@ import {
   schedulePreloadQueue,
   type PreloadImageLike,
 } from '../src/hooks/useImagePreload.ts';
+import { type StreamItem } from '../src/lib/chronicleStream.ts';
 import {
-  resolveInitialIndex,
-  type StreamItem,
-} from '../src/lib/chronicleStream.ts';
+  resolveInitialIndexFromNav,
+  type InitialLocation,
+} from '../src/lib/location.ts';
 
 function makeStreamItems(count: number): StreamItem[] {
   return Array.from({ length: count }, (_, index) => {
@@ -23,6 +24,7 @@ function makeStreamItems(count: number): StreamItem[] {
       week: Math.floor(index / 4) + 1,
       issue: {
         id: `2026-item-${index}`,
+        priority: 'lead',
         date: `2026-${monthStr}-${day}`,
         headline: `Issue ${index}`,
         summary: `Summary ${index}`,
@@ -131,7 +133,7 @@ test('schedulePreloadQueue gates off-screen preloads until heroReady and falls b
         if (prop === 'src' && typeof value === 'string') {
           started.push(value);
         }
-        (target as Record<PropertyKey, unknown>)[prop] = value;
+        (target as unknown as Record<PropertyKey, unknown>)[prop] = value;
         return true;
       },
     });
@@ -190,7 +192,7 @@ test('schedulePreloadQueue enforces maxConcurrency=2 and cancels unstarted queue
         if (prop === 'src' && typeof value === 'string') {
           started.push(value);
         }
-        (target as Record<PropertyKey, unknown>)[prop] = value;
+        (target as unknown as Record<PropertyKey, unknown>)[prop] = value;
         return true;
       },
     });
@@ -271,25 +273,37 @@ test('resolveEffectiveRadius respects saveData and slow effectiveType values', (
   assert.equal(resolveEffectiveRadius(2, null), 2);
 });
 
-test('resolveInitialIndex resolves deep links, legacy weeks, and current month landing atomically', () => {
+test('resolveInitialIndexFromNav resolves deep links, legacy weeks, and current month landing atomically', () => {
   const items = makeStreamItems(24);
-  // Deep link to month 3, 2nd item in month 3 (indices with month 3 are 2 and 14)
-  assert.equal(
-    resolveInitialIndex(items, { year: 2026, month: 3, seqInMonth: 2, legacyWeek: null }),
-    14,
-  );
-  // Legacy week 4 -> first item with week === 4 (index 12)
-  assert.equal(
-    resolveInitialIndex(items, { year: 2026, month: null, seqInMonth: null, legacyWeek: 4 }),
-    12,
-  );
-  // Default landing in December -> first item in month 12 (index 11)
-  assert.equal(
-    resolveInitialIndex(
-      items,
-      { year: 2026, month: null, seqInMonth: null, legacyWeek: null },
-      new Date('2026-12-24T00:00:00Z'),
-    ),
-    11,
-  );
+  const nav = {
+    months: [],
+    totalCount: items.length,
+    monthStartIndices: Array.from({ length: 12 }, (_, monthIdx) => monthIdx * 2),
+    monthCounts: Array.from({ length: 12 }, () => 2),
+    weekToMonth: { '4': 1 },
+    weekToIndex: { '4': 12 },
+  };
+  const at = (loc: InitialLocation, now = new Date('2026-12-24T00:00:00Z')) =>
+    resolveInitialIndexFromNav(nav, loc, now);
+
+  // Deep link to month 3, 2nd item in month 3 (monthStartIndices[2] = 4)
+  assert.deepEqual(at({ year: 2026, month: 3, seqInMonth: 2, legacyWeek: null }), {
+    index: 5,
+    month: 3,
+  });
+  // Out-of-range seq clamps to the last item in the month
+  assert.deepEqual(at({ year: 2026, month: 3, seqInMonth: 99, legacyWeek: null }), {
+    index: 5,
+    month: 3,
+  });
+  // Legacy week 4 -> weekToIndex 12 in month 1
+  assert.deepEqual(at({ year: 2026, month: null, seqInMonth: null, legacyWeek: 4 }), {
+    index: 12,
+    month: 1,
+  });
+  // Default landing in December -> first item in month 12 (index 22)
+  assert.deepEqual(at({ year: 2026, month: null, seqInMonth: null, legacyWeek: null }), {
+    index: 22,
+    month: 12,
+  });
 });

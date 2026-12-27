@@ -1,11 +1,25 @@
 {
   "app": {
     "name": "TOTW — Turn of the World",
-    "skipToContent": "본문으로 건너뛰기"
+    "skipToContent": "본문으로 건너뛰기",
+    "documentTitle": "{month}월 · {date} — TOTW | Turn of the World",
+    "emptyYearDocumentTitle": "{year}년 연대기 준비 중 — TOTW | Turn of the World"
+  },
+  "category": {
+    "world": "국제",
+    "tech": "과학·기술",
+    "economy": "경제",
+    "climate": "기후·재난",
+    "culture": "문화",
+    "sports": "스포츠"
   },
   "nav": {
+    "brandAlt": "TOTW — Turn of the World",
     "monthsLabel": "월별 이동",
     "yearSelect": "연도 선택",
+    "categoryFilterLabel": "카테고리 필터",
+    "categoryAll": "전체",
+    "introLabel": "연도 소개",
     "prevIssue": "이전 사건",
     "nextIssue": "다음 사건",
     "prevIssueTitle": "이전 사건 (←)",
@@ -13,12 +27,14 @@
     "monthJumpLabel": "{month}월 첫 사건으로 이동",
     "monthEmptyTitle": "{month}월 (등록된 사건 없음)",
     "monthThemeTitle": "{month}월 · {theme}",
+    "monthShort": "{month}월",
     "shortcutsToggleLabel": "키보드 단축키 (G, F)",
     "shortcutsOnTitle": "단축키 켜짐 (G: 인덱스, F: 사진 확대) — 클릭하여 끄기",
     "shortcutsOffTitle": "단축키 꺼짐 (G, F 비활성) — 클릭하여 켜기",
     "indexOpenLabel": "전체 연대기 인덱스 열기",
     "indexTitleShort": "전체 인덱스",
     "indexTitleShortcut": "전체 인덱스 (G)",
+    "indexDisabledTitle": "등록된 사건이 없습니다",
     "autoPlayStart": "자동 재생 시작",
     "autoPlayPause": "자동 재생 일시정지",
     "autoPlayStartTitle": "자동 재생 (Space)",
@@ -28,11 +44,19 @@
     "shareUnavailable": "공유할 사건이 없습니다",
     "scrubberLabel": "연대기 사건 스크러버",
     "scrubberTitle": "{current}/{total} — 드래그하여 사건 이동",
+    "scrubberWeekTitle": "{week}주차 — 해당 주 첫 사건으로 이동",
+    "scrubberMonthTitle": "{month}월 — 해당 월 첫 사건으로 이동",
+    "scaleLabel": "스크러버 단위",
+    "scaleEvent": "사건",
+    "scaleWeek": "주",
+    "scaleMonth": "월",
     "stepCounter": "{current}/{total}"
   },
   "status": {
     "loadingChronicle": "{year}년 연대기 불러오는 중…",
     "loadErrorTitle": "데이터를 불러올 수 없습니다",
+    "loadErrorDefault": "데이터를 불러오지 못했습니다.",
+    "indexLoadErrorDefault": "인덱스를 불러오지 못했습니다.",
     "reload": "새로고침",
     "announceLoading": "{year}년 연대기 불러오는 중",
     "announceLoaded": "{year}년 연대기 불러옴. {detail}",
@@ -44,7 +68,10 @@
     "announceShareUrl": "공유 URL: {url}",
     "announceAnnouncement": "{month}월, {date}, {headline}, {position}/{total}",
     "emptyYearTitle": "{year}년 등록된 사건이 없습니다",
-    "emptyYearBody": "아직 해당 연도의 연대기 데이터가 준비되지 않았습니다. 다른 연도를 선택해 주세요."
+    "emptyYearBody": "아직 해당 연도의 연대기 데이터가 준비되지 않았습니다. 다른 연도를 선택해 주세요.",
+    "filterEmptyTitle": "{category} 사건이 없습니다",
+    "filterEmptyBody": "다른 카테고리를 선택하거나 필터를 지워 주세요.",
+    "filterCleared": "카테고리 필터를 해제했습니다"
   },
   "a11y": {
     "shortcutsOn": "TOTW Turn of the World. 좌우 방향키로 이전·다음 사건 이동, 상하 방향키로 월 이동, Home과 End로 처음·마지막 사건 이동, Space로 자동 재생, G로 월별 인덱스, F로 사진 확대를 할 수 있습니다.",
@@ -74,16 +101,29 @@
     "searchPlaceholder": "헤드라인·날짜·카테고리 검색",
     "searchClear": "검색어 지우기",
     "closeLabel": "닫기 (Esc)",
-    "monthJump": "{month}월 {count}",
     "categoryLabel": "카테고리",
     "categoryAll": "전체",
+    "categoryCountTitle": "{category} {count}",
     "loading": "전체 인덱스 불러오는 중…",
     "emptyFilter": "조건에 맞는 사건이 없습니다.",
     "clearFilters": "필터 지우기",
     "resultSummary": "검색 결과 {count}건",
+    "resultSummaryWithCategory": "{category} · 검색 결과 {count}건",
     "monthHeading": "{month}월",
     "monthCount": "{count}건",
     "footer": "사건 요약 출처: Wikipedia Current events (CC BY-SA 4.0) · 사진 출처: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)"
+  },
+  "intro": {
+    "label": "연도 소개",
+    "closeLabel": "닫기 (Esc)",
+    "fallbackTitle": "{year}년 연대기",
+    "themesTitle": "월별 테마",
+    "monthThemeMeta": "{month}월 · {count}건",
+    "monthThemeDisabled": "{month}월 · 등록된 사건 없음",
+    "creditsTitle": "크레딧",
+    "creditsData": "사건 요약: Wikipedia Current events (CC BY-SA 4.0)",
+    "creditsImages": "사진: Wikimedia Commons / NASA Image Library (각 카드에 저작자·라이선스 표기)",
+    "creditsFonts": "서체: Pretendard, Noto Serif KR"
   },
   "update": {
     "regionLabel": "앱 업데이트 알림",

@@ -43,7 +43,7 @@ if (existsSync(distAssetsDir)) {
       !content.includes('weeks.json'),
       `JS bundle references weeks.json directly: dist/assets/${jsFile}`,
     );
-    const blurMatches = content.match(/data:image\/webp;base64,/g);
+    const blurMatches = content.match(/data:image\/(?:jpeg|webp);base64,/g);
     check(
       (blurMatches?.length ?? 0) === 0,
       `JS bundle embeds ${blurMatches?.length ?? 0} blurDataUrl strings (full dataset leak): dist/assets/${jsFile}`,

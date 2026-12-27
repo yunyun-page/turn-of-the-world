@@ -16,10 +16,12 @@ import { fileURLToPath } from 'node:url';
 import type { IssueItem, WeekEntry } from '../src/types/chronicle';
 import {
   isValidIssueId,
+  isValidIsoDate,
   MAX_BLUR_DATA_URL_LENGTH,
   resolveSafeImageOutputPath,
   validateBlurDataUrl,
   validateImageSrc,
+  validateIssueDateRange,
 } from './lib/validation';
 import { verifyData } from './verify-data';
 
@@ -164,6 +166,29 @@ describe('validateBlurDataUrl', () => {
     for (const value of invalidCases) {
       assert.equal(validateBlurDataUrl(value).ok, false, `expected ${value.slice(0, 48)} to be rejected`);
     }
+  });
+});
+
+describe('validateIssueDateRange', () => {
+  it('accepts valid dates with optional endDate on or after date within span limit', () => {
+    assert.equal(isValidIsoDate('2026-01-01'), true);
+    assert.equal(isValidIsoDate('2024-02-29'), true);
+    assert.equal(validateIssueDateRange('2026-01-01', undefined).ok, true);
+    assert.equal(validateIssueDateRange('2026-01-01', '2026-01-01').ok, true);
+    assert.equal(validateIssueDateRange('2026-01-01', '2026-12-31').ok, true);
+    assert.equal(validateIssueDateRange('2026-12-01', '2027-01-15').ok, true);
+  });
+
+  it('rejects malformed, nonexistent, reversed, and overlong date ranges', () => {
+    for (const badDate of ['2026-02-30', '2026-13-01', '2026-1-1', '20260101', '', 20260101, null]) {
+      assert.equal(isValidIsoDate(badDate), false, `expected ${String(badDate)} to be rejected`);
+      assert.equal(validateIssueDateRange(badDate, undefined).ok, false);
+    }
+    for (const badEnd of ['2026-02-30', '2026-1-1', '', null]) {
+      assert.equal(validateIssueDateRange('2026-01-01', badEnd).ok, false, `expected endDate ${String(badEnd)} to be rejected`);
+    }
+    assert.equal(validateIssueDateRange('2026-03-10', '2026-03-09').ok, false);
+    assert.equal(validateIssueDateRange('2026-01-01', '2027-01-02').ok, false);
   });
 });
 
@@ -332,6 +357,37 @@ describe('verifyData integration', () => {
         const res = verifyData(dir);
         assert.ok(res.errors.length > 0, `expected failure for ${badBlur}`);
         assert.ok(res.errors.some((e) => e.includes('invalid image.blurDataUrl')));
+      });
+    }
+  });
+
+  it('rejects invalid date/endDate ranges and issue.date year mismatches', () => {
+    const cases: Array<{ date: string; endDate?: string; expect: string }> = [
+      { date: '2026-03-10', endDate: '2026-03-09', expect: 'earlier than date' },
+      { date: '2026-02-30', expect: 'invalid date/endDate' },
+      { date: '2026-01-05', endDate: '2026-13-01', expect: 'invalid date/endDate' },
+      { date: '2025-12-31', expect: 'issue.date year mismatch' },
+    ];
+    for (const c of cases) {
+      withTempDir((dir) => {
+        createMinimalFixture(dir);
+        appendIssueToFixture(dir, {
+          id: '2026-w01-97',
+          priority: 'sub',
+          category: 'world',
+          lang: 'en',
+          region: 'Global',
+          date: c.date,
+          ...(c.endDate ? { endDate: c.endDate } : {}),
+          headline: 'Date range validation test',
+          summary: 'Testing date range validation.',
+          sources: [{ publisher: 'Reuters', title: 'Test', url: 'https://www.reuters.com/test' }],
+        });
+        const res = verifyData(dir);
+        assert.ok(
+          res.errors.some((e) => e.includes(c.expect)),
+          `expected error containing "${c.expect}" for ${c.date}..${c.endDate ?? ''}, got: ${res.errors.join(' | ')}`,
+        );
       });
     }
   });

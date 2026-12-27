@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { t } from '../lib/i18n';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -22,7 +23,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
     return {
       hasError: true,
-      message: error instanceof Error ? error.message : '알 수 없는 오류가 발생했습니다.',
+      message: error instanceof Error ? error.message : t('error.boundaryUnknown'),
     };
   }
 
@@ -37,7 +38,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         role="alert"
         className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-ink p-6 text-center font-sans text-paper"
       >
-        <h1 className="font-display text-2xl font-bold">화면을 표시하는 중 문제가 발생했습니다</h1>
+        <h1 className="font-display text-2xl font-bold">{t('error.boundaryTitle')}</h1>
         <p className="max-w-md text-sm text-paper-dim">{this.state.message}</p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button
@@ -45,7 +46,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             onClick={() => window.location.reload()}
             className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
-            새로고침
+            {t('error.reload')}
           </button>
           <a
             href={ISSUE_URL}
@@ -53,7 +54,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             rel="noreferrer noopener"
             className="rounded-lg bg-panel px-4 py-2 text-sm font-medium text-paper ring-1 ring-outline hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
           >
-            문제 제보
+            {t('error.report')}
           </a>
         </div>
       </div>
