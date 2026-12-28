@@ -189,6 +189,14 @@
   .pressable-sm:active {
     transform: none;
   }
+  /* 페이드 전용 전환도 즉시 종료 상태로 수렴 (나가는 요소의 forwards 종료값 유지) */
+  .totw-fade-in,
+  .totw-fade-out {
+    animation-duration: 1ms;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
 }
 
 /* 유동 문서 흐름: 콘텐츠가 뷰포트를 넘기면 자연스럽게 세로 스크롤을 허용한다 */
@@ -204,8 +212,24 @@ body,
 body {
   background-color: var(--color-ink);
   color: var(--color-paper);
-  overscroll-behavior: none;
+  -webkit-tap-highlight-color: rgb(232 227 216 / 0.12);
   -webkit-font-smoothing: antialiased;
+}
+
+/* 인터랙티브 요소의 더블탭 줌 지연 방지 (핀치 줌·팬 제스처는 허용) */
+button,
+a,
+input,
+select,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* 페이지 러버밴드 억제는 정밀 포인터에서만; coarse 포인터에서는 pull-to-refresh 기본값 유지 */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
 }
 
 /* 높이가 충분한 데스크톱 화면에서만 상단 헤더를 sticky로 고정 (WCAG C34) */
@@ -335,7 +359,7 @@ dialog.totw-modal-dialog {
   margin: 0;
   padding: 0;
   border: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   max-width: none;
@@ -343,6 +367,7 @@ dialog.totw-modal-dialog {
   background: transparent;
   color: inherit;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 dialog.totw-modal-dialog::backdrop {
   background: transparent;

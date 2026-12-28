@@ -61,19 +61,17 @@ test('Space toggles slideshow autoplay and pauses on second press', async ({ pag
   await expectStageHeadline(page, 'United States Federal Aviation Administration');
 
   await page.keyboard.press('Space');
-  await expect(page.getByRole('button', { name: '자동 재생 일시정지' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(
+    page.getByRole('button', { name: '자동 재생 일시정지' }),
+  ).not.toHaveAttribute('aria-pressed');
   await page.clock.runFor(4_100);
   await expect(page).toHaveURL(/\/2026\/12\/02$/);
   await expectStageHeadline(page, 'Kenya becomes an oil-producing country');
 
   await page.keyboard.press('Space');
-  await expect(page.getByRole('button', { name: '자동 재생 시작' })).toHaveAttribute(
-    'aria-pressed',
-    'false',
-  );
+  await expect(
+    page.getByRole('button', { name: '자동 재생 시작' }),
+  ).not.toHaveAttribute('aria-pressed');
   const pausedUrl = page.url();
   await page.clock.runFor(5_000);
   expect(page.url()).toBe(pausedUrl);

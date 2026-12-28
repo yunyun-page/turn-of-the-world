@@ -34,7 +34,7 @@ export const FilterEmptyState = memo(function FilterEmptyState({
       <button
         type="button"
         onClick={onClear}
-        className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
       >
         {t('index.clearFilters')}
       </button>

@@ -54,13 +54,13 @@ export const YearIntro = memo(function YearIntro({
           type="button"
           onClick={onClose}
           aria-label={t('intro.closeLabel')}
-          className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-paper hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+          className="pressable-sm inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-full bg-white/10 p-2 text-paper hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 pointer-coarse:min-w-11"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-6">
           {intro?.lead && (
             <p className="text-sm leading-relaxed text-paper-dim sm:text-[15px]">{intro.lead}</p>
@@ -107,7 +107,7 @@ export const YearIntro = memo(function YearIntro({
                         {t('index.monthCount', { count })}
                       </span>
                     </span>
-                    <span className="text-xs leading-snug text-paper-dim">{month.themeLine}</span>
+                    <span className="break-words text-xs leading-snug text-paper-dim">{month.themeLine}</span>
                   </button>
                 );
               })}

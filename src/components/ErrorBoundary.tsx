@@ -52,7 +52,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             href={ISSUE_URL}
             target="_blank"
             rel="noreferrer noopener"
-            className="rounded-lg bg-panel px-4 py-2 text-sm font-medium text-paper ring-1 ring-outline hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+            className="rounded-lg bg-panel px-4 py-2 text-sm font-medium text-paper ring-1 ring-outline hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             {t('error.report')}
           </a>
