@@ -382,7 +382,7 @@ export default function App() {
           e.preventDefault();
           document.getElementById('main-content')?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-paper focus:ring-offset-2 focus:ring-offset-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-paper focus:ring-offset-2 focus:ring-offset-ink"
       >
         {t('app.skipToContent')}
       </a>
@@ -398,7 +398,9 @@ export default function App() {
 
       <OnboardingTour />
 
-      <p className="sr-only">{shortcutsEnabled ? t('a11y.shortcutsOn') : t('a11y.shortcutsOff')}</p>
+      <p role="status" className="sr-only">
+        {shortcutsEnabled ? t('a11y.shortcutsOn') : t('a11y.shortcutsOff')}
+      </p>
 
       {nav ? (
         <TopBar
@@ -439,18 +441,18 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex min-h-0 flex-1 flex-col p-2 focus:outline-none sm:p-3"
+        className="flex min-h-0 flex-1 flex-col p-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper sm:p-3"
       >
         <LiveAnnouncer message={announcement} />
 
         {loadError ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-            <h1 className="font-display text-2xl font-bold">{t('status.loadErrorTitle')}</h1>
-            <p className="max-w-md text-sm text-paper-dim">{loadError}</p>
+            <h1 className="font-display text-2xl font-bold text-balance">{t('status.loadErrorTitle')}</h1>
+            <p className="max-w-md text-sm break-words text-paper-dim">{loadError}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-paper px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               {t('status.reload')}
             </button>
@@ -464,8 +466,11 @@ export default function App() {
           />
         ) : !isReady || !stageItem ? (
           <div className="flex flex-1 items-center justify-center p-4">
-            <div className="flex flex-col items-center gap-2 text-paper-dim">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
+            <div role="status" className="flex flex-col items-center gap-2 text-paper-dim">
+              <div
+                aria-hidden="true"
+                className="h-6 w-6 rounded-full border-2 border-white/20 border-t-paper motion-safe:animate-spin"
+              />
               <span className="font-mono text-xs">{t('status.loadingChronicle', { year })}</span>
             </div>
           </div>

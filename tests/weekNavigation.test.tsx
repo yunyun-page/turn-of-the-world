@@ -265,6 +265,41 @@ test('Touch swipe: horizontal ≥50px moves next/prev, short or vertical swipes 
   await h.unmount();
 });
 
+test('Space on buttons, links, summaries, and role=button keeps native behavior while body toggles autoplay', async () => {
+  fakeNow = 35_000;
+  const h = await mountHook();
+  const targets = [
+    document.createElement('button'),
+    document.createElement('a'),
+    document.createElement('summary'),
+    document.createElement('div'),
+  ];
+  targets[3].setAttribute('role', 'button');
+  const child = document.createElement('span');
+  targets[0].appendChild(child);
+
+  for (const target of [...targets, child]) {
+    if (!target.parentElement) document.body.appendChild(target);
+    for (const key of [' ', 'Spacebar']) {
+      await act(async () => {
+        const ev = new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+        target.dispatchEvent(ev as unknown as Event);
+        assert.equal(ev.defaultPrevented, false, `${target.tagName} Space must not be default-prevented`);
+      });
+    }
+  }
+  assert.equal(h.calls.length, 0, 'Space from activation targets must not toggle autoplay');
+
+  await act(async () => {
+    const bodyEv = new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(bodyEv as unknown as Event);
+    assert.equal(bodyEv.defaultPrevented, true, 'Space on body must be default-prevented');
+  });
+  assert.deepEqual(h.calls, [{ kind: 'toggleAutoPlay' }]);
+  for (const target of targets) target.remove();
+  await h.unmount();
+});
+
 test('Interactive form targets do not trigger keyboard shortcuts', async () => {
   fakeNow = 40_000;
   const h = await mountHook();

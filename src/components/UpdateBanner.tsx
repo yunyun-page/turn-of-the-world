@@ -64,7 +64,7 @@ export const UpdateBanner = memo(function UpdateBanner({
               style={{ backgroundColor: accentColor }}
               aria-hidden="true"
             />
-            <span className="hidden sm:inline">UPDATE</span>
+            <LocalizedText as="span" lang="en" className="hidden sm:inline">UPDATE</LocalizedText>
           </span>
           <span className="hidden h-3.5 w-px shrink-0 bg-outline-variant sm:block" aria-hidden="true" />
           <span className="min-w-0 truncate text-xs font-medium text-paper sm:text-[13px]">

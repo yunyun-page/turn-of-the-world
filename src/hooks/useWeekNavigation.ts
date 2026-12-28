@@ -121,6 +121,12 @@ export function useWeekNavigation(opts: WeekNavigationOptions) {
           break;
         case ' ':
         case 'Spacebar':
+          if (
+            e.target instanceof Element &&
+            e.target.closest('button, a, summary, [role="button"]')
+          ) {
+            break;
+          }
           e.preventDefault();
           current.onToggleAutoPlay?.();
           break;

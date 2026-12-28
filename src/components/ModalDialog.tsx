@@ -100,8 +100,10 @@ export function ModalDialog({
       if (dialog?.open) {
         dialog.close();
       }
+      // 언마운트 시 close 이벤트 리스너가 제거된 뒤일 수 있어 포커스 복원을 직접 보장
+      restoreFocus();
     };
-  }, []);
+  }, [restoreFocus]);
 
   return (
     <dialog
@@ -117,10 +119,16 @@ export function ModalDialog({
               ? `${exitMs}ms`
               : `${reduceMotion ? 80 : 180}ms`,
           }}
+          inert={presence.isExiting}
           className={`h-full w-full ${
             presence.isExiting ? 'totw-fade-out pointer-events-none' : 'totw-fade-in'
           } ${className}`}
-          onClick={onBackdropClick}
+          onClick={(e) => {
+            if (!onBackdropClick) return;
+            // 자식 콘텐츠 클릭이 배경 클릭으로 전파돼 의도치 않게 닫히지 않도록 차단
+            if (e.target !== e.currentTarget) return;
+            onBackdropClick();
+          }}
         >
           {children}
         </div>

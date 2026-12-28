@@ -146,7 +146,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   <button
                     type="button"
                     onClick={() => setSensitiveRevealed(true)}
-                    className="pressable-sm rounded-lg bg-paper px-3 py-1.5 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                    className="pressable-sm rounded-lg bg-paper px-3 py-1.5 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink pointer-coarse:min-h-11"
                   >
                     {t('focus.sensitiveReveal')}
                   </button>
@@ -156,7 +156,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                 <button
                   type="button"
                   onClick={() => setSensitiveRevealed(false)}
-                  className="absolute right-3 top-3 z-20 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                  className="absolute right-3 top-3 z-20 inline-flex items-center rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-paper ring-1 ring-outline backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink pointer-coarse:min-h-11 pointer-coarse:px-3"
                 >
                   {t('focus.sensitiveHide')}
                 </button>
@@ -233,7 +233,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
           <div className="mt-auto flex min-w-0 shrink-0 flex-col gap-2 border-t border-outline-variant pt-2 lg:mt-3 lg:gap-2 lg:border-white/15 lg:pt-3">
             {showImage && image && (
               <div className="order-1 flex min-w-0 flex-wrap items-center gap-2 lg:order-2">
-                <p className="min-w-0 flex-1 break-words text-xs leading-normal text-white/65" title={image.caption}>
+                <p className="min-w-0 flex-1 basis-48 break-words text-xs leading-normal text-white/65" title={image.caption}>
                   <LocalizedText lang={imageCaptionExplicitLang} text={image.caption}>
                     {image.caption}
                   </LocalizedText>
@@ -247,7 +247,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   aria-expanded={isLightboxOpen}
                   aria-label={t('focus.zoomButtonLabel')}
                   title={t('focus.zoomButtonTitle')}
-                  className="pressable-sm inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-paper ring-1 ring-outline transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                  className="pressable-sm inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md bg-white/10 px-2 py-1 text-xs font-medium text-paper ring-1 ring-outline transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11"
                 >
                   <Maximize2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>{t('focus.zoomButtonText')}</span>
@@ -256,7 +256,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   href={image.sourceUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-paper-dim underline underline-offset-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:hidden"
+                  className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-paper-dim underline underline-offset-2 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:hidden pointer-coarse:min-h-11"
                 >
                   {t('focus.originalLink')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
@@ -277,10 +277,11 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                         href={source.url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="inline-flex min-h-7 max-w-full items-center gap-1 rounded-full bg-raised-panel/90 px-2.5 py-1 text-xs font-medium leading-snug text-paper ring-1 ring-outline transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                        className="inline-flex min-h-7 min-w-0 max-w-full items-center gap-1 rounded-full bg-raised-panel/90 px-2.5 py-1 text-xs font-medium leading-snug text-paper ring-1 ring-outline transition hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11"
+                        aria-label={`${source.publisher} — ${source.title}`}
                         title={`${source.publisher} — ${source.title}`}
                       >
-                        <span className="break-words">{source.publisher}</span>
+                        <span className="min-w-0 break-words">{source.publisher}</span>
                         <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-75" aria-hidden="true" />
                       </a>
                     ))}
@@ -296,7 +297,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   href={image.sourceUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="ml-auto hidden min-h-7 shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:inline-flex"
+                  className="ml-auto hidden min-h-7 shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper lg:inline-flex pointer-coarse:min-h-11"
                 >
                   {t('focus.originalPhotoLink')} <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
@@ -327,7 +328,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                 type="button"
                 onClick={onCloseLightbox}
                 aria-label={t('focus.lightboxCloseLabel')}
-                className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                className="pressable-sm inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -339,7 +340,7 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   <button
                     type="button"
                     onClick={() => setSensitiveRevealed(true)}
-                    className="rounded-lg bg-paper px-4 py-2 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                    className="min-h-11 rounded-lg bg-paper px-4 py-2 text-xs font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                   >
                     {t('focus.sensitiveReveal')}
                   </button>
@@ -350,7 +351,6 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   alt={image.alt}
                   lang={imageAltLang}
                   className={`max-h-[70dvh] max-w-full object-contain ${reduceMotion ? '' : 'totw-scale-in'}`}
-                  onClick={(e) => e.stopPropagation()}
                   draggable={false}
                 />
               )}
@@ -373,7 +373,6 @@ export const FocusIssueStage = memo(function FocusIssueStage({
                   target="_blank"
                   rel="noreferrer noopener"
                   className="rounded underline underline-offset-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-                  onClick={(e) => e.stopPropagation()}
                 >
                   {t('focus.lightboxOriginalPage')}
                 </a>

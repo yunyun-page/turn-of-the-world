@@ -48,6 +48,7 @@ interface IndexIssueCardProps {
   item: IndexManifestItem;
   isActive: boolean;
   query?: string;
+  reduceMotion?: boolean;
   onSelectIndex: (index: number) => void;
 }
 
@@ -55,6 +56,7 @@ const IndexIssueCard = memo(function IndexIssueCard({
   item,
   isActive,
   query = '',
+  reduceMotion = false,
   onSelectIndex,
 }: IndexIssueCardProps) {
   const meta = CATEGORY_META[item.category];
@@ -83,7 +85,7 @@ const IndexIssueCard = memo(function IndexIssueCard({
             loading="lazy"
             decoding="async"
             onError={() => setFailedSrc(item.image?.src ?? null)}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]"
+            className={`h-full w-full object-cover transition duration-300 ${reduceMotion ? '' : 'group-hover:scale-[1.04]'}`}
             draggable={false}
           />
         ) : (
@@ -247,16 +249,16 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
       <div
         ref={scrollContainerRef}
         data-overlay-scroll
-        className="thin-scroll min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5"
+        className="thin-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-5"
       >
         {error ? (
-          <div className="flex h-full items-center justify-center p-6 text-center text-sm text-paper-dim">
+          <div role="alert" className="flex h-full items-center justify-center p-6 text-center text-sm text-paper-dim">
             {error}
           </div>
         ) : loading && itemsCount === 0 ? (
           <div className="flex h-full items-center justify-center p-6">
-            <div className="flex flex-col items-center gap-2 text-paper-dim">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-paper" />
+            <div role="status" className="flex flex-col items-center gap-2 text-paper-dim">
+              <div aria-hidden="true" className="h-6 w-6 motion-safe:animate-spin rounded-full border-2 border-white/20 border-t-paper" />
               <span className="font-mono text-xs">{t('index.loading')}</span>
             </div>
           </div>
@@ -266,7 +268,7 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
             <button
               type="button"
               onClick={onClearFilters}
-              className="rounded-lg bg-panel px-3 py-1.5 text-xs font-medium text-paper ring-1 ring-outline hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+              className="inline-flex min-h-8 items-center rounded-lg bg-panel px-3 text-xs font-medium text-paper ring-1 ring-outline hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
             >
               {t('index.clearFilters')}
             </button>
@@ -304,18 +306,18 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
                         className="scroll-mt-4 pb-3 pt-4 first:pt-0"
                       >
                         <div className="flex items-baseline justify-between border-b border-outline-variant pb-2">
-                          <div className="flex items-baseline gap-2">
-                            <h3 className="font-display text-lg font-bold text-paper">
+                          <div className="flex min-w-0 items-baseline gap-2">
+                            <h3 className="shrink-0 font-display text-lg font-bold text-paper">
                               {t('index.monthHeading', { month: row.month.month })}
                             </h3>
-                            <LocalizedText as="span" lang="en" className="text-xs text-paper-dim">
+                            <LocalizedText as="span" lang="en" className="min-w-0 truncate text-xs text-paper-dim">
                               {row.month.title}
                             </LocalizedText>
                             <span className="hidden text-xs text-paper-dim sm:inline">
                               · {row.month.themeLine}
                             </span>
                           </div>
-                          <span className="flex items-center gap-2 font-mono text-xs text-paper-dim">
+                          <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-paper-dim">
                             {monthCategoryCounts?.[String(row.month.month)] && (
                               <span
                                 className="hidden items-center gap-1 sm:inline-flex"
@@ -359,6 +361,7 @@ const VirtualIndexList = forwardRef<VirtualIndexListHandle, VirtualIndexListProp
                             item={item}
                             isActive={item.id === activeId}
                             query={normalizedQuery}
+                            reduceMotion={reduceMotion}
                             onSelectIndex={onSelectIndex}
                           />
                         ))}
@@ -499,17 +502,20 @@ function IndexOverlayComponent({
             />
             <input
               type="search"
+              name="index-search"
+              autoComplete="off"
+              spellCheck={false}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('index.searchPlaceholder')}
-              className="min-h-8 w-full rounded-lg bg-panel py-1 pl-8 pr-7 text-xs text-paper ring-1 ring-outline transition placeholder:text-paper-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+              className="min-h-8 w-full rounded-lg bg-panel py-1 pl-8 pr-9 text-base text-paper ring-1 ring-outline transition placeholder:text-paper-dim focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:text-xs"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={t('index.searchClear')}
-                className="absolute right-1.5 rounded-full p-1 text-paper-dim hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-full text-paper-dim hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
               >
                 <X className="h-3 w-3" aria-hidden="true" />
               </button>
@@ -520,7 +526,7 @@ function IndexOverlayComponent({
             type="button"
             onClick={onClose}
             aria-label={t('index.closeLabel')}
-            className="pressable-sm shrink-0 rounded-full bg-white/10 p-2 text-paper hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+            className="pressable-sm flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-paper hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -528,7 +534,7 @@ function IndexOverlayComponent({
       </div>
 
       {/* 월 빠른 이동 스트립 */}
-      <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5">
+      <div className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5">
         {months.map((m) => {
           const count = filterActive
             ? (itemsByMonth.get(m.month)?.length ?? 0)
@@ -542,8 +548,9 @@ function IndexOverlayComponent({
               type="button"
               disabled={count === 0}
               aria-label={t('nav.monthJumpLabel', { month: m.month })}
+              aria-current={isCurrent ? 'true' : undefined}
               onClick={() => listRef.current?.jumpToMonth(m.month)}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30 ${
+              className={`inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:opacity-30 ${
                 isCurrent
                   ? 'bg-paper font-semibold text-ink'
                   : 'text-paper-dim hover:bg-white/10 hover:text-paper'
@@ -556,7 +563,7 @@ function IndexOverlayComponent({
       </div>
 
       {/* 카테고리 필터 칩 */}
-      <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5">
+      <div className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-white/10 px-3 py-2 sm:px-5">
         <span className="mr-1 shrink-0 text-[11px] font-medium text-paper-dim">
           {t('index.categoryLabel')}
         </span>
@@ -564,7 +571,7 @@ function IndexOverlayComponent({
           type="button"
           onClick={() => setActiveCategory(null)}
           aria-pressed={activeCategory === null}
-          className={`shrink-0 rounded-full px-3 py-1 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
+          className={`inline-flex min-h-8 shrink-0 items-center rounded-full px-3 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
             activeCategory === null
               ? 'bg-paper font-semibold text-ink'
               : 'text-paper-dim hover:bg-white/10 hover:text-paper'
@@ -581,7 +588,7 @@ function IndexOverlayComponent({
               type="button"
               onClick={() => setActiveCategory(isActive ? null : category)}
               aria-pressed={isActive}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
+              className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
                 isActive
                   ? 'bg-paper font-semibold text-ink'
                   : 'text-paper-dim hover:bg-white/10 hover:text-paper'

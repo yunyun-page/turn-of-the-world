@@ -96,11 +96,10 @@ export const TopBar = memo(function TopBar({
     <div className="relative shrink-0">
       <select
         aria-label={t('nav.yearSelect')}
-        className="totw-select min-h-8 rounded-lg bg-panel pl-2.5 pr-6 py-1 font-mono text-xs font-semibold text-paper ring-1 ring-outline transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:pl-3 sm:pr-7 sm:text-sm"
+        className="totw-select min-h-8 touch-manipulation rounded-lg bg-panel pl-2.5 pr-6 py-1 font-mono text-xs font-semibold text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 sm:pl-3 sm:pr-7 sm:text-sm"
         value={year}
         onChange={(e) => {
           onYearChange(Number(e.currentTarget.value));
-          e.currentTarget.blur();
         }}
       >
         {years.map((y) => (
@@ -120,12 +119,11 @@ export const TopBar = memo(function TopBar({
     <div className="relative shrink-0">
       <select
         aria-label={t('nav.categoryFilterLabel')}
-        className="totw-select min-h-8 rounded-lg bg-panel pl-2.5 pr-6 py-1 text-xs font-semibold text-paper ring-1 ring-outline transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:pl-3 sm:pr-7 sm:text-sm"
+        className="totw-select min-h-8 touch-manipulation rounded-lg bg-panel pl-2.5 pr-6 py-1 text-xs font-semibold text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 sm:pl-3 sm:pr-7 sm:text-sm"
         value={categoryFilter ?? ''}
         onChange={(e) => {
           const next = e.currentTarget.value;
           onCategoryFilterChange(isCategoryId(next) ? next : null);
-          e.currentTarget.blur();
         }}
       >
         <option value="" className="bg-panel text-paper">
@@ -152,7 +150,7 @@ export const TopBar = memo(function TopBar({
         disabled={!canStep}
         aria-label={t('nav.prevIssue')}
         title={t('nav.prevIssueTitle')}
-        className="pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-full p-1 text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
+        className="pressable-sm inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-full p-1 text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
       >
         <ChevronLeft className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
       </button>
@@ -172,7 +170,7 @@ export const TopBar = memo(function TopBar({
         disabled={!canStep}
         aria-label={t('nav.nextIssue')}
         title={t('nav.nextIssueTitle')}
-        className="pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-full p-1 text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
+        className="pressable-sm inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-full p-1 text-paper-dim transition-colors hover:bg-raised-panel hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
       >
         <ChevronRight className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
       </button>
@@ -220,11 +218,16 @@ export const TopBar = memo(function TopBar({
           <div className="flex min-w-0 shrink-0 items-center gap-2.5">
             <img
               src="/favicon.svg"
-              alt={t('nav.brandAlt')}
+              alt=""
+              width={28}
+              height={28}
               className="h-7 w-7 shrink-0"
               draggable={false}
             />
-            <span className="font-display text-sm font-semibold tracking-tight text-paper lg:text-base">
+            <span
+              translate="no"
+              className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-paper lg:text-base"
+            >
               Turn of the World
             </span>
           </div>
@@ -239,7 +242,7 @@ export const TopBar = memo(function TopBar({
                 aria-haspopup="dialog"
                 aria-label={t('nav.introLabel')}
                 title={t('nav.introLabel')}
-                className="pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg bg-panel px-2 py-1 text-sm font-medium text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+                className="pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-lg bg-panel px-2 py-1 text-sm font-medium text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               >
                 <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
@@ -274,7 +277,7 @@ export const TopBar = memo(function TopBar({
                   onClick={() => {
                     if (startIdx >= 0) onSelectMonth(startIdx);
                   }}
-                  className={`relative flex min-h-8 shrink-0 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 md:min-w-0 md:px-1.5 ${
+                  className={`relative flex min-h-8 shrink-0 touch-manipulation items-center justify-center gap-1 rounded-full px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-25 pointer-coarse:min-h-11 md:min-w-0 md:px-1.5 ${
                     isActive
                       ? 'bg-white/[0.08] font-semibold text-paper md:bg-transparent'
                       : 'text-paper-dim hover:bg-white/[0.04] hover:text-paper'
@@ -307,7 +310,7 @@ export const TopBar = memo(function TopBar({
                     type="button"
                     aria-pressed={scrubScale === scale}
                     onClick={() => setScrubScale(scale)}
-                    className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
+                    className={`touch-manipulation rounded-md px-1.5 py-0.5 text-[10px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 pointer-coarse:px-2.5 ${
                       scrubScale === scale
                         ? 'bg-paper text-ink'
                         : 'text-paper-dim hover:text-paper'
@@ -328,8 +331,9 @@ export const TopBar = memo(function TopBar({
                 value={scrubRange.value}
                 onChange={(e) => scrubRange.jump(Number(e.currentTarget.value))}
                 aria-label={t('nav.scrubberLabel')}
+                aria-valuetext={scrubRange.title}
                 title={scrubRange.title}
-                className="totw-range h-8 w-24 shrink-0 cursor-pointer accent-[#ee5a36] xl:w-32"
+                className="totw-range h-8 w-24 shrink-0 cursor-pointer accent-[#ee5a36] pointer-coarse:h-11 xl:w-32"
               />
             </div>
           )}
@@ -341,11 +345,10 @@ export const TopBar = memo(function TopBar({
               <button
                 type="button"
                 onClick={onToggleAutoPlay}
-                aria-pressed={autoPlay}
                 aria-label={autoPlay ? t('nav.autoPlayPause') : t('nav.autoPlayStart')}
                 title={autoPlay ? t('nav.autoPlayPauseTitle') : t('nav.autoPlayStartTitle')}
                 disabled={!canStep}
-                className={`pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30 ${
+                className={`pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30 pointer-coarse:min-h-11 pointer-coarse:min-w-11 ${
                   autoPlay
                     ? 'bg-paper text-ink ring-paper'
                     : 'bg-panel text-paper ring-outline hover:bg-white/10'
@@ -366,7 +369,7 @@ export const TopBar = memo(function TopBar({
               aria-pressed={shortcutsEnabled}
               aria-label={t('nav.shortcutsToggleLabel')}
               title={shortcutsEnabled ? t('nav.shortcutsOnTitle') : t('nav.shortcutsOffTitle')}
-              className={`pressable pressable-sm relative inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper ${
+              className={`pressable pressable-sm relative inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 pointer-coarse:min-w-11 ${
                 shortcutsEnabled
                   ? 'bg-panel text-paper ring-outline hover:bg-white/10'
                   : 'bg-transparent text-paper-dim ring-outline hover:bg-panel hover:text-paper'
@@ -391,7 +394,7 @@ export const TopBar = memo(function TopBar({
                 title={
                   shareMessage ?? (shareUrl ? t('nav.shareTitle') : t('nav.shareUnavailable'))
                 }
-                className="pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg bg-panel px-2 py-1 text-sm font-medium text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30"
+                className="pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-lg bg-panel px-2 py-1 text-sm font-medium text-paper ring-1 ring-outline transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper disabled:cursor-not-allowed disabled:opacity-30 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               >
                 <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
@@ -404,7 +407,7 @@ export const TopBar = memo(function TopBar({
               disabled={totalCount === 0}
               aria-haspopup="dialog"
               aria-expanded={indexOpen}
-              aria-label={t('nav.indexOpenLabel')}
+              aria-label={t('nav.indexTitleShort')}
               title={
                 totalCount === 0
                   ? t('nav.indexDisabledTitle')
@@ -412,7 +415,7 @@ export const TopBar = memo(function TopBar({
                     ? t('nav.indexTitleShortcut')
                     : t('nav.indexTitleShort')
               }
-              className={`pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:w-auto sm:gap-1.5 sm:px-3 ${
+              className={`pressable pressable-sm inline-flex min-h-8 min-w-8 shrink-0 touch-manipulation items-center justify-center rounded-lg px-2 py-1 text-sm font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:w-auto sm:gap-1.5 sm:px-3 ${
                 indexOpen
                   ? 'bg-paper text-ink ring-paper'
                   : 'bg-panel text-paper ring-outline hover:bg-white/10'
@@ -424,6 +427,9 @@ export const TopBar = memo(function TopBar({
           </div>
         </div>
       </div>
+      <span role="status" aria-live="polite" className="sr-only">
+        {shareMessage ?? ''}
+      </span>
     </header>
   );
 });
