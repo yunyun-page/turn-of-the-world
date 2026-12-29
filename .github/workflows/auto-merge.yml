@@ -1,0 +1,70 @@
+name: Auto Merge
+
+on:
+  workflow_run:
+    workflows: ["Build"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Squash merge eligible PR and trigger deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          PR_JSON="$(gh pr list --repo "$REPO" --state open --base main --limit 100 \
+            --json number,state,baseRefName,isDraft,headRefOid,headRepositoryOwner,headRepository \
+            --jq "[.[] | select(.headRefOid == \"$HEAD_SHA\")][0] // empty")"
+
+          if [ -z "$PR_JSON" ]; then
+            echo "No open PR targeting main matches head SHA $HEAD_SHA. Skipping."
+            exit 0
+          fi
+
+          PR_NUMBER="$(jq -r '.number' <<< "$PR_JSON")"
+          PR_STATE="$(jq -r '.state' <<< "$PR_JSON")"
+          BASE_REF="$(jq -r '.baseRefName' <<< "$PR_JSON")"
+          IS_DRAFT="$(jq -r '.isDraft' <<< "$PR_JSON")"
+          HEAD_REPO="$(jq -r '.headRepository.nameWithOwner // "\(.headRepositoryOwner.login)/\(.headRepository.name)"' <<< "$PR_JSON")"
+
+          if [ "$PR_STATE" != "OPEN" ]; then
+            echo "PR #$PR_NUMBER state is $PR_STATE. Skipping."
+            exit 0
+          fi
+          if [ "$BASE_REF" != "main" ]; then
+            echo "PR #$PR_NUMBER base branch is $BASE_REF. Skipping."
+            exit 0
+          fi
+          if [ "$IS_DRAFT" = "true" ]; then
+            echo "PR #$PR_NUMBER is a draft. Skipping."
+            exit 0
+          fi
+          if [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "PR #$PR_NUMBER is from a fork ($HEAD_REPO). Skipping."
+            exit 0
+          fi
+
+          gh pr merge "$PR_NUMBER" \
+            --repo "$REPO" \
+            --squash \
+            --match-head-commit "$HEAD_SHA"
+
+          # GITHUB_TOKEN 머지는 on:push(deploy.yml)를 트리거하지 않으므로 수동 디스패치
+          gh workflow run deploy.yml --repo "$REPO" --ref main
